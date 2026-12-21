@@ -1,0 +1,22 @@
+REDIMPULSO ARGENTINA — Actualización visual del encabezado
+
+Archivos para subir a la raíz del repositorio (rama main):
+  1. encabezado.webp — imagen decorativa optimizada.
+  2. index.html — reemplaza el index.html actual.
+
+Repositorio: https://github.com/redimpulsoargentina/redimpulso
+Página: https://redimpulsoargentina.github.io/redimpulso/
+
+Subí primero encabezado.webp y después index.html, o ambos en un mismo commit.
+No hace falta subir este archivo de instrucciones ni el ZIP.
+Conservá una copia del index.html anterior. Versión de origen verificada por Git:
+e585f2f8d3219526811fb2ce4a46bd053c999672 (blob de index.html).
+
+No se modificaron los scripts, Firebase, reglas, ImageKit ni los identificadores HTML.
+El encabezado incluye una imagen generada con IA, sin texto ni botones incrustados.
+En celulares, el menú deja de ser fijo para aprovechar la pantalla al desplazarse.
+El aviso de instalación PWA y la eliminación definitiva de datos no forman parte de esta actualización.
+
+Después de publicar, esperá el despliegue de GitHub Pages, actualizá la página y probá
+el buscador, ingreso, chat y retiro de una publicación de prueba. Las pruebas de
+servicios reales de Firebase requieren cuentas autenticadas y no se ejecutaron aquí.
