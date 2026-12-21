@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14234b">
+<title>RedImpulso — Las oportunidades nos conectan</title>
+<style>
+:root{--navy:#14234b;--blue:#3569d4;--cyan:#39b9c9;--ink:#18233b;--muted:#68748a;--line:#e5eaf2;--paper:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1100px,calc(100% - 30px));margin:auto}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:24px;font-weight:900;color:var(--navy)}.brand span{color:var(--blue)}.actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:750}.primary{background:var(--blue);color:white}.light{background:#edf3ff;color:#244f9e}.outline{background:white;border:1px solid var(--line);color:var(--navy)}
+.hero{background:linear-gradient(120deg,#14234b,#203d7a 70%,#236a91);color:white;padding:45px 0 38px}.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.08;margin:0 0 12px}.hero p{color:#d8e4ff;max-width:650px}.search{background:white;border-radius:16px;padding:15px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:9px;margin-top:25px;color:var(--ink)}input,select,textarea{width:100%;border:1px solid #dfe5ef;border-radius:10px;padding:12px;background:white;color:var(--ink)}.search button{align-self:end}
+section{padding:34px 0}.heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:17px}.heading h2{margin:0;color:var(--navy)}.muted{color:var(--muted);font-size:14px}.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left}.cat b{display:block;color:var(--navy);font-size:16px}.cat small{color:var(--muted)}.cat.active{border-color:var(--blue);background:#edf3ff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px}.card h3{margin:9px 0;color:var(--navy)}.tag{font-size:11px;background:#edf3ff;color:#2856ad;border-radius:20px;padding:5px 9px;font-weight:800}.place{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.empty{grid-column:1/-1;padding:28px;text-align:center;background:white;border:1px dashed #cbd5e5;border-radius:14px;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#07132bd9;z-index:10;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.dialog{background:white;border-radius:16px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto}.dialog h2{margin:0 0 12px;color:var(--navy)}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:5px}.close{float:right;border:0;background:#edf1f7;border-radius:8px;padding:5px 11px}.notice{background:#f3f6fb;padding:11px;border-radius:10px;font-size:12px;color:var(--muted)}#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#14234b;color:white;padding:12px 17px;border-radius:11px;display:none;z-index:20;max-width:90%;text-align:center}
+@media(max-width:700px){.search{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.nav{flex-wrap:wrap;padding:10px 0}.actions{flex-wrap:wrap}.btn{padding:9px 11px;font-size:13px}}
+.photo-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-bottom:10px;border-radius:10px}.photo-strip img{width:100%;min-width:100%;height:190px;object-fit:cover;scroll-snap-align:start;border-radius:10px;background:#edf1f7}.photo-count{display:block;margin:-4px 0 9px;color:var(--muted);font-size:12px}.photo-options{display:grid;gap:8px}.btn:disabled{opacity:.65;cursor:wait}
+
+.detail-dialog{width:min(720px,100%)}.detail-photo{display:block;width:100%;height:min(48vh,420px);object-fit:contain;background:#f3f6fb;border-radius:12px}.detail-nav{display:flex;align-items:center;justify-content:space-between;margin:10px 0}.detail-description{white-space:pre-wrap;overflow-wrap:anywhere}.detail-owner{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:15px 0}.detail-owner img{width:48px;height:48px;border-radius:50%;object-fit:cover}.detail-fields{display:grid;gap:8px;margin:15px 0}.detail-fields div{background:var(--paper);padding:10px;border-radius:8px}.open-post{width:100%;margin-top:12px}.detail-actions{display:flex;gap:8px;flex-wrap:wrap}.detail-title{overflow-wrap:anywhere}.detail-image-link{display:block;text-decoration:none}.detail-dialog .close{margin-left:8px}
+.subcategories{margin-top:14px;background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.subcategories[hidden]{display:none}.subcategories h3{margin:0 0 4px;color:var(--navy)}.sub-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.sub-options button{white-space:normal;text-align:left;min-height:54px}.sub-options button[aria-pressed="true"]{background:var(--blue);color:white;border-color:var(--blue)}.post-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px}.tag.mode{background:#e8f6ef;color:#23694a}.tag.legacy{background:#f1f3f7;color:#586477}.intent-choice{padding:12px;background:#f3f6fb;border-radius:12px}.intent-choice label{font-size:14px}.mode-help{display:block;margin-top:6px}.sub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.card p{overflow-wrap:anywhere}.cat[aria-pressed="true"]{border-color:var(--blue);background:#edf3ff}@media(max-width:400px){.sub-options{grid-template-columns:1fr}.cat{padding:12px}}
+.chat-dialog{width:min(600px,100%)}.chat-person{display:flex;gap:10px;align-items:center;margin:12px 0;overflow-wrap:anywhere}.chat-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}.chat-initial{display:grid;place-items:center;background:#e6edff;color:var(--navy);font-weight:800}.inbox-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid var(--line);padding:12px 3px;color:var(--ink)}.inbox-info{display:grid;gap:2px;min-width:0;flex:1;overflow-wrap:anywhere}.inbox-info small{color:var(--muted)}.unread-dot{color:var(--blue)}.chat-messages{display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:120px;height:min(42vh,380px);background:#f3f6fb;border-radius:12px;padding:12px;margin:12px 0}.chat-bubble{max-width:85%;padding:9px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere}.chat-bubble.mine{align-self:flex-end;background:var(--blue);color:white}.chat-bubble.theirs{align-self:flex-start;background:white;border:1px solid var(--line)}.chat-bubble b,.chat-bubble small{display:block;font-size:11px}.chat-bubble small{text-align:right;opacity:.85;margin-top:4px}.chat-compose{display:flex;gap:8px;align-items:end}.chat-compose textarea{resize:vertical;min-height:48px;max-height:120px}.chat-compose button{flex:none}.chat-post{overflow-wrap:anywhere}.chat-status{min-height:1.4em;margin:6px 0}.chat-dialog .notice{margin:8px 0}@media(max-width:700px){.chat-dialog{padding:14px;max-height:92dvh}.chat-messages{height:min(35dvh,320px)}.chat-compose textarea{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">Red<span>Impulso</span></a><div class="actions" id="account"><button class="btn outline" id="loginOpen">Ingresar</button><button class="btn primary" id="registerOpen">Crear cuenta</button></div></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Las oportunidades<br>nos conectan.</h1><p>Encontrá trabajo, ofrecé tus servicios, descubrí productos y conectá con personas de toda Argentina.</p>
+<div class="search"><input id="query" placeholder="¿Qué estás buscando? Ej. electricista"><select id="province"><option value="">Toda Argentina</option><option>Buenos Aires</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Ciudad Autónoma de Buenos Aires</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></select><input id="locality" placeholder="Localidad"><button class="btn primary" id="search">Buscar</button></div>
+</div></div>
+<section class="wrap"><div class="heading"><div><h2>Explorá por categoría</h2><div class="muted">Elegí qué oportunidad querés encontrar.</div></div><button class="btn light" id="all">Ver todo</button></div><div class="categories" id="categories"></div><div class="subcategories" id="subcategories" hidden></div></section>
+<section style="background:white"><div class="wrap"><div class="heading"><div><h2 id="postsHeading">Publicaciones recientes</h2><div class="muted" id="status">Conectando con RedImpulso…</div></div><button class="btn primary" id="publishOpen">＋ Publicar</button></div><div class="cards" id="cards"><div class="empty">Cargando publicaciones…</div></div></div></section>
+</main>
+<div class="modal" id="registerModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Crear cuenta</h2><form id="registerForm"><div class="field"><label>Nombre y apellido</label><input id="regName" required maxlength="70"></div><div class="field"><label>Correo electrónico</label><input id="regEmail" type="email" required></div><div class="field"><label>Contraseña (mínimo 6 caracteres)</label><input id="regPass" type="password" minlength="6" required></div><button class="btn primary" style="width:100%">Crear mi cuenta</button><button type="button" class="btn outline" id="googleRegister" style="width:100%;margin-top:9px">Continuar con Google</button></form></div></div>
+<div class="modal" id="loginModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Ingresar</h2><form id="loginForm"><div class="field"><label>Correo electrónico</label><input id="loginEmail" type="email" required></div><div class="field"><label>Contraseña</label><input id="loginPass" type="password" required></div><button class="btn primary" style="width:100%">Ingresar</button><button type="button" class="btn outline" id="googleLogin" style="width:100%;margin-top:9px">Ingresar con Google</button><p style="text-align:center;margin:13px 0 0"><a href="#" id="forgotPassword">¿Olvidaste tu contraseña?</a></p></form></div></div>
+<div class="modal" id="profileModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Mi perfil</h2><div id="profileCurrent" class="muted" style="margin-bottom:12px"></div><div class="field photo-options"><label for="profilePhoto">Elegir foto de la galería</label><input id="profilePhoto" type="file" accept="image/*"><label for="profileCamera">Sacar una foto con la cámara</label><input id="profileCamera" type="file" accept="image/*" capture="user"><small id="profileSelection" class="muted" aria-live="polite">Ninguna foto seleccionada.</small></div><button class="btn primary" id="saveProfilePhoto" style="width:100%">Guardar foto de perfil</button><p class="notice" style="margin-top:12px">La foto será visible en tu perfil. Se reduce automáticamente antes de subirla. Elegí una imagen de hasta 25 MB que tu navegador pueda abrir.</p></div></div>
+<div class="modal" id="publishModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Crear publicación</h2><form id="publishForm">
+<div class="field"><label>¿Qué querés publicar?</label><select id="kind" required><option value="">Seleccioná una categoría</option><option>Empleos</option><option>Servicios</option><option>Compra y venta</option><option>Emprendimientos</option><option>Empresas</option><option>Pedidos y necesidades</option></select></div>
+<div id="intentFields"></div><div id="dynamicFields"></div><div class="field"><label>Fotos (opcional, hasta 8)</label><input id="publicationPhotos" type="file" accept="image/*" multiple><small class="muted">Elegí hasta 8 imágenes de hasta 25 MB cada una. Se comprimen automáticamente antes de subirlas.</small></div><div class="notice">No incluyas teléfonos, correos, domicilios particulares, CBU, alias ni datos sensibles en la publicación pública. Esta versión inicial guarda publicaciones en Firestore.</div><button class="btn primary" style="width:100%;margin-top:12px">Publicar</button></form></div></div>
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailHeading"><div class="dialog detail-dialog"><button class="close" data-close aria-label="Cerrar publicación">✕</button><h2 id="detailHeading">Detalle de publicación</h2><div id="detailContent"></div></div></div>
+<div class="modal" id="inboxModal" role="dialog" aria-modal="true" aria-labelledby="inboxHeading"><div class="dialog chat-dialog"><button class="close" id="inboxClose" aria-label="Cerrar mensajes">✕</button><h2 id="inboxHeading">Mis mensajes</h2><p class="muted">Conversaciones privadas · últimas 50</p><div id="inboxList" aria-live="polite"></div></div></div>
+<div class="modal" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="chatHeading"><div class="dialog chat-dialog"><button class="close" id="chatClose" aria-label="Cerrar chat">✕</button><button class="btn outline" id="chatBack" type="button">‹ Mensajes</button><h2 id="chatHeading" style="margin-top:10px">Chat privado</h2><div id="chatPerson" class="chat-person"></div><div id="chatPost" class="notice chat-post"></div><p class="notice">No compartas claves ni datos bancarios. Cuando se implemente el cierre definitivo de publicaciones, sus conversaciones se eliminarán.</p><div class="muted">Últimos 100 mensajes</div><div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div><form id="chatForm" class="chat-compose"><textarea id="chatInput" aria-label="Escribí tu mensaje" placeholder="Escribí tu mensaje…" maxlength="1000" rows="2" required></textarea><button id="chatSend" class="btn primary" type="submit" disabled>Enviar</button></form><div id="chatStatus" class="muted chat-status" role="status"></div></div></div>
+<div id="toast"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,setDoc,doc,onSnapshot,query,where,serverTimestamp,orderBy,limit,runTransaction,updateDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+const firebaseConfig={apiKey:"AIzaSyAc8drXk-OuFy3SYBkxqjh51biaPg4Rmy8",authDomain:"redimpulso-argentina.firebaseapp.com",projectId:"redimpulso-argentina",storageBucket:"redimpulso-argentina.firebasestorage.app",messagingSenderId:"1001238067079",appId:"1:1001238067079:web:0cbdde7ef137320afd0522"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),googleProvider=new GoogleAuthProvider();
+const $=id=>document.getElementById(id);
+const IMAGE_UPLOAD_URL = "https://redimpulso-imagekit.redimpulso4.workers.dev/upload";
+const MAX_SOURCE_BYTES = 25 * 1024 * 1024;
+const MAX_COMPRESSED_BYTES = 1500 * 1024;
+
+// Aceptar solo URLs HTTPS, también para fotos antiguas de Firebase o Google.
+function safeImageUrl(value) {
+  if (typeof value !== "string" || !value) return "";
+  try { const u = new URL(value); return u.protocol === "https:" && !u.username && !u.password ? u.href : ""; }
+  catch { return ""; }
+}
+function validateImage(file) {
+  if (!file || !file.size || file.size > MAX_SOURCE_BYTES) throw new Error("Elegí una foto de hasta 25 MB.");
+  if (file.type && (!file.type.startsWith("image/") || file.type === "image/svg+xml")) throw new Error("Elegí una imagen de cámara o galería, no un documento.");
+}
+function loadImage(file) {
+  return new Promise((resolve,reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("No se pudo abrir la foto. Probá con JPG, PNG o WebP.")); };
+    img.src = url;
+  });
+}
+function canvasJpeg(canvas, quality) {
+  return new Promise((resolve,reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("No se pudo comprimir la foto.")), "image/jpeg", quality));
+}
+async function compressImage(file, type) {
+  validateImage(file);
+  const img = await loadImage(file);
+  const canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
+  if (!ctx || !img.naturalWidth || !img.naturalHeight) throw new Error("No se pudo procesar la imagen.");
+  const maxSide = type === "profile" ? 800 : 1600;
+  let scale = Math.min(1, maxSide / Math.max(img.naturalWidth,img.naturalHeight));
+  try {
+    for (let attempt=0; attempt<5; attempt++) {
+      canvas.width = Math.max(1,Math.round(img.naturalWidth*scale));
+      canvas.height = Math.max(1,Math.round(img.naturalHeight*scale));
+      ctx.fillStyle = "#fff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      for (const quality of [0.84,0.72,0.60]) {
+        const blob = await canvasJpeg(canvas,quality);
+        if (blob.type === "image/jpeg" && blob.size <= MAX_COMPRESSED_BYTES) return blob;
+      }
+      scale *= 0.75;
+    }
+    throw new Error("No se pudo reducir la foto. Elegí una imagen más pequeña.");
+  } finally { canvas.width = canvas.height = 1; }
+}
+async function uploadImage(user,file,type) {
+  const blob = await compressImage(file,type);
+  if (auth.currentUser?.uid !== user.uid) throw new Error("La sesión cambió. Volvé a ingresar.");
+  const token = await user.getIdToken();
+  const form = new FormData();
+  form.append("file",blob,`${type}-${Date.now()}.jpg`);
+  form.append("type",type);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(),60000);
+  try {
+    const response = await fetch(IMAGE_UPLOAD_URL,{method:"POST",headers:{Authorization:`Bearer ${token}`},body:form,signal:controller.signal,credentials:"omit"});
+    const data = await response.json().catch(() => null);
+    if (!response.ok || data?.success !== true || !safeImageUrl(data.url)) {
+      if (response.status === 401 || response.status === 403) throw new Error("La sesión no fue autorizada para subir fotos. Salí y volvé a ingresar.");
+      if (response.status === 413) throw new Error("La foto supera el tamaño permitido.");
+      throw new Error(`No se pudo subir la foto a ImageKit (código ${response.status}).`);
+    }
+    return safeImageUrl(data.url);
+  } catch (err) {
+    if (err.name === "AbortError") throw new Error("La subida tardó demasiado. Revisá tu conexión.");
+    if (err instanceof TypeError) throw new Error("No se pudo conectar con el servidor de imágenes. Revisá la conexión.");
+    throw err;
+  } finally { clearTimeout(timer); }
+}
+function photoGallery(post) {
+  const urls = Array.isArray(post.imageUrls) ? post.imageUrls.slice(0,8).map(safeImageUrl).filter(Boolean) : [];
+  if (!urls.length) return "";
+  return `<div class="photo-strip" tabindex="0" aria-label="Fotos de la publicación">${urls.map((url,i)=>`<img src="${esc(url)}" alt="Foto ${i+1} de ${esc(post.title)}" loading="lazy" decoding="async">`).join("")}</div>${urls.length>1?`<small class="photo-count">${urls.length} fotos · Deslizá para ver más</small>`:""}`;
+}
+const categories=[["Empleos","💼","Trabajo y búsquedas laborales"],["Servicios","🧰","Oficios y profesionales"],["Compra y venta","🛍️","Productos nuevos y usados"],["Emprendimientos","🚀","Negocios que crecen"],["Empresas","🏢","Comercios y organizaciones"],["Pedidos y necesidades","🙋","Publicá lo que necesitás"]];
+// Los datos nuevos se guardan dentro de details para conservar la estructura de Firestore.
+// No se adivina la intención de las publicaciones anteriores.
+const intents={
+ "Empleos":[{id:"job_seek",label:"Busco empleo",browse:"Personas que buscan empleo",hint:"Encontrá candidatos disponibles.",mode:"puntual",fields:[["role","Profesión, oficio o puesto buscado","Ej. ayudante de cocina"],["experience","Experiencia laboral","Ej. 5 años" ,false],["education","Estudios o conocimientos","Ej. manipulación de alimentos",false],["schedule","Disponibilidad horaria","Ej. tiempo completo"],["salary","Remuneración pretendida","Ej. a convenir",false]]},{id:"hire",label:"Busco empleados",browse:"Ofertas de empleo",hint:"Encontrá empresas o personas que contratan.",mode:"puntual",fields:[["role","Puesto ofrecido","Ej. vendedor"],["company","Empresa o comercio","Ej. comercio local",false],["requirements","Requisitos","Ej. experiencia en atención al público",false],["schedule","Jornada laboral","Ej. medio tiempo"],["salary","Sueldo ofrecido","Ej. a convenir",false]]}],
+ "Servicios":[{id:"service_offer",label:"Ofrezco servicios",browse:"Servicios ofrecidos",hint:"Electricistas, plomeros, pintores, costureras y más.",mode:"permanente",flex:true,fields:[["trade","Oficio o servicio","Ej. electricidad"],["experience","Experiencia","Ej. 5 años",false],["price","Tarifa orientativa","Ej. a convenir",false]]},{id:"service_seek",label:"Busco servicios",browse:"Personas que necesitan un servicio",hint:"Encontrá solicitudes de trabajo por oficio.",mode:"puntual",fields:[["trade","Servicio que necesitás","Ej. plomería"],["need","Trabajo a realizar","Ej. reparar una pérdida"],["price","Presupuesto aproximado","Ej. a convenir",false]]}],
+ "Compra y venta":[{id:"sell",label:"Quiero vender",browse:"Productos en venta",hint:"Ropa, perfumes, electrodomésticos, pinturas y más.",mode:"puntual",flex:true,fields:[["product","Producto","Ej. lavarropas"],["condition","Estado del producto","Nuevo o usado"],["price","Precio","Ej. 150000",false]]},{id:"buy",label:"Quiero comprar",browse:"Personas que buscan productos",hint:"Encontrá compradores que buscan lo que ofrecés.",mode:"puntual",fields:[["product","Producto que buscás","Ej. ropa de abrigo"],["condition","Estado preferido","Nuevo, usado o indistinto",false],["price","Presupuesto aproximado","Ej. 50000",false]]}],
+ "Emprendimientos":[{id:"venture_offer",label:"Ofrezco mis productos",browse:"Productos de emprendedores",hint:"Tortas, helados, comidas, artesanías y más.",mode:"permanente",flex:true,fields:[["activity","Rubro o actividad","Ej. repostería"],["offer","Qué ofrecés","Ej. tortas por encargo"],["price","Precio orientativo","Ej. a consultar",false]]},{id:"venture_seek",label:"Busco comercios",browse:"Personas que buscan comercios",hint:"Encontrá personas interesadas en comprar a emprendedores.",mode:"puntual",fields:[["activity","Rubro que buscás","Ej. heladería"],["need","Qué necesitás","Ej. torta para cumpleaños"]]}],
+ "Empresas":[{id:"business_offer",label:"Ofrezco productos o servicios",browse:"Empresas y comercios",hint:"Descubrí negocios y proveedores.",mode:"permanente",flex:true,fields:[["company","Nombre de la empresa o comercio","Ej. mi comercio"],["activity","Rubro o actividad","Ej. perfumería"],["offer","Qué ofrecés","Ej. perfumes y cosméticos"]]},{id:"business_seek",label:"Busco empresas",browse:"Personas que buscan empresas",hint:"Encontrá solicitudes de proveedores y comercios.",mode:"puntual",fields:[["activity","Rubro buscado","Ej. distribuidora"],["need","Qué necesitás","Ej. proveedor de ropa"]]}],
+ "Pedidos y necesidades":[{id:"request",label:"Publico una necesidad",browse:"Pedidos y necesidades",hint:"Encontrá pedidos de ayuda o necesidades puntuales.",mode:"puntual",fields:[["need","Qué necesitás","Ej. reparar una heladera"]]}]
+};
+let activeCategory="",activeIntent="",allPosts=[];
+function postIntent(post){return (intents[post.category]||[]).find(item=>item.id===post.details?.intent);}
+function postTags(post){const intent=postIntent(post),mode=post.details?.duration;return `<div class="post-tags"><span class="tag">${esc(post.category)}</span>${intent?`<span class="tag">${esc(intent.label)}</span>`:`<span class="tag legacy">Sin clasificar</span>`}${intent&&["puntual","permanente"].includes(mode)?`<span class="tag mode">${mode==="puntual"?"Puntual":"Permanente"}</span>`:""}</div>`;}
+function renderSubcategories(){
+ const panel=$("subcategories");panel.hidden=!activeCategory;
+ document.querySelectorAll("[data-cat]").forEach(b=>{const selected=b.dataset.cat===activeCategory;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected));});
+ if(!activeCategory){panel.innerHTML="";return;}
+ const options=intents[activeCategory]||[];
+ const legacy=allPosts.some(p=>p.category===activeCategory&&!postIntent(p));
+ panel.innerHTML=`<h3>${esc(activeCategory)}</h3><div class="muted">Elegí qué publicaciones querés ver.</div><div class="sub-options"><button type="button" class="btn outline" data-intent="" aria-pressed="${activeIntent===""}">Ver todas</button>${options.map(item=>`<button type="button" class="btn outline" data-intent="${item.id}" aria-pressed="${activeIntent===item.id}">${esc(item.browse)}<small class="muted" style="display:block;color:inherit;font-weight:400">${esc(item.hint)}</small></button>`).join("")}${legacy?`<button type="button" class="btn outline" data-intent="legacy" aria-pressed="${activeIntent==="legacy"}">Publicaciones anteriores · sin clasificar</button>`:""}</div><div class="sub-actions"><button class="btn primary" id="categoryPublish">＋ Publicar en ${esc(activeCategory)}</button></div>`;
+ panel.querySelectorAll("[data-intent]").forEach(b=>b.onclick=()=>{activeIntent=b.dataset.intent;render();});
+ $("categoryPublish").onclick=()=>openPublish(activeCategory);
+}
+function openPublish(category=""){
+ if(!auth.currentUser){modal("loginModal");return;}
+ if(category&&$("kind").value!==category){$("kind").value=category;$("kind").onchange();}
+ modal("publishModal");
+}
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3600)}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function modal(id,open=true){$(id).classList.toggle("open",open)}
+function field(id,label,placeholder,type="text"){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" maxlength="120" placeholder="${placeholder}" required></div>`}
+$("categories").innerHTML=categories.map(([n,ic,d])=>`<button class="cat" data-cat="${n}"><span style="font-size:25px">${ic}</span><b>${n}</b><small>${d}</small></button>`).join("");
+document.querySelectorAll("[data-cat]").forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{activeCategory=activeCategory===b.dataset.cat?"":b.dataset.cat;activeIntent="";render();};});
+
+let detailId=null, detailIndex=0;
+const detailLabels={role:"Puesto o tarea",schedule:"Jornada o disponibilidad",trade:"Oficio o servicio",experience:"Experiencia",education:"Estudios o conocimientos",salary:"Remuneración",company:"Empresa o comercio",requirements:"Requisitos",product:"Producto",condition:"Estado",price:"Precio o presupuesto",activity:"Rubro",offer:"Qué ofrece",need:"Qué necesita"};
+function openDetail(id){detailId=id;detailIndex=0;drawDetail();if(allPosts.some(p=>p.id===id)){modal("detailModal");$("detailModal").querySelector(".close").focus();}}
+function drawDetail(){
+ const post=allPosts.find(p=>p.id===detailId);if(!post){modal("detailModal",false);return;}
+ const urls=Array.isArray(post.imageUrls)?post.imageUrls.slice(0,8).map(safeImageUrl).filter(Boolean):[];
+ detailIndex=Math.max(0,Math.min(detailIndex,urls.length-1));
+ const photo=safeImageUrl(post.ownerPhoto), details=post.details||{};
+ $("detailContent").innerHTML=`${urls.length?`<a class="detail-image-link" id="detailImageLink" href="${esc(urls[detailIndex])}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar foto"><img class="detail-photo" src="${esc(urls[detailIndex])}" alt="Foto ${detailIndex+1}"></a><div class="detail-nav"><button class="btn outline" id="detailPrev" aria-label="Foto anterior" ${detailIndex===0?"disabled":""}>‹</button><span>${detailIndex+1} de ${urls.length} · Tocá para ampliar</span><button class="btn outline" id="detailNext" aria-label="Foto siguiente" ${detailIndex===urls.length-1?"disabled":""}>›</button></div>`:""}${postTags(post)}<h2 class="detail-title">${esc(post.title)}</h2><p class="detail-description">${esc(post.description)}</p><div class="detail-fields">${Object.entries(detailLabels).filter(([key])=>typeof details[key]==="string"&&details[key].trim()).map(([key,label])=>`<div><b>${label}:</b> ${esc(details[key])}</div>`).join("")}</div><p class="place">📍 ${esc(post.locality)}, ${esc(post.province)}</p><div class="detail-owner">${photo?`<img src="${esc(photo)}" alt="Foto del anunciante">`:""}<div><b>${esc(post.ownerName||"Usuario")}</b><div class="muted">Anunciante</div></div></div><div class="detail-actions">${post.ownerUid&&post.ownerUid!==auth.currentUser?.uid?`<button class="btn primary" id="detailContact">💬 Contactar al anunciante</button>`:""}<button class="btn outline" id="detailShare">Compartir publicación</button><button class="btn outline" id="detailBack">Volver</button></div>`;
+ if(urls.length){$("detailPrev").onclick=()=>{if(detailIndex>0){detailIndex--;drawDetail();}};$("detailNext").onclick=()=>{if(detailIndex<urls.length-1){detailIndex++;drawDetail();}};let start=null;const link=$("detailImageLink");link.addEventListener("touchstart",e=>{start=e.changedTouches[0].clientX;},{passive:true});link.addEventListener("touchend",e=>{if(start===null)return;const delta=e.changedTouches[0].clientX-start;start=null;if(Math.abs(delta)>45){detailIndex=Math.max(0,Math.min(urls.length-1,detailIndex+(delta<0?1:-1)));drawDetail();}},{passive:true});}
+ if($("detailContact"))$("detailContact").onclick=()=>contactPost(post);
+ $("detailBack").onclick=()=>modal("detailModal",false);
+ $("detailShare").onclick=async()=>{const url=new URL(location.href);url.hash="publicacion="+encodeURIComponent(post.id);try{if(navigator.share){await navigator.share({title:post.title,text:post.title,url:url.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);toast("Enlace copiado.");}else{window.prompt("Copiá el enlace",url.href);}}catch(e){if(e.name!=="AbortError")toast("No se pudo compartir el enlace.");}};
+}
+function openSharedDetail(){const prefix="#publicacion=";if(!location.hash.startsWith(prefix))return;try{const id=decodeURIComponent(location.hash.slice(prefix.length));if(allPosts.some(p=>p.id===id))openDetail(id);}catch{}}
+$("cards").addEventListener("click",e=>{const button=e.target.closest("[data-open-post]");if(button)openDetail(button.dataset.openPost);else{const card=e.target.closest("[data-post-id]");if(card&&!e.target.closest(".photo-strip"))openDetail(card.dataset.postId);}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("detailModal").classList.contains("open"))modal("detailModal",false);});
+window.addEventListener("hashchange",openSharedDetail);
+
+function render(){
+ const q=$("query").value.trim().toLowerCase(),p=$("province").value,l=$("locality").value.trim().toLowerCase();
+ const rows=allPosts.filter(x=>{
+  const intent=postIntent(x);
+  const searchable=[x.title,x.description,x.category,intent?.label,...Object.values(x.details||{}).filter(v=>typeof v==="string"),x.trade].join(" ").toLowerCase();
+  return (!activeCategory||x.category===activeCategory)&&(!activeIntent||(activeIntent==="legacy"?!intent:intent?.id===activeIntent))&&(!p||x.province===p)&&(!l||String(x.locality||"").toLowerCase().includes(l))&&(!q||searchable.includes(q));
+ });
+ renderSubcategories();
+ $("postsHeading").textContent=activeCategory?(activeIntent==="legacy"?"Publicaciones anteriores":(intents[activeCategory]||[]).find(x=>x.id===activeIntent)?.browse||activeCategory):"Publicaciones recientes";
+ $("cards").innerHTML=rows.length?rows.map(x=>`<article class="card" data-post-id="${esc(x.id)}">${photoGallery(x)}${postTags(x)}<h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><div class="place">📍 ${esc(x.locality)}, ${esc(x.province)}</div><button class="btn primary open-post" data-open-post="${esc(x.id)}">Ver publicación</button></article>`).join(""):`<div class="empty">Todavía no hay publicaciones que coincidan con tu búsqueda.</div>`;
+ $("status").textContent=`${rows.length} publicación(es) encontradas · actualización en tiempo real`;
+}
+$("search").onclick=render;$("query").onkeydown=e=>{if(e.key==="Enter")render()};$("all").onclick=()=>{activeCategory="";activeIntent="";$("query").value="";$("province").value="";$("locality").value="";render();document.querySelectorAll("[data-cat]").forEach(x=>x.classList.remove("active"))};
+$("registerOpen").onclick=()=>modal("registerModal");$("loginOpen").onclick=()=>modal("loginModal");$("publishOpen").onclick=()=>openPublish(activeCategory);
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{const m=b.closest(".modal");m.classList.remove("open");if(m.id==="loginModal")pendingContact=null;});
+function renderAccount(user){$("account").innerHTML=user?`${safeImageUrl(user.photoURL)?`<img src="${esc(safeImageUrl(user.photoURL))}" alt="Perfil" style="width:34px;height:34px;border-radius:50%;object-fit:cover">`:""}<span class="muted">Hola, ${esc((user.displayName||user.email||"Usuario").split(" ")[0])}</span><button class="btn light" id="messageOpen">💬 Mensajes</button><button class="btn outline" id="profileOpen">Mi perfil</button><button class="btn outline" id="logout">Salir</button><button class="btn primary" id="newpost">＋ Publicar</button>`:`<button class="btn outline" id="loginOpen2">Ingresar</button><button class="btn primary" id="registerOpen2">Crear cuenta</button>`;if(user){$("messageOpen").onclick=showInbox;updateInboxBadge();$("logout").onclick=()=>signOut(auth).catch(e=>toast(errorText(e)));$("newpost").onclick=()=>openPublish();$("profileOpen").onclick=()=>{ $("profileCurrent").textContent=user.email||"";modal("profileModal") }}else{$("loginOpen2").onclick=()=>modal("loginModal");$("registerOpen2").onclick=()=>modal("registerModal")}}
+// Mensajería: un hilo por publicación y usuario interesado.
+let inboxStop=null, threadStop=null, messagesStop=null, inboxRows=[], inboxError='', chatUid=null, thread=null, chatEpoch=0, inboxEpoch=0, visibleMessages=[], readPending=null, pendingContact=null;
+const chatRef=id=>doc(db,'conversations',id);
+const threadId=(postId,uid)=>`${postId}~${uid}`;
+const chatName=(v)=>typeof v==='string'&&v.trim()?v:'Usuario';
+function chatAvatar(name,photo){const url=safeImageUrl(photo);return url?`<img class="chat-avatar" src="${esc(url)}" alt="" referrerpolicy="no-referrer">`:`<span class="chat-avatar chat-initial" aria-hidden="true">${esc(chatName(name).trim().slice(0,1).toUpperCase())}</span>`;}
+function otherPerson(c,uid){return c.ownerUid===uid?{name:c.buyerName,photo:c.buyerPhoto}:{name:c.ownerName,photo:c.ownerPhoto};}
+function unread(c,uid){return !!c.lastMessageId&&c.lastSenderUid!==uid&&(c.ownerUid===uid?c.readOwnerId:c.readBuyerId)!==c.lastMessageId;}
+function chatDate(ts){const d=ts?.toDate?.();return d?new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d):'Enviando…';}
+function chatError(e){return e?.code==='failed-precondition'?'Falta configurar el índice de mensajes en Firebase.':e?.code==='permission-denied'?'Firebase no autorizó esta operación. Revisá las reglas de mensajería.':e?.message||'No se pudo conectar con los mensajes.';}
+function updateInboxBadge(){const b=$('messageOpen');if(!b)return;const n=inboxRows.filter(c=>unread(c,chatUid)).length;b.textContent=n?`💬 Mensajes (${n})`:'💬 Mensajes';b.setAttribute('aria-label',n?`Mensajes: ${n} conversaciones sin leer`:'Mensajes');}
+function drawInbox(){updateInboxBadge();const el=$('inboxList');if(inboxError){el.textContent=inboxError;return;}if(!inboxRows.length){el.textContent='Todavía no tenés conversaciones.';return;}el.innerHTML=inboxRows.map(c=>{const p=otherPerson(c,chatUid);return `<button type="button" class="inbox-row" data-thread="${esc(c.id)}">${chatAvatar(p.name,p.photo)}<span class="inbox-info"><b>${esc(chatName(p.name))}</b><span>${esc(c.postTitle)}</span><small>${esc(chatDate(c.lastActivity))}</small></span>${unread(c,chatUid)?'<span class="unread-dot" aria-label="Sin leer">●</span>':''}</button>`;}).join('');}
+function closeThread(){chatEpoch++;threadStop?.();messagesStop?.();threadStop=messagesStop=null;thread=null;visibleMessages=[];readPending=null;$('chatInput').value='';$('chatSend').disabled=true;$('chatMessages').replaceChildren();$('chatPerson').replaceChildren();$('chatPost').textContent='';$('chatStatus').textContent='';modal('chatModal',false);}
+function startInbox(user){const uid=user?.uid||null;if(uid===chatUid)return;inboxEpoch++;inboxStop?.();inboxStop=null;closeThread();modal('inboxModal',false);inboxRows=[];inboxError='';chatUid=uid;drawInbox();if(!uid){pendingContact=null;return;}const epoch=inboxEpoch;inboxStop=onSnapshot(query(collection(db,'conversations'),where('participantIds','array-contains',uid),orderBy('lastActivity','desc'),limit(50)),snap=>{if(epoch!==inboxEpoch)return;inboxRows=snap.docs.map(d=>({...d.data(),id:d.id}));inboxError='';drawInbox();},err=>{if(epoch!==inboxEpoch)return;inboxError=chatError(err);drawInbox();});}
+function showInbox(){if(!auth.currentUser){modal('loginModal');return;}closeThread();modal('detailModal',false);drawInbox();modal('inboxModal');}
+function drawThreadHeader(){if(!thread)return;const c=thread.data,p=c?otherPerson(c,chatUid):{name:thread.post?.ownerName,photo:thread.post?.ownerPhoto};$('chatPerson').innerHTML=`${chatAvatar(p.name,p.photo)}<div><b>${esc(chatName(p.name))}</b><div class="muted">Conversación privada</div></div>`;$('chatPost').textContent=c?.postTitle||thread.post?.title||'';}
+function drawMessages(){if(!thread)return;const c=thread.data,el=$('chatMessages');const nearBottom=el.scrollHeight-el.scrollTop-el.clientHeight<90;el.innerHTML=visibleMessages.length?visibleMessages.map(m=>{const mine=m.senderUid===chatUid;const name=mine?'Vos':chatName(otherPerson(c,chatUid).name);const receipt=mine&&m.id===c?.lastMessageId&&!m.pending?((c.ownerUid===chatUid?c.readBuyerId:c.readOwnerId)===m.id?' · Leído':' · Enviado'):'';return `<div class="chat-bubble ${mine?'mine':'theirs'}"><b>${esc(name)}</b><div>${esc(m.text)}</div><small>${esc(chatDate(m.createdAt)+receipt)}</small></div>`;}).join(''):'<p class="muted">Escribí un mensaje para iniciar la conversación.</p>';if(nearBottom||visibleMessages.at(-1)?.senderUid===chatUid)el.scrollTop=el.scrollHeight;}
+function maybeRead(){const c=thread?.data;if(!c||!unread(c,chatUid)||document.visibilityState!=='visible'||!$('chatModal').classList.contains('open')||!visibleMessages.some(m=>m.id===c.lastMessageId&&!m.pending)||readPending===c.lastMessageId)return;const id=c.lastMessageId,epoch=chatEpoch;readPending=id;updateDoc(chatRef(thread.id),{[c.ownerUid===chatUid?'readOwnerId':'readBuyerId']:id}).catch(()=>{}).finally(()=>{if(epoch===chatEpoch&&readPending===id)readPending=null;});}
+function listenMessages(id,epoch){if(messagesStop)return;messagesStop=onSnapshot(query(collection(chatRef(id),'messages'),orderBy('createdAt','desc'),limit(100)),snap=>{if(epoch!==chatEpoch)return;visibleMessages=snap.docs.map(d=>({...d.data(),id:d.id,pending:d.metadata.hasPendingWrites})).reverse();drawMessages();maybeRead();},err=>{if(epoch!==chatEpoch)return;$('chatStatus').textContent=chatError(err);});}
+function watchThread(id,post=null){closeThread();const epoch=chatEpoch;thread={id,post,data:null,ready:false,sending:false};modal('inboxModal',false);modal('detailModal',false);modal('chatModal');drawThreadHeader();drawMessages();$('chatStatus').textContent='Conectando…';threadStop=onSnapshot(chatRef(id),snap=>{if(epoch!==chatEpoch)return;if(snap.exists()){const c=snap.data();if(!c.participantIds?.includes(chatUid)){closeThread();toast('No tenés acceso a esta conversación.');return;}thread.data=c;thread.ready=true;drawThreadHeader();drawMessages();listenMessages(id,epoch);maybeRead();}else if(post&&!thread.data){thread.ready=true;}else{closeThread();showInbox();toast('La conversación ya no está disponible.');return;}$('chatStatus').textContent='';$('chatSend').disabled=thread.sending||!thread.ready;},err=>{if(epoch!==chatEpoch)return;thread.ready=false;$('chatSend').disabled=true;$('chatStatus').textContent=chatError(err);});}
+function contactPost(post){const user=auth.currentUser;if(!user){pendingContact=post.id;modal('detailModal',false);modal('loginModal');toast('Ingresá para contactar al anunciante.');return;}if(!post.ownerUid||post.ownerUid===user.uid)return;watchThread(threadId(post.id,user.uid),post);}
+$('inboxList').addEventListener('click',e=>{const b=e.target.closest('[data-thread]');if(b&&inboxRows.some(c=>c.id===b.dataset.thread))watchThread(b.dataset.thread);});
+$('inboxClose').onclick=()=>modal('inboxModal',false);$('chatClose').onclick=closeThread;$('chatBack').onclick=showInbox;
+document.addEventListener('visibilitychange',maybeRead);document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('chatModal').classList.contains('open'))closeThread();else if($('inboxModal').classList.contains('open'))modal('inboxModal',false);}});
+$('chatForm').onsubmit=async e=>{e.preventDefault();const user=auth.currentUser,t=thread,text=$('chatInput').value.trim();if(!user||!t?.ready||t.sending||!text||text.length>1000)return;const epoch=chatEpoch;const ref=chatRef(t.id),msg=doc(collection(ref,'messages'));t.sending=true;$('chatSend').disabled=true;$('chatStatus').textContent='Enviando…';try{const token=await user.getIdTokenResult(true);if(auth.currentUser?.uid!==user.uid)throw new Error('La sesión cambió.');await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(auth.currentUser?.uid!==user.uid)throw new Error('La sesión cambió.');const activity={lastActivity:serverTimestamp(),lastMessageId:msg.id,lastSenderUid:user.uid};if(snap.exists()){const c=snap.data();if(!c.participantIds.includes(user.uid))throw new Error('No tenés acceso.');tx.update(ref,{...activity,[c.ownerUid===user.uid?'readOwnerId':'readBuyerId']:msg.id});}else{if(!t.post)throw new Error('La conversación ya no existe.');const pSnap=await tx.get(doc(db,'publications',t.post.id));if(!pSnap.exists())throw new Error('La publicación ya no está disponible.');const p=pSnap.data();if(p.status!=='published'||p.ownerUid===user.uid||!p.ownerUid)throw new Error('La publicación ya no está disponible.');tx.set(ref,{postId:t.post.id,postTitle:p.title,ownerUid:p.ownerUid,buyerUid:user.uid,participantIds:[p.ownerUid,user.uid],ownerName:p.ownerName??'Usuario',ownerPhoto:p.ownerPhoto??'',buyerName:token.claims.name??'Usuario',buyerPhoto:token.claims.picture??'',createdAt:serverTimestamp(),...activity,readOwnerId:'',readBuyerId:msg.id});}tx.set(msg,{senderUid:user.uid,text,createdAt:serverTimestamp()});});if(epoch===chatEpoch){if($('chatInput').value.trim()===text)$('chatInput').value='';$('chatStatus').textContent='';}}catch(err){if(epoch===chatEpoch)$('chatStatus').textContent=chatError(err);}finally{if(epoch===chatEpoch){t.sending=false;$('chatSend').disabled=!t.ready;}}};
+
+onAuthStateChanged(auth,user=>{startInbox(user);renderAccount(user);if($("detailModal").classList.contains("open"))drawDetail();if(user&&pendingContact){const post=allPosts.find(p=>p.id===pendingContact);pendingContact=null;if(post&&post.ownerUid!==user.uid){modal("loginModal",false);modal("registerModal",false);contactPost(post);}}});
+$("registerForm").onsubmit=async e=>{e.preventDefault();let name=$("regName").value.trim(),email=$("regEmail").value.trim(),pass=$("regPass").value;try{let c=await createUserWithEmailAndPassword(auth,email,pass);await updateProfile(c.user,{displayName:name});renderAccount(c.user);modal("registerModal",false);e.target.reset();toast("¡Cuenta creada correctamente!")}catch(err){toast(errorText(err))}};
+$("loginForm").onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value);modal("loginModal",false);e.target.reset();toast("Ingresaste correctamente.")}catch(err){toast(errorText(err))}};
+async function loginGoogle(){try{await signInWithPopup(auth,googleProvider);modal("loginModal",false);modal("registerModal",false);toast("Ingresaste con Google correctamente.")}catch(err){toast(errorText(err))}}
+$("googleLogin").onclick=loginGoogle;$("googleRegister").onclick=loginGoogle;
+$("forgotPassword").onclick=async e=>{e.preventDefault();const email=$("loginEmail").value.trim();if(!email){toast("Primero escribí tu correo electrónico.");$("loginEmail").focus();return}try{await sendPasswordResetEmail(auth,email);toast("Te enviamos un enlace para restablecer tu contraseña. Revisá tu correo.")}catch(err){toast(errorText(err))}};
+for (const [id,other] of [["profilePhoto","profileCamera"],["profileCamera","profilePhoto"]]) {
+  $(id).onchange=()=>{if($(id).files[0]) $(other).value=""; const file=$(id).files[0]||$(other).files[0]; $("profileSelection").textContent=file?`Foto elegida: ${file.name}`:"Ninguna foto seleccionada.";};
+}
+$("saveProfilePhoto").onclick=async()=>{
+  const user=auth.currentUser,file=$("profilePhoto").files[0]||$("profileCamera").files[0],button=$("saveProfilePhoto");
+  if(!user){toast("Iniciá sesión para cambiar tu foto.");return}
+  if(!file){toast("Elegí una imagen primero.");return}
+  button.disabled=true;button.textContent="Subiendo foto…";
+  try{
+    const url=await uploadImage(user,file,"profile");
+    if(auth.currentUser?.uid!==user.uid) throw new Error("La sesión cambió. Volvé a ingresar.");
+    await updateProfile(user,{photoURL:url});renderAccount(user);
+    $("profilePhoto").value="";$("profileCamera").value="";$("profileSelection").textContent="Ninguna foto seleccionada.";
+    modal("profileModal",false);toast("Foto de perfil actualizada.");
+  }catch(err){toast(errorText(err))}finally{button.disabled=false;button.textContent="Guardar foto de perfil";}
+};
+function errorText(e){let m={"auth/email-already-in-use":"Ese correo ya tiene una cuenta.","auth/invalid-email":"El correo no es válido.","auth/weak-password":"La contraseña debe tener al menos 6 caracteres.","auth/invalid-credential":"Correo o contraseña incorrectos.","auth/operation-not-allowed":"Activá el método de acceso correspondiente en Firebase Authentication.","auth/popup-closed-by-user":"Se cerró la ventana de Google antes de completar el ingreso.","auth/unauthorized-domain":"Agregá el dominio de GitHub Pages a los dominios autorizados de Firebase Authentication.","permission-denied":"Firebase rechazó el acceso. Revisemos las reglas de Firestore."};return m[e.code]||"No se pudo completar: "+e.message}
+function formField([id,label,placeholder,required=true]){return `<div class="field"><label for="${id}">${esc(label)}${required?"":" (opcional)"}</label><input id="${id}" name="${id}" maxlength="120" placeholder="${esc(placeholder)}" ${required?"required":""}></div>`;}
+function renderPublishFields(){
+ const category=$("kind").value, selected=(intents[category]||[]).find(x=>x.id===$("intent")?.value);
+ if(!selected){$("dynamicFields").innerHTML="";return;}
+ const modeLabel=selected.mode==="permanente"?"Permanente":"Puntual";
+ const modeControl=selected.flex?`<select id="duration" required><option value="puntual" ${selected.mode==="puntual"?"selected":""}>Puntual · una oportunidad</option><option value="permanente" ${selected.mode==="permanente"?"selected":""}>Permanente · para recibir nuevos clientes</option></select>`:`<input type="hidden" id="duration" value="${selected.mode}"><b>${modeLabel}</b>`;
+ const provinces=Array.from($("province").options).filter(o=>o.value).map(o=>`<option>${esc(o.value)}</option>`).join("");
+ $("dynamicFields").innerHTML=`<div class="field intent-choice"><label for="duration">Modalidad de publicación</label>${modeControl}<small id="modeHelp" class="muted mode-help"></small></div>`+selected.fields.map(formField).join("")+field("title","Título de la publicación","Escribí un título")+`<div class="field"><label for="provincePost">Provincia</label><select id="provincePost" required><option value="">Seleccioná</option>${provinces}</select></div>`+field("localityPost","Localidad","Tu localidad")+`<div class="field"><label for="descriptionPost">Descripción</label><textarea id="descriptionPost" maxlength="1200" required placeholder="Contá los detalles importantes"></textarea></div>`;
+ const updateHelp=()=>{$("modeHelp").textContent=$("duration").value==="permanente"?"Pensada para ofrecer productos o servicios de forma continua.":"Pensada para una venta, contratación o necesidad específica.";};
+ $("duration").onchange=updateHelp;updateHelp();
+}
+$("kind").onchange=()=>{
+ const options=intents[$("kind").value]||[];
+ $("dynamicFields").innerHTML="";
+ $("intentFields").innerHTML=options.length?`<div class="field intent-choice"><label for="intent">¿Qué querés hacer?</label><select id="intent" required><option value="">Elegí una opción</option>${options.map(x=>`<option value="${x.id}">${esc(x.label)}</option>`).join("")}</select></div>`:"";
+ if(options.length){$("intent").onchange=renderPublishFields;if(options.length===1){$("intent").value=options[0].id;renderPublishFields();}}
+};
+$("publishForm").onsubmit=async e=>{e.preventDefault();const user=auth.currentUser;if(!user){modal("publishModal",false);modal("loginModal");return}const category=$("kind").value,intent=$("intent")?.value,duration=$("duration")?.value,selected=(intents[category]||[]).find(x=>x.id===intent),title=$("title")?.value.trim(),province=$("provincePost")?.value,locality=$("localityPost")?.value.trim(),description=$("descriptionPost")?.value.trim(),files=[...($("publicationPhotos").files||[])];if(!category||!selected||!["puntual","permanente"].includes(duration)||(!selected.flex&&duration!==selected.mode)||!title||!province||!locality||!description){toast("Completá los campos obligatorios.");return}if(files.length>8){toast("Podés subir hasta 8 fotos por publicación.");return}try{files.forEach(validateImage)}catch(err){toast(errorText(err));return}let extras={intent,duration};selected.fields.map(f=>f[0]).forEach(id=>{let el=$(id);if(el&&el.value.trim())extras[id]=el.value.trim()});const button=e.target.querySelector('button[type="submit"],button:not([type])');if(button){button.disabled=true;button.textContent="Publicando…"}try{const publicationRef=doc(collection(db,"publications"));const imageUrls=[];for(let i=0;i<files.length;i++){if(button)button.textContent=`Subiendo foto ${i+1} de ${files.length}…`;imageUrls.push(await uploadImage(user,files[i],"publication"))}if(auth.currentUser?.uid!==user.uid)throw new Error("La sesión cambió. Volvé a ingresar.");if(button)button.textContent="Guardando publicación…";await setDoc(publicationRef,{category,title,province,locality,description,details:extras,imageUrls,ownerUid:user.uid,ownerName:user.displayName||"Usuario",ownerPhoto:user.photoURL||"",status:"published",createdAt:serverTimestamp()});modal("publishModal",false);e.target.reset();$("intentFields").innerHTML="";$("dynamicFields").innerHTML="";toast("¡Publicación compartida en RedImpulso!")}catch(err){toast(errorText(err))}finally{if(button){button.disabled=false;button.textContent="Publicar"}}};
+let sharedChecked=false;
+const postsQuery=query(collection(db,"publications"),where("status","==","published"));onSnapshot(postsQuery,snap=>{allPosts=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));render();if($("detailModal").classList.contains("open"))drawDetail();if(!sharedChecked){sharedChecked=true;openSharedDetail();}},err=>{$("status").textContent="No se pudieron cargar las publicaciones.";toast(errorText(err))});
+</script>
+</body></html>
