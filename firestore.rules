@@ -1,11 +1,89 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /publications/{publicationId} {
-      // Las publicaciones publicadas pueden ser vistas por cualquier visitante.
-      allow read: if resource.data.status == "published";
 
-      // Solo una persona autenticada puede crear publicaciones a su nombre.
+    // Perfil público: únicamente nombre y foto, vinculados al UID autenticado.
+    match /publicProfiles/{uid} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['name','photo','updatedAt'])
+        && request.resource.data.keys().hasOnly(['name','photo','updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.photo is string
+        && request.resource.data.photo.size() <= 2048
+        && (request.resource.data.photo == '' || request.resource.data.photo.matches('https://.+'))
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /publications/{publicationId} {
+      function ownerOfActivePost() {
+        return request.auth != null
+          && resource.data.ownerUid == request.auth.uid
+          && resource.data.status == 'published';
+      }
+      function validPhotoAt(urls, index) {
+        return urls.size() <= index
+          || (urls[index] is string && urls[index].size() <= 2048
+            && urls[index].matches('https://.+'));
+      }
+      function validGallery(urls) {
+        return urls is list && urls.size() <= 8
+          && validPhotoAt(urls,0) && validPhotoAt(urls,1)
+          && validPhotoAt(urls,2) && validPhotoAt(urls,3)
+          && validPhotoAt(urls,4) && validPhotoAt(urls,5)
+          && validPhotoAt(urls,6) && validPhotoAt(urls,7);
+      }
+      function validDetailField(after, changed, key) {
+        return !changed.hasAny([key])
+          || (after.get(key,'') is string && after.get(key,'').size() <= 120);
+      }
+      function validDetailEdit(before, after) {
+        let changed = after.diff(before).affectedKeys();
+        return changed.hasOnly(['role','schedule','trade','experience','education','salary','company','requirements','product','condition','price','activity','offer','need'])
+          && validDetailField(after,changed,'role')
+          && validDetailField(after,changed,'schedule')
+          && validDetailField(after,changed,'trade')
+          && validDetailField(after,changed,'experience')
+          && validDetailField(after,changed,'education')
+          && validDetailField(after,changed,'salary')
+          && validDetailField(after,changed,'company')
+          && validDetailField(after,changed,'requirements')
+          && validDetailField(after,changed,'product')
+          && validDetailField(after,changed,'condition')
+          && validDetailField(after,changed,'price')
+          && validDetailField(after,changed,'activity')
+          && validDetailField(after,changed,'offer')
+          && validDetailField(after,changed,'need');
+      }
+      function validEdit() {
+        let p = request.resource.data;
+        let changed = p.diff(resource.data).affectedKeys();
+        let oldDetails = resource.data.get('details',{});
+        return changed.hasOnly(['title','description','province','locality','details','imageUrls','updatedAt'])
+          && p.title is string && p.title.size() > 0 && p.title.size() <= 120
+          && p.description is string && p.description.size() > 0 && p.description.size() <= 1200
+          && p.province is string && p.province.size() > 0 && p.province.size() <= 120
+          && p.locality is string && p.locality.size() > 0 && p.locality.size() <= 120
+          && validGallery(p.imageUrls)
+          && p.updatedAt == request.time
+          && (!changed.hasAny(['details'])
+            || (p.details is map
+              && validDetailEdit(oldDetails is map ? oldDetails : {},p.details)));
+      }
+      function validWithdrawal() {
+        return request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status','withdrawReason','withdrawnAt'])
+          && request.resource.data.status == 'withdrawn'
+          && request.resource.data.withdrawReason in ['redimpulso','outside','cancel','mistake']
+          && request.resource.data.withdrawnAt == request.time;
+      }
+
+      allow read: if resource.data.status == "published";
       allow create: if request.auth != null
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.status == "published"
@@ -17,11 +95,100 @@ service cloud.firestore {
         && request.resource.data.category is string
         && request.resource.data.province is string
         && request.resource.data.locality is string
-        && request.resource.data.imageUrls is list
-        && request.resource.data.imageUrls.size() <= 8;
+        && validGallery(request.resource.data.imageUrls);
 
-      // Edición y eliminación quedan deshabilitadas en esta versión inicial.
-      allow update, delete: if false;
+      allow update: if ownerOfActivePost() && (validEdit() || validWithdrawal());
+      allow delete: if false;
+    }
+
+    match /conversations/{conversationId} {
+      function signedIn() { return request.auth != null; }
+      function member(c) { return signedIn() && request.auth.uid in c.participantIds; }
+      function publication(c) {
+        return get(/databases/$(database)/documents/publications/$(c.postId)).data;
+      }
+      function activePublication(c) {
+        let p = publication(c);
+        return p.status == 'published' && p.ownerUid == c.ownerUid;
+      }
+      function fallback(value, defaultValue) { return value == null ? defaultValue : value; }
+      function validIdentity(c) {
+        let p = publication(c);
+        return c.ownerUid == p.ownerUid && c.postTitle == p.title
+          && c.ownerName == fallback(p.get('ownerName', 'Usuario'), 'Usuario')
+          && c.ownerPhoto == fallback(p.get('ownerPhoto', ''), '')
+          && c.buyerName == fallback(request.auth.token.get('name', 'Usuario'), 'Usuario')
+          && c.buyerPhoto == fallback(request.auth.token.get('picture', ''), '')
+          && c.ownerName is string && c.ownerName.size() <= 120
+          && c.buyerName is string && c.buyerName.size() <= 120
+          && c.ownerPhoto is string && c.ownerPhoto.size() <= 2048
+          && c.buyerPhoto is string && c.buyerPhoto.size() <= 2048;
+      }
+      function newMessage(c) {
+        let path = /databases/$(database)/documents/conversations/$(conversationId)/messages/$(c.lastMessageId);
+        return c.lastMessageId is string && c.lastMessageId.size() == 20
+          && c.lastSenderUid == request.auth.uid && c.lastActivity == request.time
+          && !exists(path) && existsAfter(path)
+          && getAfter(path).data.senderUid == request.auth.uid
+          && getAfter(path).data.createdAt == request.time;
+      }
+      function validNewConversation(c) {
+        return c.keys().hasAll(['postId','postTitle','ownerUid','buyerUid','participantIds','ownerName','ownerPhoto','buyerName','buyerPhoto','createdAt','lastActivity','lastMessageId','lastSenderUid','readOwnerId','readBuyerId'])
+          && c.keys().hasOnly(['postId','postTitle','ownerUid','buyerUid','participantIds','ownerName','ownerPhoto','buyerName','buyerPhoto','createdAt','lastActivity','lastMessageId','lastSenderUid','readOwnerId','readBuyerId'])
+          && c.postId is string && c.postId.size() > 0 && c.postId.size() <= 1500
+          && c.buyerUid == request.auth.uid && c.ownerUid is string && c.ownerUid != c.buyerUid
+          && conversationId == c.postId + '~' + c.buyerUid
+          && c.participantIds == [c.ownerUid,c.buyerUid]
+          && c.createdAt == request.time && c.readOwnerId == '' && c.readBuyerId == c.lastMessageId
+          && activePublication(c) && validIdentity(c) && newMessage(c);
+      }
+      function validSend(before, after) {
+        let changed = after.diff(before).affectedKeys();
+        return activePublication(before) && newMessage(after)
+          && ((request.auth.uid == before.ownerUid
+            && changed.hasOnly(['lastActivity','lastMessageId','lastSenderUid','readOwnerId'])
+            && after.readOwnerId == after.lastMessageId)
+          || (request.auth.uid == before.buyerUid
+            && changed.hasOnly(['lastActivity','lastMessageId','lastSenderUid','readBuyerId'])
+            && after.readBuyerId == after.lastMessageId));
+      }
+      function validRead(before, after) {
+        let changed = after.diff(before).affectedKeys();
+        return activePublication(before) && ((request.auth.uid == before.ownerUid && changed.hasOnly(['readOwnerId'])
+          && after.readOwnerId == before.lastMessageId)
+          || (request.auth.uid == before.buyerUid && changed.hasOnly(['readBuyerId'])
+          && after.readBuyerId == before.lastMessageId));
+      }
+
+      allow get: if signedIn() && (resource == null || (member(resource.data) && activePublication(resource.data)));
+      allow list: if member(resource.data) && request.query.limit <= 50;
+      allow create: if signedIn() && validNewConversation(request.resource.data);
+      allow update: if member(resource.data) && (validRead(resource.data,request.resource.data)
+        || validSend(resource.data,request.resource.data));
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function parentPath() {
+          return /databases/$(database)/documents/conversations/$(conversationId);
+        }
+        function parentMember() {
+          let c = get(parentPath()).data;
+          return member(c) && activePublication(c);
+        }
+        function validMessage(m) {
+          let c = getAfter(parentPath()).data;
+          return member(c) && c.lastMessageId == messageId && c.lastSenderUid == request.auth.uid
+            && c.lastActivity == request.time
+            && m.keys().hasAll(['senderUid','text','createdAt'])
+            && m.keys().hasOnly(['senderUid','text','createdAt'])
+            && m.senderUid == request.auth.uid && m.createdAt == request.time
+            && m.text is string && m.text.size() > 0 && m.text.size() <= 1000;
+        }
+        allow get: if parentMember();
+        allow list: if parentMember() && request.query.limit <= 100;
+        allow create: if signedIn() && validMessage(request.resource.data);
+        allow update, delete: if false;
+      }
     }
   }
 }
