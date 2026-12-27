@@ -59,9 +59,29 @@ service cloud.firestore {
         return !changed.hasAny([key])
           || (after.get(key,'') is string && after.get(key,'').size() <= 120);
       }
-      function validDetailEdit(before, after) {
+      // Subrubros: el código del rubro debe corresponder a la categoría.
+      function validSubcategory(category, value) {
+        return value is string && (
+          (category == 'Empleos' && value in ['comercio','administracion','construccion','gastronomia','transporte','limpieza','industria','tecnologia','salud','educacion','seguridad','otros'])
+          || (category == 'Servicios' && value in ['electricidad','plomeria','construccion','pintura','carpinteria','reparaciones','informatica','climatizacion','mecanica','jardineria','limpieza','costura','belleza','transporte','profesionales','otros'])
+          || (category == 'Compra y venta' && value in ['tecnologia','celulares','vehiculos','repuestos','hogar','electrodomesticos','ropa','herramientas','deportes','infantil','belleza','libros','mascotas','otros'])
+          || (category == 'Emprendimientos' && value in ['gastronomia','indumentaria','belleza','artesanias','hogar','regalos','digital','otros'])
+          || (category == 'Empresas' && value in ['comercios','distribuidores','industria','construccion','profesionales','gastronomia','tecnologia','logistica','otros'])
+          || (category == 'Pedidos y necesidades' && value in ['alimentos','hogar','vestimenta','educacion','movilidad','servicios','otros'])
+        );
+      }
+      function validOptionalSubcategory(p) {
+        let details = p.get('details',{});
+        return details is map
+          && (!details.keys().hasAny(['subcategory'])
+            || validSubcategory(p.category,details.subcategory));
+      }
+      function validDetailEdit(before, after, category) {
         let changed = after.diff(before).affectedKeys();
-        return changed.hasOnly(['role','schedule','trade','experience','education','salary','company','requirements','product','condition','price','activity','offer','need'])
+        return changed.hasOnly(['role','schedule','trade','experience','education','salary','company','requirements','product','condition','price','activity','offer','need','subcategory'])
+          && (!changed.hasAny(['subcategory'])
+            || !after.keys().hasAny(['subcategory'])
+            || validSubcategory(category,after.subcategory))
           && validDetailField(after,changed,'role')
           && validDetailField(after,changed,'schedule')
           && validDetailField(after,changed,'trade')
@@ -90,7 +110,7 @@ service cloud.firestore {
           && p.updatedAt == request.time
           && (!changed.hasAny(['details'])
             || (p.details is map
-              && validDetailEdit(oldDetails is map ? oldDetails : {},p.details)));
+              && validDetailEdit(oldDetails is map ? oldDetails : {},p.details,p.category)));
       }
       function validWithdrawal() {
         return request.resource.data.diff(resource.data).affectedKeys()
@@ -112,7 +132,8 @@ service cloud.firestore {
         && request.resource.data.category is string
         && request.resource.data.province is string
         && request.resource.data.locality is string
-        && validGallery(request.resource.data.imageUrls);
+        && validGallery(request.resource.data.imageUrls)
+        && validOptionalSubcategory(request.resource.data);
 
       allow update: if ownerOfActivePost() && (validEdit() || validWithdrawal());
       allow delete: if false;
@@ -209,4 +230,5 @@ service cloud.firestore {
     }
   }
 }
+
 

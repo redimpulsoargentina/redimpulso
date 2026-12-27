@@ -170,6 +170,54 @@ button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3p
  .nav .actions .logout-button{padding:8px 10px;min-height:38px;font-size:13px;gap:5px}
 }
 @media(max-width:360px){.nav .account-greeting{display:none}.nav .actions .logout-button{padding:8px 9px}}
+
+/* Submenú por rubros · identidad RedImpulso */
+.categories .cat{display:grid;grid-template-columns:45px 1fr;align-items:center;column-gap:10px;row-gap:0;min-height:88px;border-radius:15px;padding:13px 14px;transition:border-color .15s,background .15s}
+.categories .cat .category-icon{grid-row:1/3;display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#edf3ff;font-size:23px}
+.categories .cat b{line-height:1.3;font-size:15px;align-self:end}
+.categories .cat small{line-height:1.3;align-self:start;margin-top:4px}
+.categories .cat:hover{border-color:#9eb9eb;background:#f8faff}
+.categories .cat.active{border:1px solid #3569d4;background:#eaf1ff;box-shadow:0 0 0 1px #3569d4}
+.subcategories{position:relative;border-radius:17px;border-color:#dce5f3;padding:19px;margin-top:17px;scroll-margin-top:90px}
+.submenu-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.submenu-head h3{display:flex;align-items:center;gap:8px;font-size:21px;margin:0;color:var(--navy);letter-spacing:-.02em}
+.submenu-close{flex:none;padding:6px 10px;font-size:12px;color:var(--muted)}
+.submenu-label{display:block;margin:0 0 8px;color:var(--navy);font-size:13px;font-weight:800}
+.submenu-intents{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;margin-bottom:18px}
+.sub-intent{display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 11px;border-radius:11px;border:1px solid #e1e8f4;background:#f7f9fd;color:#34476b;font-weight:750;font-size:13px;text-align:center}
+.sub-intent:hover{background:#edf3ff}
+.sub-intent[aria-pressed="true"]{background:#e8f0ff;border-color:#3569d4;color:#2453a7;box-shadow:inset 0 0 0 1px #3569d4}
+.rubric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rubric-filter{display:flex;align-items:center;gap:8px;min-height:49px;padding:10px 11px;border:1px solid #e5eaf2;background:#fff;border-radius:11px;color:#263a5c;text-align:left;font-size:13px;line-height:1.25;font-weight:650;min-width:0;overflow-wrap:anywhere}
+.rubric-filter:hover{border-color:#91afe5;background:#f7faff}
+.rubric-filter[aria-pressed="true"]{border-color:#3569d4;background:#edf3ff;color:#244f9e;box-shadow:inset 0 0 0 1px #3569d4}
+.rubric-icon{width:27px;flex:none;font-size:19px;text-align:center}
+.rubric-filter.all-rubrics .rubric-icon{font-size:18px;color:#3569d4;font-weight:900}
+.submenu-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}
+.submenu-footer .btn{flex:1;min-width:130px;min-height:44px}
+.tag.rubric{background:#f3edff;color:#5e4596}
+#postsSection{scroll-margin-top:90px}
+.rubric-field{background:#f7f9fd;border:1px solid #e4eaf5;padding:12px;border-radius:12px}
+.rubric-field label{font-weight:800}
+.rubric-field select{font-size:16px}
+@media(max-width:700px){
+ .categories .cat{grid-template-columns:1fr;gap:5px;padding:12px;min-height:104px;align-items:start}
+ .categories .cat .category-icon{grid-row:auto;width:39px;height:39px;font-size:21px}
+ .categories .cat small{margin-top:0;font-size:11px}
+ .categories .cat b{font-size:14px}
+ .subcategories{padding:14px;scroll-margin-top:75px}
+ .submenu-head h3{font-size:19px}
+ .rubric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .rubric-filter{padding:9px 7px;gap:5px;min-height:53px;font-size:12px}
+ .rubric-icon{width:24px;font-size:18px}
+ .submenu-intents{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sub-intent{font-size:12px;padding:8px}
+ .submenu-footer{gap:7px}
+ .submenu-footer .btn{min-width:unset;font-size:12px}
+ #postsSection{scroll-margin-top:75px}
+}
+@media(max-width:335px){.rubric-filter{font-size:11px}.rubric-icon{width:20px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.categories .cat{transition:none}}
 </style>
 </head>
 <body>
@@ -180,7 +228,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3p
 <div class="search"><input id="query" placeholder="¿Qué estás buscando? Ej. electricista"><select id="province"><option value="">Toda Argentina</option><option>Buenos Aires</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Ciudad Autónoma de Buenos Aires</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></select><input id="locality" placeholder="Localidad"><button class="btn primary" id="search">Buscar</button></div>
 </div></div>
 <section class="wrap"><div class="heading"><div><h2>Explorá por categoría</h2><div class="muted">Elegí qué oportunidad querés encontrar.</div></div><button class="btn light" id="all">Ver todo</button></div><div class="categories" id="categories"></div><div class="subcategories" id="subcategories" hidden></div></section>
-<section style="background:white"><div class="wrap"><div class="heading"><div><h2 id="postsHeading">Publicaciones recientes</h2><div class="muted" id="status">Conectando con RedImpulso…</div></div><button class="btn primary" id="publishOpen">＋ Publicar</button></div><div class="cards" id="cards"><div class="empty">Cargando publicaciones…</div></div></div></section>
+<section id="postsSection" style="background:white"><div class="wrap"><div class="heading"><div><h2 id="postsHeading">Publicaciones recientes</h2><div class="muted" id="status">Conectando con RedImpulso…</div></div><button class="btn primary" id="publishOpen">＋ Publicar</button></div><div class="cards" id="cards"><div class="empty">Cargando publicaciones…</div></div></div></section>
 </div>
 <section class="favorite-view wrap" id="favoritesView" hidden aria-labelledby="favoritesHeading">
 <div class="heading"><div><h1 id="favoritesHeading" tabindex="-1">Tus favoritos</h1><p class="muted" id="favoritesStatus" aria-live="polite" style="margin:0">Guardá las publicaciones que te interesan.</p></div><button type="button" class="btn outline" id="favoritesBack">Volver al inicio</button></div>
@@ -231,7 +279,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3p
 <div class="modal" id="profileModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Mi perfil</h2><div id="profileCurrent" class="muted" style="margin-bottom:12px"></div><div class="field photo-options"><label for="profilePhoto">Elegir foto de la galería</label><input id="profilePhoto" type="file" accept="image/*"><label for="profileCamera">Sacar una foto con la cámara</label><input id="profileCamera" type="file" accept="image/*" capture="user"><small id="profileSelection" class="muted" aria-live="polite">Ninguna foto seleccionada.</small></div><button class="btn primary" id="saveProfilePhoto" style="width:100%">Guardar foto de perfil</button><p class="notice" style="margin-top:12px">La foto será visible en tu perfil. Se reduce automáticamente antes de subirla. Elegí una imagen de hasta 25 MB que tu navegador pueda abrir.</p></div></div>
 <div class="modal" id="publishModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Crear publicación</h2><p class="notice" style="margin:0 0 12px;color:#176749;background:#e8f6ef;font-weight:700">Publicar en RedImpulso es gratis.</p><form id="publishForm">
 <div class="field"><label>¿Qué querés publicar?</label><select id="kind" required><option value="">Seleccioná una categoría</option><option>Empleos</option><option>Servicios</option><option>Compra y venta</option><option>Emprendimientos</option><option>Empresas</option><option>Pedidos y necesidades</option></select></div>
-<div id="intentFields"></div><div id="dynamicFields"></div><div class="field"><label>Fotos (opcional, hasta 8)</label><input id="publicationPhotos" type="file" accept="image/*" multiple><small class="muted">Elegí hasta 8 imágenes de hasta 25 MB cada una. Se comprimen automáticamente antes de subirlas.</small></div><div class="notice">No incluyas teléfonos, correos, domicilios particulares, CBU, alias ni datos sensibles en la publicación pública. Esta versión inicial guarda publicaciones en Firestore.</div><button class="btn primary" style="width:100%;margin-top:12px">Publicar</button></form></div></div>
+<div id="intentFields"></div><div id="rubricFields"></div><div id="dynamicFields"></div><div class="field"><label>Fotos (opcional, hasta 8)</label><input id="publicationPhotos" type="file" accept="image/*" multiple><small class="muted">Elegí hasta 8 imágenes de hasta 25 MB cada una. Se comprimen automáticamente antes de subirlas.</small></div><div class="notice">No incluyas teléfonos, correos, domicilios particulares, CBU, alias ni datos sensibles en la publicación pública. Esta versión inicial guarda publicaciones en Firestore.</div><button class="btn primary" style="width:100%;margin-top:12px">Publicar</button></form></div></div>
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailHeading"><div class="dialog detail-dialog"><button class="close" data-close aria-label="Cerrar publicación">✕</button><h2 id="detailHeading">Detalle de publicación</h2><div id="detailContent"></div></div></div>
 <div class="modal" id="inboxModal" role="dialog" aria-modal="true" aria-labelledby="inboxHeading"><div class="dialog chat-dialog"><div class="chat-top"><button class="btn outline" id="inboxClose" type="button">‹ Volver al inicio</button><button class="btn light" id="soundToggle" type="button" aria-pressed="false">🔇 Sonido apagado</button></div><h2 id="inboxHeading">Mis mensajes</h2><p class="muted">Conversaciones privadas · últimas 50</p><div id="inboxList" aria-live="polite"></div></div></div>
 <div class="modal" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="chatHeading"><div class="dialog chat-dialog"><div class="chat-top"><button class="btn outline" id="chatBack" type="button">‹ Mensajes</button><button class="btn primary" id="chatClose" type="button">⌂ Volver al inicio</button></div><h2 id="chatHeading" style="margin-top:10px">Chat privado</h2><div id="chatPerson" class="chat-person"></div><div id="chatPost" class="notice chat-post"></div><p class="notice">No compartas claves ni datos bancarios. Cuando se retire una publicación, su chat dejará de estar disponible. La eliminación definitiva de los datos se incorporará en una próxima versión.</p><div class="muted">Últimos 100 mensajes</div><div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div><form id="chatForm" class="chat-compose"><textarea id="chatInput" aria-label="Escribí tu mensaje" placeholder="Escribí tu mensaje…" maxlength="1000" rows="2" required></textarea><button id="chatSend" class="btn primary" type="submit" disabled>Enviar</button></form><div id="chatStatus" class="muted chat-status" role="status"></div></div></div>
@@ -241,7 +289,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3p
 <div class="field"><label for="editProvince">Provincia</label><select id="editProvince" required></select></div>
 <div class="field"><label for="editLocality">Localidad</label><input id="editLocality" maxlength="120" required></div>
 <div class="field"><label for="editDescription">Descripción</label><textarea id="editDescription" maxlength="1200" rows="5" required></textarea></div>
-<div id="editExtraFields"></div>
+<div class="field rubric-field" id="editRubricField" hidden><label for="editRubric">Rubro de la publicación</label><select id="editRubric"></select><small class="muted">Elegí el rubro para que más personas puedan encontrar tu publicación.</small></div><div id="editExtraFields"></div>
 <div class="field"><label>Fotos de la publicación</label><div id="editPhotos" class="edit-photos"></div><div id="editPhotoCount" class="muted" aria-live="polite"></div><label for="editFiles" style="margin-top:12px">Agregar fotos</label><input id="editFiles" type="file" accept="image/*" multiple><small class="muted">Hasta 8 fotos en total. Quitá las que quieras reemplazar y agregá las nuevas. Los cambios se aplican al guardar.</small></div>
 <p class="notice">Tu publicación y sus conversaciones se conservan. Las fotos que quites dejarán de mostrarse, pero esta versión no elimina los archivos del servidor.</p>
 <div class="edit-footer"><button type="button" class="btn outline" id="editCancel">Cancelar</button><button type="submit" class="btn primary" id="editSave">Guardar cambios</button></div>
@@ -367,21 +415,67 @@ const intents={
  "Empresas":[{id:"business_offer",label:"Ofrezco productos o servicios",browse:"Empresas y comercios",hint:"Descubrí negocios y proveedores.",mode:"permanente",flex:true,fields:[["company","Nombre de la empresa o comercio","Ej. mi comercio"],["activity","Rubro o actividad","Ej. perfumería"],["offer","Qué ofrecés","Ej. perfumes y cosméticos"]]},{id:"business_seek",label:"Busco empresas",browse:"Personas que buscan empresas",hint:"Encontrá solicitudes de proveedores y comercios.",mode:"puntual",fields:[["activity","Rubro buscado","Ej. distribuidora"],["need","Qué necesitás","Ej. proveedor de ropa"]]}],
  "Pedidos y necesidades":[{id:"request",label:"Publico una necesidad",browse:"Pedidos y necesidades",hint:"Encontrá pedidos de ayuda o necesidades puntuales.",mode:"puntual",fields:[["need","Qué necesitás","Ej. reparar una heladera"]]}]
 };
-let activeCategory="",activeIntent="",allPosts=[],postsReady=false,postsConfirmed=false;
-function postIntent(post){return (intents[post.category]||[]).find(item=>item.id===post.details?.intent);}
-function postTags(post){const intent=postIntent(post),mode=post.details?.duration;return `<div class="post-tags"><span class="tag">${esc(post.category)}</span>${intent?`<span class="tag">${esc(intent.label)}</span>`:""}${intent&&["puntual","permanente"].includes(mode)?`<span class="tag mode">${mode==="puntual"?"Puntual":"Permanente"}</span>`:""}</div>`;}
-function renderSubcategories(){
- const panel=$("subcategories");panel.hidden=!activeCategory;
- document.querySelectorAll("[data-cat]").forEach(b=>{const selected=b.dataset.cat===activeCategory;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected));});
- if(!activeCategory){panel.innerHTML="";return;}
- const options=intents[activeCategory]||[];
- panel.innerHTML=`<h3>${esc(activeCategory)}</h3><div class="muted">Elegí qué publicaciones querés ver.</div><div class="sub-options"><button type="button" class="btn outline" data-intent="" aria-pressed="${activeIntent===""}">Ver todas</button>${options.map(item=>`<button type="button" class="btn outline" data-intent="${item.id}" aria-pressed="${activeIntent===item.id}">${esc(item.browse)}<small class="muted" style="display:block;color:inherit;font-weight:400">${esc(item.hint)}</small></button>`).join("")}</div><div class="sub-actions"><button class="btn primary" id="categoryPublish">＋ Publicar en ${esc(activeCategory)}</button></div>`;
- panel.querySelectorAll("[data-intent]").forEach(b=>b.onclick=()=>{activeIntent=b.dataset.intent;render();});
- $("categoryPublish").onclick=()=>openPublish(activeCategory);
+const RUBRICS={"Empleos":[["comercio","Comercio y ventas","🛒"],["administracion","Administración y atención","🗂️"],["construccion","Construcción y oficios","👷"],["gastronomia","Gastronomía","🍽️"],["transporte","Transporte y logística","🚚"],["limpieza","Limpieza y mantenimiento","🧹"],["industria","Industria y producción","🏭"],["tecnologia","Tecnología e informática","💻"],["salud","Salud y cuidados","🩺"],["educacion","Educación","📚"],["seguridad","Seguridad y vigilancia","🦺"],["otros","Otros empleos","📋"]],"Servicios":[["electricidad","Electricidad","💡"],["plomeria","Plomería y gas","🚰"],["construccion","Albañilería y construcción","🧱"],["pintura","Pintura y decoración","🎨"],["carpinteria","Carpintería y herrería","🪚"],["reparaciones","Reparación de electrodomésticos","🔧"],["informatica","Informática y celulares","💻"],["climatizacion","Refrigeración y climatización","❄️"],["mecanica","Mecánica y automotor","🛠️"],["jardineria","Jardinería","🌱"],["limpieza","Limpieza y mantenimiento","🧹"],["costura","Costura y arreglos","🧵"],["belleza","Peluquería y belleza","✂️"],["transporte","Fletes y mudanzas","🚚"],["profesionales","Servicios profesionales","📋"],["otros","Otros servicios","🧰"]],"Compra y venta":[["tecnologia","Tecnología e informática","💻"],["celulares","Celulares y accesorios","📱"],["vehiculos","Vehículos y motos","🚗"],["repuestos","Repuestos y accesorios","🛞"],["hogar","Hogar y muebles","🛋️"],["electrodomesticos","Electrodomésticos","🧺"],["ropa","Ropa y calzado","👕"],["herramientas","Herramientas y construcción","🛠️"],["deportes","Deportes y aire libre","⚽"],["infantil","Bebés y juguetes","🧸"],["belleza","Belleza y perfumería","🧴"],["libros","Libros y entretenimiento","📚"],["mascotas","Artículos para mascotas","🐾"],["otros","Otros productos","📦"]],"Emprendimientos":[["gastronomia","Gastronomía y repostería","🍰"],["indumentaria","Indumentaria y accesorios","👗"],["belleza","Belleza y cuidado personal","🧴"],["artesanias","Artesanías y decoración","🎨"],["hogar","Productos para el hogar","🏠"],["regalos","Regalos y eventos","🎁"],["digital","Diseño y productos digitales","💻"],["otros","Otros emprendimientos","🚀"]],"Empresas":[["comercios","Comercios","🏪"],["distribuidores","Distribuidores y mayoristas","📦"],["industria","Industria y fabricación","🏭"],["construccion","Construcción e instalaciones","🧱"],["profesionales","Servicios profesionales","📋"],["gastronomia","Gastronomía y hotelería","🍽️"],["tecnologia","Tecnología y comunicaciones","💻"],["logistica","Transporte y logística","🚚"],["otros","Otras empresas","🏢"]],"Pedidos y necesidades":[["alimentos","Alimentos y artículos básicos","🛒"],["hogar","Artículos para el hogar","🏠"],["vestimenta","Vestimenta y calzado","👕"],["educacion","Educación y útiles","📚"],["movilidad","Transporte y movilidad","🚌"],["servicios","Servicios y asistencia","🤝"],["otros","Otras necesidades","🙋"]]};
+const NO_RUBRIC="__unclassified__";
+let activeCategory="",activeIntent="",activeRubric="",allPosts=[],postsReady=false,postsConfirmed=false;
+function rubricsFor(category){return Object.prototype.hasOwnProperty.call(RUBRICS,category)?RUBRICS[category]:[];}
+function intentsFor(category){return Object.prototype.hasOwnProperty.call(intents,category)?intents[category]:[];}
+function rubricFor(category,id){return rubricsFor(category).find(row=>row[0]===id);}
+function postRubric(post){return rubricFor(post.category,post.details?.subcategory);}
+function validRubric(category,id){return Boolean(rubricFor(category,id));}
+function rubricOptions(category,blankLabel="Seleccioná un rubro"){
+ return `<option value="">${esc(blankLabel)}</option>`+rubricsFor(category).map(([id,label])=>`<option value="${esc(id)}">${esc(label)}</option>`).join("");
 }
-function openPublish(category=""){
+function normalizeSearch(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
+function matchesPost(post,filters){
+ const intent=postIntent(post),rubric=postRubric(post);
+ const searchable=normalizeSearch([post.title,post.description,post.category,intent?.label,rubric?.[1],...Object.values(post.details||{}).filter(v=>typeof v==="string"),post.trade].join(" "));
+ return (!filters.category||post.category===filters.category)
+  &&(!filters.intent||(filters.intent==="legacy"?!intent:intent?.id===filters.intent))
+  &&(!filters.rubric||(filters.rubric===NO_RUBRIC?!rubric:rubric?.[0]===filters.rubric))
+  &&(!filters.province||post.province===filters.province)
+  &&(!filters.locality||normalizeSearch(post.locality).includes(normalizeSearch(filters.locality)))
+  &&(!filters.query||searchable.includes(normalizeSearch(filters.query)));
+}
+function scrollToSection(id){
+ const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ $(id).scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"});
+}
+function postIntent(post){return intentsFor(post.category).find(item=>item.id===post.details?.intent);}
+function postTags(post){
+ const intent=postIntent(post),mode=post.details?.duration,rubric=postRubric(post);
+ return `<div class="post-tags"><span class="tag">${esc(post.category)}</span>${intent?`<span class="tag">${esc(intent.label)}</span>`:""}${rubric?`<span class="tag rubric">${esc(rubric[1])}</span>`:""}${intent&&["puntual","permanente"].includes(mode)?`<span class="tag mode">${mode==="puntual"?"Puntual":"Permanente"}</span>`:""}</div>`;
+}
+function renderSubcategories(resultCount=0){
+ const panel=$("subcategories");panel.hidden=!activeCategory;
+ document.querySelectorAll("[data-cat]").forEach(b=>{const selected=b.dataset.cat===activeCategory;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected));b.setAttribute("aria-expanded",String(selected));});
+ if(!activeCategory){panel.innerHTML="";return;}
+ const prevFocus=panel.contains(document.activeElement)?document.activeElement:null;
+ const focusIntent=prevFocus?.dataset?.intent,focusRubric=prevFocus?.dataset?.rubric,focusId=prevFocus?.id;
+ const cat=categories.find(row=>row[0]===activeCategory);
+ const options=intentsFor(activeCategory),rubrics=rubricsFor(activeCategory);
+ const categoryPosts=allPosts.filter(p=>p.category===activeCategory);
+ const legacy=categoryPosts.some(p=>!postIntent(p))||activeIntent==="legacy";
+ const unclassified=categoryPosts.some(p=>!postRubric(p))||activeRubric===NO_RUBRIC;
+ const intentButton=(id,label)=>`<button type="button" class="sub-intent" data-intent="${esc(id)}" aria-pressed="${activeIntent===id}">${esc(label)}</button>`;
+ const rubricButton=(id,label,icon)=>`<button type="button" class="rubric-filter${id===""?" all-rubrics":""}" data-rubric="${esc(id)}" aria-pressed="${activeRubric===id}"><span class="rubric-icon" aria-hidden="true">${esc(icon)}</span><span>${esc(label)}</span></button>`;
+ panel.innerHTML=`<div class="submenu-head"><h3><span aria-hidden="true">${esc(cat?.[1]||"")}</span>${esc(activeCategory)}</h3><button type="button" class="btn outline submenu-close" id="closeSubmenu">Cerrar</button></div>
+ <span class="submenu-label">Tipo de publicación</span><div class="submenu-intents" role="group" aria-label="Tipo de publicación">${intentButton("","Todas")}${options.map(item=>intentButton(item.id,item.label)).join("")}${legacy?intentButton("legacy","Anuncios anteriores"):""}</div>
+ <span class="submenu-label">Elegí un rubro</span><div class="rubric-grid" role="group" aria-label="Rubros de ${esc(activeCategory)}">${rubricButton("","Todos los rubros","▦")}${rubrics.map(([id,label,icon])=>rubricButton(id,label,icon)).join("")}${unclassified?rubricButton(NO_RUBRIC,"Sin rubro asignado","📋"):""}</div>
+ <div class="submenu-footer"><button class="btn outline" type="button" id="submenuResults">Ver ${postsReady?resultCount+" "+(resultCount===1?"publicación":"publicaciones"):"publicaciones"}</button><button class="btn primary" type="button" id="categoryPublish">＋ Publicar gratis</button></div>`;
+ panel.querySelectorAll("[data-intent]").forEach(b=>b.onclick=()=>{activeIntent=b.dataset.intent;render();});
+ panel.querySelectorAll("[data-rubric]").forEach(b=>b.onclick=()=>{activeRubric=b.dataset.rubric;render();});
+ $("closeSubmenu").onclick=()=>{const current=activeCategory;activeCategory=activeIntent=activeRubric="";render();[...document.querySelectorAll("[data-cat]")].find(b=>b.dataset.cat===current)?.focus();};
+ $("submenuResults").onclick=()=>scrollToSection("postsSection");
+ $("categoryPublish").onclick=()=>openPublish(activeCategory,activeIntent,activeRubric);
+ const restored=focusIntent!==undefined?[...panel.querySelectorAll("[data-intent]")].find(b=>b.dataset.intent===focusIntent):focusRubric!==undefined?[...panel.querySelectorAll("[data-rubric]")].find(b=>b.dataset.rubric===focusRubric):focusId?$(focusId):null;
+ restored?.focus({preventScroll:true});
+}
+function openPublish(category="",intent="",rubric=""){
  if(!auth.currentUser){modal("loginModal");return;}
  if(category&&$("kind").value!==category){$("kind").value=category;$("kind").onchange();}
+ if(category&&intentsFor(category).some(item=>item.id===intent)&&$("intent")?.value!==intent){$("intent").value=intent;renderPublishFields();}
+ if(category&&validRubric(category,rubric)&&$("publicationRubric"))$("publicationRubric").value=rubric;
  modal("publishModal");
 }
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3600)}
@@ -400,8 +494,11 @@ function modal(id,open=true){
  }
 }
 function field(id,label,placeholder,type="text"){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" maxlength="120" placeholder="${placeholder}" required></div>`}
-$("categories").innerHTML=categories.map(([n,ic,d])=>`<button class="cat" data-cat="${n}"><span style="font-size:25px">${ic}</span><b>${n}</b><small>${d}</small></button>`).join("");
-document.querySelectorAll("[data-cat]").forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{activeCategory=activeCategory===b.dataset.cat?"":b.dataset.cat;activeIntent="";render();};});
+$("categories").innerHTML=categories.map(([n,ic,d])=>`<button class="cat" data-cat="${n}"><span class="category-icon" aria-hidden="true">${ic}</span><b>${n}</b><small>${d}</small></button>`).join("");
+document.querySelectorAll("[data-cat]").forEach(b=>{
+ b.setAttribute("aria-pressed","false");b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","subcategories");
+ b.onclick=()=>{activeCategory=activeCategory===b.dataset.cat?"":b.dataset.cat;activeIntent=activeRubric="";render();if(activeCategory)scrollToSection("subcategories");};
+});
 
 // Favoritos privados de cada cuenta. Un documento por usuario evita una lectura por anuncio.
 const MAX_FAVORITES=100;
@@ -587,20 +684,18 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("detailModal").cl
 window.addEventListener("hashchange",openSharedDetail);
 
 function render(){
- const q=$("query").value.trim().toLowerCase(),p=$("province").value,l=$("locality").value.trim().toLowerCase();
- const rows=allPosts.filter(x=>{
-  const intent=postIntent(x);
-  const searchable=[x.title,x.description,x.category,intent?.label,...Object.values(x.details||{}).filter(v=>typeof v==="string"),x.trade].join(" ").toLowerCase();
-  return (!activeCategory||x.category===activeCategory)&&(!activeIntent||(activeIntent==="legacy"?!intent:intent?.id===activeIntent))&&(!p||x.province===p)&&(!l||String(x.locality||"").toLowerCase().includes(l))&&(!q||searchable.includes(q));
- });
- renderSubcategories();
- $("postsHeading").textContent=activeCategory?(activeIntent==="legacy"?"Publicaciones anteriores":(intents[activeCategory]||[]).find(x=>x.id===activeIntent)?.browse||activeCategory):"Publicaciones recientes";
+ const filters={category:activeCategory,intent:activeIntent,rubric:activeRubric,query:$("query").value,province:$("province").value,locality:$("locality").value};
+ const rows=allPosts.filter(x=>matchesPost(x,filters));
+ renderSubcategories(rows.length);
+ const heading=activeCategory?(activeIntent==="legacy"?"Publicaciones anteriores":intentsFor(activeCategory).find(x=>x.id===activeIntent)?.browse||activeCategory):"Publicaciones recientes";
+ const rubricName=activeRubric===NO_RUBRIC?"Sin rubro asignado":rubricFor(activeCategory,activeRubric)?.[1];
+ $("postsHeading").textContent=rubricName?heading+" · "+rubricName:heading;
  $("cards").innerHTML=rows.length?rows.map(postCard).join(""):`<div class="empty">Todavía no hay publicaciones que coincidan con tu búsqueda.</div>`;
- $("status").textContent=`${rows.length} publicación(es) encontradas · actualización en tiempo real`;
+ $("status").textContent=postsReady?`${rows.length} publicación(es) encontradas · actualización en tiempo real`:"Cargando publicaciones…";
  if(mainView==="favorites")renderFavorites();
 }
-$("search").onclick=render;$("query").onkeydown=e=>{if(e.key==="Enter")render()};$("all").onclick=()=>{activeCategory="";activeIntent="";$("query").value="";$("province").value="";$("locality").value="";render();document.querySelectorAll("[data-cat]").forEach(x=>x.classList.remove("active"))};
-$("registerOpen").onclick=()=>modal("registerModal");$("loginOpen").onclick=()=>modal("loginModal");$("publishOpen").onclick=()=>openPublish(activeCategory);
+$("search").onclick=render;$("query").onkeydown=e=>{if(e.key==="Enter")render()};$("all").onclick=()=>{activeCategory="";activeIntent="";activeRubric="";$("query").value="";$("province").value="";$("locality").value="";render();document.querySelectorAll("[data-cat]").forEach(x=>x.classList.remove("active"))};
+$("registerOpen").onclick=()=>modal("registerModal");$("loginOpen").onclick=()=>modal("loginModal");$("publishOpen").onclick=()=>openPublish(activeCategory,activeIntent,activeRubric);
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{const m=b.closest(".modal");modal(m.id,false);if(m.id==="loginModal")pendingContact=null;});
 // Métodos de acceso: los formularios de correo se expanden solo cuando se eligen.
 function setEmailMethod(mode,expanded){
@@ -661,7 +756,7 @@ function renderAccount(user){
 }
 // Gestión de publicaciones: retiro lógico, sin borrar datos asociados todavía.
 let withdrawId=null,withdrawBusy=false;
-function drawMyPosts(){const uid=auth.currentUser?.uid;const rows=uid?allPosts.filter(p=>p.ownerUid===uid):[];$("myPostsList").innerHTML=!postsReady?'<p class="muted">Cargando publicaciones…</p>':rows.length?rows.map(p=>`<div class="my-row"><b>${esc(p.title)}</b>${postTags(p)}<div class="my-actions"><button class="btn outline" data-my-view="${esc(p.id)}">Ver</button><button class="btn light" data-my-edit="${esc(p.id)}">Editar</button><button class="btn danger" data-my-withdraw="${esc(p.id)}">Retirar</button></div></div>`).join(""):'<p class="muted">No tenés publicaciones activas.</p>';}
+function drawMyPosts(){const uid=auth.currentUser?.uid;const rows=uid?allPosts.filter(p=>p.ownerUid===uid):[];$("myPostsList").innerHTML=!postsReady?'<p class="muted">Cargando publicaciones…</p>':rows.length?rows.map(p=>`<div class="my-row"><b>${esc(p.title)}</b>${postTags(p)}${!postRubric(p)&&rubricsFor(p.category).length?'<div class="muted" style="margin-top:5px">Sin rubro · Editá para clasificarla</div>':""}<div class="my-actions"><button class="btn outline" data-my-view="${esc(p.id)}">Ver</button><button class="btn light" data-my-edit="${esc(p.id)}">Editar</button><button class="btn danger" data-my-withdraw="${esc(p.id)}">Retirar</button></div></div>`).join(""):'<p class="muted">No tenés publicaciones activas.</p>';}
 function showMyPosts(){if(!auth.currentUser)return;drawMyPosts();modal("myPostsModal");}
 function openWithdraw(id){const p=allPosts.find(x=>x.id===id&&x.ownerUid===auth.currentUser?.uid);if(!p||withdrawBusy)return;withdrawId=id;$("withdrawTitle").textContent=p.title;$("withdrawForm").reset();modal("detailModal",false);modal("myPostsModal",false);modal("withdrawModal");}
 $("myPostsList").onclick=e=>{const b=e.target.closest("[data-my-view],[data-my-edit],[data-my-withdraw]");if(!b)return;if(b.dataset.myView){modal("myPostsModal",false);openDetail(b.dataset.myView);}else if(b.dataset.myEdit)openEdit(b.dataset.myEdit);else openWithdraw(b.dataset.myWithdraw);};
@@ -697,6 +792,9 @@ function openEdit(id){
  const details=p.details&&typeof p.details==="object"&&!Array.isArray(p.details)?p.details:{};
  editing={id,uid:p.ownerUid,original:p,fields,photos};
  $("editCategory").textContent=p.category+(postIntent(p)?" · "+postIntent(p).label:"");
+ $("editRubricField").hidden=!(rubricsFor(p.category).length);
+ $("editRubric").innerHTML=rubricOptions(p.category,"Sin rubro asignado");
+ $("editRubric").value=postRubric(p)?.[0]||"";
  $("editTitle").value=p.title||"";$("editLocality").value=p.locality||"";$("editDescription").value=p.description||"";
  const provinces=[...$("province").options].map(o=>o.value).filter(Boolean);
  if(p.province&&!provinces.includes(p.province))provinces.push(p.province);
@@ -745,6 +843,12 @@ $("editForm").onsubmit=async e=>{
  if(!title||title.length>120||!description||description.length>1200||!province||!locality||locality.length>120||state.photos.length>8){toast("Revisá los campos y el límite de fotos.");return;}
  const before=state.original;
  const details={...((before.details&&typeof before.details==="object"&&!Array.isArray(before.details))?before.details:{})};
+ if(rubricsFor(before.category).length){
+  const rubric=$("editRubric").value;
+  if(rubric&&!validRubric(before.category,rubric)){toast("Elegí un rubro válido.");return;}
+  if(rubric)details.subcategory=rubric;
+  else if("subcategory" in details)delete details.subcategory;
+ }
  for(const [key,,,required=true] of state.fields){
   const value=$("edit-detail-"+key).value.trim();if((required&&!value)||value.length>120){toast("Revisá los datos de la publicación.");return;}
   if(value)details[key]=value;else if(typeof details[key]==="string")delete details[key];
@@ -865,7 +969,7 @@ $("saveProfilePhoto").onclick=async()=>{
 function errorText(e){let m={"auth/email-already-in-use":"Ese correo ya tiene una cuenta.","auth/invalid-email":"El correo no es válido.","auth/weak-password":"La contraseña debe tener al menos 6 caracteres.","auth/invalid-credential":"Correo o contraseña incorrectos.","auth/operation-not-allowed":"Activá el método de acceso correspondiente en Firebase Authentication.","auth/popup-closed-by-user":"Se cerró la ventana de Google antes de completar el ingreso.","auth/unauthorized-domain":"Agregá el dominio de GitHub Pages a los dominios autorizados de Firebase Authentication.","permission-denied":"Firebase rechazó el acceso. Revisemos las reglas de Firestore."};return m[e.code]||"No se pudo completar: "+e.message}
 function formField([id,label,placeholder,required=true]){return `<div class="field"><label for="${id}">${esc(label)}${required?"":" (opcional)"}</label><input id="${id}" name="${id}" maxlength="120" placeholder="${esc(placeholder)}" ${required?"required":""}></div>`;}
 function renderPublishFields(){
- const category=$("kind").value, selected=(intents[category]||[]).find(x=>x.id===$("intent")?.value);
+ const category=$("kind").value, selected=intentsFor(category).find(x=>x.id===$("intent")?.value);
  if(!selected){$("dynamicFields").innerHTML="";return;}
  const modeLabel=selected.mode==="permanente"?"Permanente":"Puntual";
  const modeControl=selected.flex?`<select id="duration" required><option value="puntual" ${selected.mode==="puntual"?"selected":""}>Puntual · una oportunidad</option><option value="permanente" ${selected.mode==="permanente"?"selected":""}>Permanente · para recibir nuevos clientes</option></select>`:`<input type="hidden" id="duration" value="${selected.mode}"><b>${modeLabel}</b>`;
@@ -875,15 +979,17 @@ function renderPublishFields(){
  $("duration").onchange=updateHelp;updateHelp();
 }
 $("kind").onchange=()=>{
- const options=intents[$("kind").value]||[];
+ const category=$("kind").value,options=intentsFor(category);
  $("dynamicFields").innerHTML="";
+ $("rubricFields").innerHTML=rubricsFor(category).length?`<div class="field rubric-field"><label for="publicationRubric">Rubro de la publicación</label><select id="publicationRubric" required>${rubricOptions(category)}</select></div>`:"";
  $("intentFields").innerHTML=options.length?`<div class="field intent-choice"><label for="intent">¿Qué querés hacer?</label><select id="intent" required><option value="">Elegí una opción</option>${options.map(x=>`<option value="${x.id}">${esc(x.label)}</option>`).join("")}</select></div>`:"";
  if(options.length){$("intent").onchange=renderPublishFields;if(options.length===1){$("intent").value=options[0].id;renderPublishFields();}}
 };
-$("publishForm").onsubmit=async e=>{e.preventDefault();const user=auth.currentUser;if(!user){modal("publishModal",false);modal("loginModal");return}const category=$("kind").value,intent=$("intent")?.value,duration=$("duration")?.value,selected=(intents[category]||[]).find(x=>x.id===intent),title=$("title")?.value.trim(),province=$("provincePost")?.value,locality=$("localityPost")?.value.trim(),description=$("descriptionPost")?.value.trim(),files=[...($("publicationPhotos").files||[])];if(!category||!selected||!["puntual","permanente"].includes(duration)||(!selected.flex&&duration!==selected.mode)||!title||!province||!locality||!description){toast("Completá los campos obligatorios.");return}if(files.length>8){toast("Podés subir hasta 8 fotos por publicación.");return}try{files.forEach(validateImage)}catch(err){toast(errorText(err));return}let extras={intent,duration};selected.fields.map(f=>f[0]).forEach(id=>{let el=$(id);if(el&&el.value.trim())extras[id]=el.value.trim()});const button=e.target.querySelector('button[type="submit"],button:not([type])');if(button){button.disabled=true;button.textContent="Publicando…"}try{const publicationRef=doc(collection(db,"publications"));const imageUrls=[];for(let i=0;i<files.length;i++){if(button)button.textContent=`Subiendo foto ${i+1} de ${files.length}…`;imageUrls.push(await uploadImage(user,files[i],"publication"))}if(auth.currentUser?.uid!==user.uid)throw new Error("La sesión cambió. Volvé a ingresar.");if(button)button.textContent="Guardando publicación…";await setDoc(publicationRef,{category,title,province,locality,description,details:extras,imageUrls,ownerUid:user.uid,ownerName:user.displayName||"Usuario",ownerPhoto:user.photoURL||"",status:"published",createdAt:serverTimestamp()});modal("publishModal",false);e.target.reset();$("intentFields").innerHTML="";$("dynamicFields").innerHTML="";toast("¡Publicación compartida en RedImpulso!")}catch(err){toast(errorText(err))}finally{if(button){button.disabled=false;button.textContent="Publicar"}}};
+$("publishForm").onsubmit=async e=>{e.preventDefault();const user=auth.currentUser;if(!user){modal("publishModal",false);modal("loginModal");return}const category=$("kind").value,intent=$("intent")?.value,rubric=$("publicationRubric")?.value,duration=$("duration")?.value,selected=intentsFor(category).find(x=>x.id===intent),title=$("title")?.value.trim(),province=$("provincePost")?.value,locality=$("localityPost")?.value.trim(),description=$("descriptionPost")?.value.trim(),files=[...($("publicationPhotos").files||[])];if(!category||!selected||!validRubric(category,rubric)||!["puntual","permanente"].includes(duration)||(!selected.flex&&duration!==selected.mode)||!title||!province||!locality||!description){toast("Completá los campos obligatorios.");return}if(files.length>8){toast("Podés subir hasta 8 fotos por publicación.");return}try{files.forEach(validateImage)}catch(err){toast(errorText(err));return}let extras={intent,duration,subcategory:rubric};selected.fields.map(f=>f[0]).forEach(id=>{let el=$(id);if(el&&el.value.trim())extras[id]=el.value.trim()});const button=e.target.querySelector('button[type="submit"],button:not([type])');if(button){button.disabled=true;button.textContent="Publicando…"}try{const publicationRef=doc(collection(db,"publications"));const imageUrls=[];for(let i=0;i<files.length;i++){if(button)button.textContent=`Subiendo foto ${i+1} de ${files.length}…`;imageUrls.push(await uploadImage(user,files[i],"publication"))}if(auth.currentUser?.uid!==user.uid)throw new Error("La sesión cambió. Volvé a ingresar.");if(button)button.textContent="Guardando publicación…";await setDoc(publicationRef,{category,title,province,locality,description,details:extras,imageUrls,ownerUid:user.uid,ownerName:user.displayName||"Usuario",ownerPhoto:user.photoURL||"",status:"published",createdAt:serverTimestamp()});modal("publishModal",false);e.target.reset();$("intentFields").innerHTML="";$("rubricFields").innerHTML="";$("dynamicFields").innerHTML="";toast("¡Publicación compartida en RedImpulso!")}catch(err){toast(errorText(err))}finally{if(button){button.disabled=false;button.textContent="Publicar"}}};
 let sharedChecked=false;
 const postsQuery=query(collection(db,"publications"),where("status","==","published"));onSnapshot(postsQuery,{includeMetadataChanges:true},snap=>{postsConfirmed=!snap.metadata.fromCache;allPosts=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));postsReady=true;render();drawMyPosts();drawInbox();if(thread){const pid=thread.data?.postId||thread.post?.id;if(pid&&!allPosts.some(p=>p.id===pid)){closeThread();toast("La publicación fue retirada. El chat ya no está disponible.");}}if($("detailModal").classList.contains("open"))drawDetail();if(!sharedChecked){sharedChecked=true;openSharedDetail();}},err=>{postsReady=false;postsConfirmed=false;$("status").textContent="No se pudieron cargar las publicaciones.";if(mainView==="favorites")renderFavorites();toast(errorText(err))});
 </script>
 </body></html>
+
 
 

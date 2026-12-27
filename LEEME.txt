@@ -1,24 +1,20 @@
-REDIMPULSO 2.0 — FASE 1
-Navegación móvil · 100% gratis · Favoritos
+REDIMPULSO 2.0 — SUBMENÚ DE CATEGORÍAS
+66 rubros en Empleos, Servicios, Compra y venta, Emprendimientos, Empresas y Pedidos y necesidades.
 
-Los dos archivos se basan en la versión de GitHub que ya incluye edición de publicaciones y sincronización de foto del anunciante.
+ORDEN:
+1. Guardar una copia de index.html y de las reglas actuales.
+2. Abrir firestore.rules con el Bloc de notas. En Firebase > Firestore Database > Reglas, reemplazar todo por su contenido y presionar Publicar.
+3. Reemplazar index.html y firestore.rules en GitHub (main).
+4. En el hosting de redimpulso.com.ar, reemplazar solo index.html dentro de public_html. No subir firestore.rules ni este LEEME al hosting. Conservar imágenes y demás archivos.
+5. Recargar con Ctrl+F5.
 
-ORDEN DE INSTALACIÓN
-1. Hacer copia de seguridad del index.html y de las reglas de Firestore actuales.
-2. En Firebase Console > RedImpulso Argentina > Firestore Database > Reglas, abrir firestore.rules con el Bloc de notas, copiar todo su contenido, reemplazar las reglas y pulsar Publicar. No copiar LEEME.txt.
-3. En GitHub, sustituir los archivos index.html y firestore.rules de la rama main, sin borrar los demás archivos.
-4. En CyberPanel / FTP del dominio redimpulso.com.ar, sustituir únicamente index.html dentro de public_html. Conservar encabezado.webp y los demás recursos. NO subir firestore.rules ni este documento a public_html.
-5. Actualizar la página con Ctrl+F5 y probar.
+PRUEBAS:
+- Elegir Compra y venta > Quiero vender > Tecnología e informática.
+- Combinar el rubro con provincia/localidad y la búsqueda.
+- Publicar un anuncio de prueba seleccionando su rubro.
+- Editar un anuncio anterior para asignarle un rubro.
+- Verificar que las publicaciones antiguas sigan visibles en Todos los rubros y Sin rubro asignado.
+- Probar Favoritos, Mensajes, Mi cuenta y Salir.
+- No se cambia Cloudflare, ImageKit ni el plan de Firebase.
 
-PRUEBAS
-- Verificar que la página muestre 100% GRATIS y la navegación inferior en celulares.
-- Entrar con una cuenta, tocar un corazón, revisar Favoritos y quitarlo.
-- Cerrar sesión: los favoritos de la cuenta no deben quedar visibles.
-- Ingresar nuevamente con la misma cuenta en otro dispositivo o dominio: los favoritos deben aparecer.
-- Revisar el aviso de mensajes sin leer.
-- Comprobar el perfil, la creación de una publicación con fotos, su edición y el retiro.
-- Se mantiene un máximo de 100 favoritos por cuenta para limitar el almacenamiento.
-- No se requiere cambiar el plan gratuito, Cloudflare ni ImageKit.
-
-VALIDACIÓN
-Sintaxis JavaScript comprobada; pruebas de lógica con datos simulados exitosas. Las reglas anteriores de publicaciones, perfiles y chat se conservan intactas; se añadió solamente el bloque privado de favoritos. Falta la prueba real en navegador y Firebase, que se realizará durante la instalación. No se publicaron cambios en la web en esta etapa.
+Comprobación: sintaxis de JavaScript y pruebas simuladas de filtros, publicación y edición aprobadas. Las reglas de perfiles, chat y favoritos se conservaron intactas. Resta probar las nuevas reglas y la interfaz en producción. No se modificó GitHub ni el hosting desde aquí.
