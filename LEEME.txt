@@ -1,0 +1,24 @@
+REDIMPULSO 2.0 — FASE 1
+Navegación móvil · 100% gratis · Favoritos
+
+Los dos archivos se basan en la versión de GitHub que ya incluye edición de publicaciones y sincronización de foto del anunciante.
+
+ORDEN DE INSTALACIÓN
+1. Hacer copia de seguridad del index.html y de las reglas de Firestore actuales.
+2. En Firebase Console > RedImpulso Argentina > Firestore Database > Reglas, abrir firestore.rules con el Bloc de notas, copiar todo su contenido, reemplazar las reglas y pulsar Publicar. No copiar LEEME.txt.
+3. En GitHub, sustituir los archivos index.html y firestore.rules de la rama main, sin borrar los demás archivos.
+4. En CyberPanel / FTP del dominio redimpulso.com.ar, sustituir únicamente index.html dentro de public_html. Conservar encabezado.webp y los demás recursos. NO subir firestore.rules ni este documento a public_html.
+5. Actualizar la página con Ctrl+F5 y probar.
+
+PRUEBAS
+- Verificar que la página muestre 100% GRATIS y la navegación inferior en celulares.
+- Entrar con una cuenta, tocar un corazón, revisar Favoritos y quitarlo.
+- Cerrar sesión: los favoritos de la cuenta no deben quedar visibles.
+- Ingresar nuevamente con la misma cuenta en otro dispositivo o dominio: los favoritos deben aparecer.
+- Revisar el aviso de mensajes sin leer.
+- Comprobar el perfil, la creación de una publicación con fotos, su edición y el retiro.
+- Se mantiene un máximo de 100 favoritos por cuenta para limitar el almacenamiento.
+- No se requiere cambiar el plan gratuito, Cloudflare ni ImageKit.
+
+VALIDACIÓN
+Sintaxis JavaScript comprobada; pruebas de lógica con datos simulados exitosas. Las reglas anteriores de publicaciones, perfiles y chat se conservan intactas; se añadió solamente el bloque privado de favoritos. Falta la prueba real en navegador y Firebase, que se realizará durante la instalación. No se publicaron cambios en la web en esta etapa.

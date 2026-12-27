@@ -2,6 +2,23 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Favoritos: privados por UID; solo IDs y valores booleanos, máximo 100.
+    match /favorites/{uid} {
+      function ownFavorites() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      allow get: if ownFavorites();
+      allow list: if false;
+      allow create, update: if ownFavorites()
+        && request.resource.data.keys().hasAll(['posts','updatedAt'])
+        && request.resource.data.keys().hasOnly(['posts','updatedAt'])
+        && request.resource.data.posts is map
+        && request.resource.data.posts.size() <= 100
+        && request.resource.data.posts.values().hasOnly([true])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if ownFavorites();
+    }
+
     // Perfil público: únicamente nombre y foto, vinculados al UID autenticado.
     match /publicProfiles/{uid} {
       allow get: if true;
@@ -192,3 +209,4 @@ service cloud.firestore {
     }
   }
 }
+
