@@ -128,6 +128,48 @@ button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3p
 }
 @media(max-width:350px){.nav .brand{font-size:19px}.nav .actions .btn{font-size:11px;padding:7px 8px}.nav .account-greeting{max-width:72px}}
 @media(prefers-reduced-motion:reduce){.mobile-nav .new-alert .nav-badge{animation:none}}
+
+/* Acceso RedImpulso: primero Google, luego el método por correo. */
+.auth-dialog{position:relative;width:min(445px,100%);padding:30px 28px 25px;text-align:left;border-radius:22px;box-shadow:0 20px 60px #07132b40}
+.auth-dialog .close{position:absolute;right:16px;top:16px;min-width:34px;height:34px;margin:0;color:#536480;background:#f1f4f8}
+.auth-brand{font-weight:900;letter-spacing:-.035em;color:var(--navy);font-size:23px;margin-bottom:20px}
+.auth-brand span{color:var(--blue)}
+.auth-heading{font-size:clamp(27px,6vw,32px);line-height:1.18;letter-spacing:-.035em;margin:0 0 6px!important;color:var(--navy);padding-right:10px}
+.auth-subtitle{margin:0 0 24px;font-size:14px;line-height:1.5;color:var(--muted)}
+.auth-dialog .google-signin{min-height:57px;background:#fff;border:1px solid #ccd6e6;box-shadow:0 2px 7px #14234b0b;border-radius:13px;margin:0;justify-content:center;gap:10px;color:#253348;font-size:15px;font-weight:750}
+.auth-dialog .google-signin:hover{background:#f8faff;border-color:#a9bce0}
+.auth-dialog .google-mark{border:0;background:transparent;width:30px;height:30px;flex-basis:30px}
+.auth-divider{display:flex;gap:12px;align-items:center;justify-content:center;margin:18px 0;color:#738096;font-size:12px}
+.auth-divider::before,.auth-divider::after{content:"";display:block;flex:1;height:1px;background:#e4eaf4}
+.auth-email-choice{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;min-height:53px;padding:13px 14px;background:#edf3ff;color:#244f9e;border:1px solid #dce7fc;border-radius:13px;font-weight:750;font-size:14px;text-align:left}
+.auth-email-choice .auth-email-label{display:flex;align-items:center;gap:9px}
+.auth-email-choice:hover{background:#e6efff}
+.auth-email-choice .auth-chevron{display:flex;flex:none;transition:transform .15s}
+.auth-email-choice[aria-expanded="true"] .auth-chevron{transform:rotate(180deg)}
+.auth-email-choice svg{flex:none}
+.auth-email-form{margin-top:17px}
+.auth-email-form .field{margin:12px 0}
+.auth-email-form .field label{font-size:13px;font-weight:750;margin-bottom:6px;color:var(--navy)}
+.auth-email-form input{min-height:46px;border-radius:10px;border-color:#dbe3ee;font-size:16px;padding:11px 12px}
+.auth-email-form input:focus{outline:2px solid #9dbaff;outline-offset:1px;border-color:var(--blue)}
+.auth-email-form .btn.primary{width:100%;min-height:48px;margin-top:8px;font-size:14px}
+.auth-forgot{margin:14px 0 2px;text-align:center;font-size:13px}
+.auth-switch{margin:24px 0 0;padding-top:17px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+.auth-link{padding:2px 4px;border:0;background:transparent;color:#285bc2;font-weight:750;font-size:inherit;cursor:pointer}
+.auth-link:hover{text-decoration:underline}
+.auth-status{color:#b91c1c;font-size:13px;line-height:1.4;margin:12px 0 0}
+.auth-status:empty{display:none}
+.logout-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#a21a35;border-color:#f0ced6;background:#fff8fa;white-space:nowrap;flex:none}
+.logout-button:hover{background:#fcecf1}
+.logout-button svg{width:17px;height:17px;flex:none}
+.account-options .logout-button{justify-content:flex-start}
+@media(max-width:700px){
+ .auth-dialog{padding:27px 21px 22px;max-height:calc(100dvh - 30px);border-radius:19px}
+ .auth-brand{margin-bottom:15px}
+ .auth-subtitle{margin-bottom:20px}
+ .nav .actions .logout-button{padding:8px 10px;min-height:38px;font-size:13px;gap:5px}
+}
+@media(max-width:360px){.nav .account-greeting{display:none}.nav .actions .logout-button{padding:8px 9px}}
 </style>
 </head>
 <body>
@@ -154,8 +196,38 @@ button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3p
 <button type="button" id="navAccount"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.3"/><path d="M4.5 21v-2.3a5.7 5.7 0 0 1 5.7-5.7h3.6a5.7 5.7 0 0 1 5.7 5.7V21"/></svg><span>Mi cuenta</span></button>
 </nav>
 <div class="modal" id="accountMenu" role="dialog" aria-modal="true" aria-labelledby="accountMenuHeading"><div class="dialog account-menu"><button class="close" data-close aria-label="Cerrar mi cuenta">✕</button><h2 id="accountMenuHeading">Mi cuenta</h2><div id="accountMenuContent"></div></div></div>
-<div class="modal" id="registerModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Crear cuenta gratis</h2><form id="registerForm"><div class="field"><label>Nombre y apellido</label><input id="regName" required maxlength="70"></div><div class="field"><label>Correo electrónico</label><input id="regEmail" type="email" required></div><div class="field"><label>Contraseña (mínimo 6 caracteres)</label><input id="regPass" type="password" minlength="6" required></div><button class="btn primary" style="width:100%">Crear mi cuenta</button><button type="button" class="btn google-signin" id="googleRegister"><span class="google-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 48 48" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7V15.2H5.8a20 20 0 0 0 0 17.6z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.2l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4z"/></svg></span><span>Iniciar sesión con Google</span></button></form></div></div>
-<div class="modal" id="loginModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Ingresar</h2><form id="loginForm"><div class="field"><label>Correo electrónico</label><input id="loginEmail" type="email" required></div><div class="field"><label>Contraseña</label><input id="loginPass" type="password" required></div><button class="btn primary" style="width:100%">Ingresar</button><button type="button" class="btn google-signin" id="googleLogin"><span class="google-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 48 48" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7V15.2H5.8a20 20 0 0 0 0 17.6z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.2l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4z"/></svg></span><span>Iniciar sesión con Google</span></button><p style="text-align:center;margin:13px 0 0"><a href="#" id="forgotPassword">¿Olvidaste tu contraseña?</a></p></form></div></div>
+<div class="modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerHeading"><div class="dialog auth-dialog">
+<button class="close" type="button" data-close aria-label="Cerrar registro">✕</button>
+<div class="auth-brand">Red<span>Impulso</span></div>
+<h2 class="auth-heading" id="registerHeading">Creá tu cuenta gratis</h2>
+<p class="auth-subtitle">Elegí cómo querés registrarte.</p>
+<button type="button" class="btn google-signin" id="googleRegister"><span class="google-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 48 48" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7V15.2H5.8a20 20 0 0 0 0 17.6z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.2l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4z"/></svg></span><span>Continuar con Google</span></button>
+<div class="auth-divider"><span>o</span></div>
+<button class="auth-email-choice" type="button" id="registerEmailToggle" aria-expanded="false" aria-controls="registerForm"><span class="auth-email-label"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Registrarme con correo</span><span class="auth-chevron"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<form id="registerForm" class="auth-email-form" hidden>
+<div class="field"><label for="regName">Nombre y apellido</label><input id="regName" name="name" autocomplete="name" required maxlength="70" placeholder="Tu nombre y apellido"></div>
+<div class="field"><label for="regEmail">Correo electrónico</label><input id="regEmail" name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></div>
+<div class="field"><label for="regPass">Contraseña</label><input id="regPass" name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="Mínimo 6 caracteres"></div>
+<button class="btn primary" type="submit" id="registerSubmit">Crear mi cuenta</button>
+</form><p class="auth-status" id="registerStatus" role="alert"></p>
+<div class="auth-switch">¿Ya tenés cuenta? <button class="auth-link" type="button" id="switchToLogin">Ingresá</button></div>
+</div></div>
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginHeading"><div class="dialog auth-dialog">
+<button class="close" type="button" data-close aria-label="Cerrar ingreso">✕</button>
+<div class="auth-brand">Red<span>Impulso</span></div>
+<h2 class="auth-heading" id="loginHeading">¡Qué bueno verte!</h2>
+<p class="auth-subtitle">Ingresá a tu cuenta de RedImpulso.</p>
+<button type="button" class="btn google-signin" id="googleLogin"><span class="google-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 48 48" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7V15.2H5.8a20 20 0 0 0 0 17.6z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.2l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4z"/></svg></span><span>Continuar con Google</span></button>
+<div class="auth-divider"><span>o</span></div>
+<button class="auth-email-choice" type="button" id="loginEmailToggle" aria-expanded="false" aria-controls="loginForm"><span class="auth-email-label"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Ingresar con correo</span><span class="auth-chevron"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<form id="loginForm" class="auth-email-form" hidden>
+<div class="field"><label for="loginEmail">Correo electrónico</label><input id="loginEmail" name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></div>
+<div class="field"><label for="loginPass">Contraseña</label><input id="loginPass" name="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></div>
+<button class="btn primary" type="submit" id="loginSubmit">Ingresar</button>
+<p class="auth-forgot"><a href="#" id="forgotPassword">¿Olvidaste tu contraseña?</a></p>
+</form><p class="auth-status" id="loginStatus" role="alert"></p>
+<div class="auth-switch">¿Todavía no tenés cuenta? <button class="auth-link" type="button" id="switchToRegister">Creala gratis</button></div>
+</div></div>
 <div class="modal" id="profileModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Mi perfil</h2><div id="profileCurrent" class="muted" style="margin-bottom:12px"></div><div class="field photo-options"><label for="profilePhoto">Elegir foto de la galería</label><input id="profilePhoto" type="file" accept="image/*"><label for="profileCamera">Sacar una foto con la cámara</label><input id="profileCamera" type="file" accept="image/*" capture="user"><small id="profileSelection" class="muted" aria-live="polite">Ninguna foto seleccionada.</small></div><button class="btn primary" id="saveProfilePhoto" style="width:100%">Guardar foto de perfil</button><p class="notice" style="margin-top:12px">La foto será visible en tu perfil. Se reduce automáticamente antes de subirla. Elegí una imagen de hasta 25 MB que tu navegador pueda abrir.</p></div></div>
 <div class="modal" id="publishModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Crear publicación</h2><p class="notice" style="margin:0 0 12px;color:#176749;background:#e8f6ef;font-weight:700">Publicar en RedImpulso es gratis.</p><form id="publishForm">
 <div class="field"><label>¿Qué querés publicar?</label><select id="kind" required><option value="">Seleccioná una categoría</option><option>Empleos</option><option>Servicios</option><option>Compra y venta</option><option>Emprendimientos</option><option>Empresas</option><option>Pedidos y necesidades</option></select></div>
@@ -315,8 +387,17 @@ function openPublish(category=""){
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3600)}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function modal(id,open=true){
+ const wasOpen=$(id).classList.contains("open");
  $(id).classList.toggle("open",open);
  if(id==="detailModal"&&!open)stopDetailProfile();
+ if(open&&!wasOpen&&(id==="registerModal"||id==="loginModal")){
+  const mode=id==="registerModal"?"register":"login";
+  setEmailMethod(mode,false);$(mode+"Status").textContent="";
+ }
+ if(open&&!wasOpen&&(id==="registerModal"||id==="loginModal")){
+  const button=id==="registerModal"?$("googleRegister"):$("googleLogin");
+  button.focus({preventScroll:true});
+ }
 }
 function field(id,label,placeholder,type="text"){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" maxlength="120" placeholder="${placeholder}" required></div>`}
 $("categories").innerHTML=categories.map(([n,ic,d])=>`<button class="cat" data-cat="${n}"><span style="font-size:25px">${ic}</span><b>${n}</b><small>${d}</small></button>`).join("");
@@ -521,6 +602,35 @@ function render(){
 $("search").onclick=render;$("query").onkeydown=e=>{if(e.key==="Enter")render()};$("all").onclick=()=>{activeCategory="";activeIntent="";$("query").value="";$("province").value="";$("locality").value="";render();document.querySelectorAll("[data-cat]").forEach(x=>x.classList.remove("active"))};
 $("registerOpen").onclick=()=>modal("registerModal");$("loginOpen").onclick=()=>modal("loginModal");$("publishOpen").onclick=()=>openPublish(activeCategory);
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{const m=b.closest(".modal");modal(m.id,false);if(m.id==="loginModal")pendingContact=null;});
+// Métodos de acceso: los formularios de correo se expanden solo cuando se eligen.
+function setEmailMethod(mode,expanded){
+ const form=$(mode+"Form"),button=$(mode+"EmailToggle");
+ form.hidden=!expanded;button.setAttribute("aria-expanded",String(expanded));
+}
+for(const mode of ["register","login"]){
+ $(mode+"EmailToggle").onclick=()=>{
+  const expanded=$(mode+"Form").hidden;
+  setEmailMethod(mode,expanded);$(mode+"Status").textContent="";
+  if(expanded)$(mode==="register"?"regName":"loginEmail").focus();
+ };
+}
+$("switchToLogin").onclick=()=>{modal("registerModal",false);modal("loginModal");};
+$("switchToRegister").onclick=()=>{modal("loginModal",false);modal("registerModal");};
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Escape")return;
+ if($("loginModal").classList.contains("open")){modal("loginModal",false);pendingContact=null;}
+ else if($("registerModal").classList.contains("open"))modal("registerModal",false);
+});
+// Cerrar sesión de Firebase; no elimina la cuenta ni sus publicaciones.
+let logoutBusy=false;
+async function logoutAccount(){
+ if(!auth.currentUser||logoutBusy)return;
+ logoutBusy=true;
+ for(const id of ["logoutOpen","menuLogout"])if($(id)){$(id).disabled=true;}
+ try{await signOut(auth);modal("accountMenu",false);toast("Cerraste sesión correctamente.");}
+ catch(err){toast(errorText(err));}
+ finally{logoutBusy=false;for(const id of ["logoutOpen","menuLogout"])if($(id))$(id).disabled=false;}
+}
 function openProfile(){
  const user=auth.currentUser;if(!user){openAccountMenu();return;}
  $("profileCurrent").textContent=user.email||"";modal("accountMenu",false);modal("profileModal");
@@ -532,11 +642,11 @@ function drawAccountMenu(user){
  const content=$("accountMenuContent");
  if(user){
   const name=user.displayName||"Usuario";
-  content.innerHTML=`<div class="account-profile">${chatAvatar(name,user.photoURL)}<div><b>${esc(name)}</b><div class="muted">${esc(user.email||"")}</div></div></div><div class="account-options"><button class="btn outline" type="button" id="menuProfile">Mi perfil</button><button class="btn outline" type="button" id="menuPosts">Mis publicaciones</button><button class="btn outline" type="button" id="menuFavorites">Mis favoritos</button><button class="btn outline" type="button" id="menuLogout">Cerrar sesión</button></div>`;
+  content.innerHTML=`<div class="account-profile">${chatAvatar(name,user.photoURL)}<div><b>${esc(name)}</b><div class="muted">${esc(user.email||"")}</div></div></div><div class="account-options"><button class="btn outline" type="button" id="menuProfile">Mi perfil</button><button class="btn outline" type="button" id="menuPosts">Mis publicaciones</button><button class="btn outline" type="button" id="menuFavorites">Mis favoritos</button><button class="btn outline logout-button" type="button" id="menuLogout"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M8 12h13"/></svg> Cerrar sesión</button></div>`;
   $("menuProfile").onclick=openProfile;
   $("menuPosts").onclick=()=>{modal("accountMenu",false);showMyPosts();};
   $("menuFavorites").onclick=()=>{modal("accountMenu",false);setMainView("favorites");};
-  $("menuLogout").onclick=()=>{modal("accountMenu",false);signOut(auth).catch(e=>toast(errorText(e)));};
+  $("menuLogout").onclick=logoutAccount;
  }else{
   content.innerHTML='<p>Ingresá para publicar, contactar a otras personas y guardar tus favoritos.</p><div class="account-options"><button class="btn primary" type="button" id="menuRegister">Crear cuenta gratis</button><button class="btn outline" type="button" id="menuLogin">Ya tengo una cuenta</button></div>';
   $("menuRegister").onclick=()=>{modal("accountMenu",false);modal("registerModal");};
@@ -544,8 +654,8 @@ function drawAccountMenu(user){
  }
 }
 function renderAccount(user){
- $("account").innerHTML=user?`${safeImageUrl(user.photoURL)?`<img class="account-photo" src="${esc(safeImageUrl(user.photoURL))}" alt="Perfil" referrerpolicy="no-referrer">`:""}<span class="muted account-greeting">Hola, ${esc((user.displayName||"Usuario").split(" ")[0])}</span><button class="btn light desktop-only" id="messageOpen">💬 Mensajes</button><button class="btn outline desktop-only" id="myPostsOpen">Mis publicaciones</button><button class="btn outline desktop-only" id="accountMenuOpen">Mi cuenta</button><button class="btn primary desktop-only" id="newpost">＋ Publicar</button>`:'<button class="btn outline" id="loginOpen2">Ingresar</button><button class="btn primary" id="registerOpen2">Crear cuenta</button>';
- if(user){$("messageOpen").onclick=showInbox;$("myPostsOpen").onclick=showMyPosts;$("accountMenuOpen").onclick=openAccountMenu;$("newpost").onclick=()=>openPublish();updateInboxBadge();}
+ $("account").innerHTML=user?`${safeImageUrl(user.photoURL)?`<img class="account-photo" src="${esc(safeImageUrl(user.photoURL))}" alt="Perfil" referrerpolicy="no-referrer">`:""}<span class="muted account-greeting">Hola, ${esc((user.displayName||"Usuario").split(" ")[0])}</span><button class="btn light desktop-only" id="messageOpen">💬 Mensajes</button><button class="btn outline desktop-only" id="myPostsOpen">Mis publicaciones</button><button class="btn outline desktop-only" id="accountMenuOpen">Mi cuenta</button><button class="btn primary desktop-only" id="newpost">＋ Publicar</button><button class="btn outline logout-button" id="logoutOpen" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M8 12h13"/></svg> Salir</button>`:'<button class="btn outline" id="loginOpen2">Ingresar</button><button class="btn primary" id="registerOpen2">Crear cuenta</button>';
+ if(user){$("messageOpen").onclick=showInbox;$("myPostsOpen").onclick=showMyPosts;$("accountMenuOpen").onclick=openAccountMenu;$("newpost").onclick=()=>openPublish();$("logoutOpen").onclick=logoutAccount;$("logoutOpen").disabled=logoutBusy;updateInboxBadge();}
  else{$("loginOpen2").onclick=()=>modal("loginModal");$("registerOpen2").onclick=()=>modal("registerModal");$("mobileUnread").hidden=true;$("navMessages").classList.remove("has-unread","new-alert");$("navMessages").setAttribute("aria-label","Mensajes");}
  if($("accountMenu").classList.contains("open"))drawAccountMenu(user);
 }
@@ -692,9 +802,41 @@ document.addEventListener('visibilitychange',maybeRead);document.addEventListene
 $('chatForm').onsubmit=async e=>{e.preventDefault();const user=auth.currentUser,t=thread,text=$('chatInput').value.trim();if(!user||!t?.ready||t.sending||!text||text.length>1000)return;const epoch=chatEpoch;const ref=chatRef(t.id),msg=doc(collection(ref,'messages'));t.sending=true;$('chatSend').disabled=true;$('chatStatus').textContent='Enviando…';try{const token=await user.getIdTokenResult(true);if(auth.currentUser?.uid!==user.uid)throw new Error('La sesión cambió.');await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(auth.currentUser?.uid!==user.uid)throw new Error('La sesión cambió.');const activity={lastActivity:serverTimestamp(),lastMessageId:msg.id,lastSenderUid:user.uid};if(snap.exists()){const c=snap.data();if(!c.participantIds.includes(user.uid))throw new Error('No tenés acceso.');tx.update(ref,{...activity,[c.ownerUid===user.uid?'readOwnerId':'readBuyerId']:msg.id});}else{if(!t.post)throw new Error('La conversación ya no existe.');const pSnap=await tx.get(doc(db,'publications',t.post.id));if(!pSnap.exists())throw new Error('La publicación ya no está disponible.');const p=pSnap.data();if(p.status!=='published'||p.ownerUid===user.uid||!p.ownerUid)throw new Error('La publicación ya no está disponible.');tx.set(ref,{postId:t.post.id,postTitle:p.title,ownerUid:p.ownerUid,buyerUid:user.uid,participantIds:[p.ownerUid,user.uid],ownerName:p.ownerName??'Usuario',ownerPhoto:p.ownerPhoto??'',buyerName:token.claims.name??'Usuario',buyerPhoto:token.claims.picture??'',createdAt:serverTimestamp(),...activity,readOwnerId:'',readBuyerId:msg.id});}tx.set(msg,{senderUid:user.uid,text,createdAt:serverTimestamp()});});if(epoch===chatEpoch){if($('chatInput').value.trim()===text)$('chatInput').value='';$('chatStatus').textContent='';}}catch(err){if(epoch===chatEpoch)$('chatStatus').textContent=chatError(err);}finally{if(epoch===chatEpoch){t.sending=false;$('chatSend').disabled=!t.ready;}}};
 
 onAuthStateChanged(auth,user=>{if(editing&&editing.uid!==user?.uid){clearEdit();modal("editModal",false);}if(user)syncPublicProfile(user).catch(err=>console.warn("No se pudo sincronizar el perfil público",err));modal("myPostsModal",false);modal("withdrawModal",false);withdrawId=null;startFavorites(user);startInbox(user);renderAccount(user);if($("detailModal").classList.contains("open"))drawDetail();if(user&&pendingContact){const post=allPosts.find(p=>p.id===pendingContact);pendingContact=null;if(post&&post.ownerUid!==user.uid){modal("loginModal",false);modal("registerModal",false);contactPost(post);}}});
-$("registerForm").onsubmit=async e=>{e.preventDefault();let name=$("regName").value.trim(),email=$("regEmail").value.trim(),pass=$("regPass").value;try{let c=await createUserWithEmailAndPassword(auth,email,pass);await updateProfile(c.user,{displayName:name});syncPublicProfile(c.user).catch(err=>console.warn("No se pudo sincronizar el perfil público",err));renderAccount(c.user);modal("registerModal",false);e.target.reset();toast("¡Cuenta creada correctamente!")}catch(err){toast(errorText(err))}};
-$("loginForm").onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value);modal("loginModal",false);e.target.reset();toast("Ingresaste correctamente.")}catch(err){toast(errorText(err))}};
-async function loginGoogle(){try{await signInWithPopup(auth,googleProvider);modal("loginModal",false);modal("registerModal",false);toast("Ingresaste con Google correctamente.")}catch(err){toast(errorText(err))}}
+let authBusy=false;
+async function performAuth(mode,action){
+ if(authBusy)return;
+ authBusy=true;$(mode+"Status").textContent="";
+ const buttons=["googleRegister","googleLogin","registerSubmit","loginSubmit","registerEmailToggle","loginEmailToggle","switchToLogin","switchToRegister"].map($);
+ for(const button of buttons)button.disabled=true;
+ try{await action();}
+ catch(err){$(mode+"Status").textContent=errorText(err);toast(errorText(err));}
+ finally{authBusy=false;for(const button of buttons)button.disabled=false;}
+}
+$("registerForm").onsubmit=e=>{
+ e.preventDefault();const form=e.target;
+ return performAuth("register",async()=>{
+  const name=$("regName").value.trim(),email=$("regEmail").value.trim(),pass=$("regPass").value;
+  if(!name)throw new Error("Escribí tu nombre.");
+  const c=await createUserWithEmailAndPassword(auth,email,pass);
+  await updateProfile(c.user,{displayName:name});
+  syncPublicProfile(c.user).catch(err=>console.warn("No se pudo sincronizar el perfil público",err));renderAccount(c.user);
+  modal("registerModal",false);form.reset();toast("¡Cuenta creada correctamente!");
+ });
+};
+$("loginForm").onsubmit=e=>{
+ e.preventDefault();const form=e.target;
+ return performAuth("login",async()=>{
+  await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value);
+  modal("loginModal",false);form.reset();toast("Ingresaste correctamente.");
+ });
+};
+function loginGoogle(){
+ const mode=$("registerModal").classList.contains("open")?"register":"login";
+ return performAuth(mode,async()=>{
+  await signInWithPopup(auth,googleProvider);
+  modal("loginModal",false);modal("registerModal",false);toast("Ingresaste con Google correctamente.");
+ });
+}
 $("googleLogin").onclick=loginGoogle;$("googleRegister").onclick=loginGoogle;
 $("forgotPassword").onclick=async e=>{e.preventDefault();const email=$("loginEmail").value.trim();if(!email){toast("Primero escribí tu correo electrónico.");$("loginEmail").focus();return}try{await sendPasswordResetEmail(auth,email);toast("Te enviamos un enlace para restablecer tu contraseña. Revisá tu correo.")}catch(err){toast(errorText(err))}};
 for (const [id,other] of [["profilePhoto","profileCamera"],["profileCamera","profilePhoto"]]) {
@@ -743,4 +885,5 @@ let sharedChecked=false;
 const postsQuery=query(collection(db,"publications"),where("status","==","published"));onSnapshot(postsQuery,{includeMetadataChanges:true},snap=>{postsConfirmed=!snap.metadata.fromCache;allPosts=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));postsReady=true;render();drawMyPosts();drawInbox();if(thread){const pid=thread.data?.postId||thread.post?.id;if(pid&&!allPosts.some(p=>p.id===pid)){closeThread();toast("La publicación fue retirada. El chat ya no está disponible.");}}if($("detailModal").classList.contains("open"))drawDetail();if(!sharedChecked){sharedChecked=true;openSharedDetail();}},err=>{postsReady=false;postsConfirmed=false;$("status").textContent="No se pudieron cargar las publicaciones.";if(mainView==="favorites")renderFavorites();toast(errorText(err))});
 </script>
 </body></html>
+
 
