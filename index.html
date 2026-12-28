@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14234b">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RedImpulso">
 <title>RedImpulso — Las oportunidades nos conectan</title>
 <style>
 :root{--navy:#14234b;--blue:#3569d4;--cyan:#39b9c9;--ink:#18233b;--muted:#68748a;--line:#e5eaf2;--paper:#f5f7fb}
@@ -218,6 +223,28 @@ button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3p
 }
 @media(max-width:335px){.rubric-filter{font-size:11px}.rubric-icon{width:20px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.categories .cat{transition:none}}
+/* Instalación PWA — aviso discreto, independiente de Firebase. */
+.ri-install-banner[hidden],.ri-install-link[hidden],.ri-install-help[hidden]{display:none!important}
+.ri-install-banner{position:fixed;z-index:9;right:max(24px,env(safe-area-inset-right,0px));bottom:max(24px,env(safe-area-inset-bottom,0px));width:min(410px,calc(100% - 32px));max-height:calc(100dvh - 100px);overflow:auto;background:#fff;border:1px solid #dfe8f5;border-top:3px solid var(--blue);border-radius:19px;box-shadow:0 12px 40px #14234b30;padding:17px;color:var(--navy);animation:ri-install-enter .25s ease-out}
+@keyframes ri-install-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.ri-install-brand{display:flex;gap:13px;align-items:center}
+.ri-install-icon{flex:none;width:65px;height:65px;object-fit:contain;border:1px solid #e0e9f6;border-radius:16px;box-shadow:0 4px 12px #14234b12;background:white}
+.ri-install-banner h2{font-size:18px;line-height:1.25;letter-spacing:-.025em;margin:0 0 4px;color:var(--navy)}
+.ri-install-banner p{font-size:13px;line-height:1.45;color:var(--muted);margin:0}
+.ri-install-banner .ri-install-free{color:#18734d;font-weight:800}
+.ri-install-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:14px}
+.ri-install-actions button{min-height:44px;border-radius:12px;padding:10px 15px;font-weight:750;font-size:13px;white-space:nowrap}
+.ri-install-later{border:0;background:#f2f5f9;color:var(--muted)}
+.ri-install-primary{border:0;background:var(--blue);color:white;flex:1;box-shadow:0 4px 12px #3569d425}
+.ri-install-primary:disabled{opacity:.7;cursor:wait}
+.ri-install-help{padding:11px 12px;margin-top:13px;background:#edf3ff;border-radius:11px;font-size:13px;line-height:1.5;color:var(--navy)}
+.ri-install-link-wrap{text-align:center;padding:15px 0 19px;background:var(--paper)}
+.ri-install-link{border:0;background:transparent;color:#285bc2;font-size:13px;font-weight:750;padding:10px 14px;border-radius:9px}
+.ri-install-link:hover{text-decoration:underline}
+.ri-install-menu{margin-top:9px;width:100%;min-height:44px;text-align:left}
+body:has(.modal.open) .ri-install-banner{visibility:hidden}
+@media(max-width:700px){.ri-install-banner{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));width:auto;bottom:calc(82px + env(safe-area-inset-bottom,0px));padding:15px;max-height:calc(100dvh - 155px)}.ri-install-icon{width:59px;height:59px}.ri-install-banner h2{font-size:17px}.ri-install-actions button{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.ri-install-banner{animation:none}}
 </style>
 </head>
 <body>
@@ -235,6 +262,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3p
 <div id="favoriteUnavailable" class="favorite-unavailable" hidden><span class="muted" id="unavailableText"></span><button class="btn outline" type="button" id="clearUnavailable">Quitar no disponibles</button></div>
 <div class="cards" id="favoriteCards"></div>
 </section>
+<div class="ri-install-link-wrap"><button type="button" class="ri-install-link" data-ri-install hidden>Instalar RedImpulso</button></div>
 </main>
 <nav class="mobile-nav" aria-label="Navegación principal">
 <button type="button" id="navHome" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
@@ -243,7 +271,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3p
 <button type="button" id="navMessages"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.9-3.1A8 8 0 1 1 20 11.5Z"/><path d="M8 11.5h.01m4 0h.01m4 0h.01" stroke-width="2.7"/></svg><span>Mensajes</span><span id="mobileUnread" class="nav-badge" hidden></span></button>
 <button type="button" id="navAccount"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.3"/><path d="M4.5 21v-2.3a5.7 5.7 0 0 1 5.7-5.7h3.6a5.7 5.7 0 0 1 5.7 5.7V21"/></svg><span>Mi cuenta</span></button>
 </nav>
-<div class="modal" id="accountMenu" role="dialog" aria-modal="true" aria-labelledby="accountMenuHeading"><div class="dialog account-menu"><button class="close" data-close aria-label="Cerrar mi cuenta">✕</button><h2 id="accountMenuHeading">Mi cuenta</h2><div id="accountMenuContent"></div></div></div>
+<div class="modal" id="accountMenu" role="dialog" aria-modal="true" aria-labelledby="accountMenuHeading"><div class="dialog account-menu"><button class="close" data-close aria-label="Cerrar mi cuenta">✕</button><h2 id="accountMenuHeading">Mi cuenta</h2><div id="accountMenuContent"></div><button type="button" class="btn outline ri-install-link ri-install-menu" data-ri-install hidden>Instalar RedImpulso</button></div></div>
 <div class="modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerHeading"><div class="dialog auth-dialog">
 <button class="close" type="button" data-close aria-label="Cerrar registro">✕</button>
 <div class="auth-brand">Red<span>Impulso</span></div>
@@ -297,6 +325,146 @@ button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3p
 </form></div></div>
 <div class="modal" id="withdrawModal" role="dialog" aria-modal="true" aria-labelledby="withdrawHeading"><div class="dialog"><h2 id="withdrawHeading">Retirar publicación</h2><p id="withdrawTitle"></p><form id="withdrawForm"><fieldset style="border:0;padding:0;margin:0"><legend>¿Por qué querés retirarla?</legend><div class="withdraw-options"><label><input type="radio" name="withdrawReason" value="redimpulso" required>Concreté mi oportunidad gracias a RedImpulso.</label><label><input type="radio" name="withdrawReason" value="outside">Concreté mi oportunidad por otro medio.</label><label><input type="radio" name="withdrawReason" value="cancel">Ya no estoy interesado o disponible.</label><label><input type="radio" name="withdrawReason" value="mistake">Publiqué por error.</label></div></fieldset><p class="notice">La publicación dejará de aparecer y su chat se cerrará. Tu cuenta, perfil y otros anuncios seguirán activos. Esta versión conserva los archivos y mensajes en el servidor hasta implementar su eliminación definitiva. El motivo se guarda de forma no pública; todavía no se publican historias ni estadísticas.</p><div class="my-actions"><button class="btn outline" type="button" id="withdrawCancel">Cancelar</button><button class="btn danger" type="submit" id="withdrawConfirm">Confirmar retiro</button></div></form></div></div>
 <div id="toast"></div>
+<aside id="riInstallBanner" class="ri-install-banner" aria-labelledby="riInstallTitle" hidden>
+  <div class="ri-install-brand">
+    <img class="ri-install-icon" src="./icons/icon-192.png" width="65" height="65" alt="" decoding="async">
+    <div>
+      <h2 id="riInstallTitle">Llevá RedImpulso con vos</h2>
+      <p>Accedé desde tu pantalla de inicio o escritorio. <span class="ri-install-free">100% gratis.</span></p>
+    </div>
+  </div>
+  <div id="riInstallHelp" class="ri-install-help" role="status" aria-live="polite" hidden></div>
+  <div class="ri-install-actions">
+    <button type="button" id="riInstallLater" class="ri-install-later">Ahora no</button>
+    <button type="button" id="riInstallPrimary" class="ri-install-primary">Instalar gratis</button>
+  </div>
+</aside>
+<script>
+/* El aviso aparece como máximo una vez por navegador y origen; la opción manual sigue disponible. */
+(() => {
+  "use strict";
+  const SEEN_KEY = "redimpulso:pwa:install-offer-v1";
+  const banner = document.getElementById("riInstallBanner");
+  const primary = document.getElementById("riInstallPrimary");
+  const later = document.getElementById("riInstallLater");
+  const help = document.getElementById("riInstallHelp");
+  const links = [...document.querySelectorAll("[data-ri-install]")];
+  const media = window.matchMedia("(display-mode: standalone)");
+  let deferredPrompt = null, seenInPage = false, installedInPage = false, showingHelp = false;
+  let manuallyOpened = false, returnFocus = null;
+  const alreadyInstalled = () => installedInPage || media.matches || navigator.standalone === true;
+  const hasSeen = () => {
+    if (seenInPage) return true;
+    try { return localStorage.getItem(SEEN_KEY) === "1"; }
+    catch { try { return sessionStorage.getItem(SEEN_KEY) === "1"; } catch { return false; } }
+  };
+  const markSeen = () => {
+    seenInPage = true;
+    try { localStorage.setItem(SEEN_KEY, "1"); }
+    catch { try { sessionStorage.setItem(SEEN_KEY, "1"); } catch {} }
+  };
+  const hide = () => {
+    banner.hidden = true;
+    help.hidden = true;
+    showingHelp = false;
+    primary.textContent = "Instalar gratis";
+    if (manuallyOpened && returnFocus && document.contains(returnFocus) && !returnFocus.hidden) returnFocus.focus();
+    manuallyOpened = false;
+    returnFocus = null;
+  };
+  const refreshLinks = () => {
+    const installed = alreadyInstalled();
+    links.forEach(link => { link.hidden = installed; });
+    if (installed) hide();
+  };
+  const open = (manual = false, trigger = null) => {
+    if (alreadyInstalled()) { refreshLinks(); return; }
+    if (!manual && hasSeen()) return;
+    markSeen();
+    manuallyOpened = manual;
+    returnFocus = trigger;
+    banner.hidden = false;
+    help.hidden = true;
+    showingHelp = false;
+    primary.textContent = "Instalar gratis";
+    if (manual) primary.focus();
+  };
+  const manualHelp = () => {
+    const ua = navigator.userAgent || "";
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    const android = /Android/i.test(ua);
+    const safari = /Safari/i.test(ua) && !/Chrome|Chromium|Edg|OPR|CriOS|FxiOS/i.test(ua);
+    if (ios) help.textContent = "En iPhone o iPad, abrí RedImpulso en Safari, tocá Compartir y elegí «Agregar a pantalla de inicio». Confirmá con Agregar.";
+    else if (android) help.textContent = "Abrí el menú ⋮ de tu navegador y buscá «Instalar aplicación» o «Agregar a pantalla de inicio». Si no aparece, probá con Chrome.";
+    else if (safari && /Macintosh/i.test(ua)) help.textContent = "En Safari, buscá Archivo → Agregar al Dock. Si tu versión no ofrece esta opción, podés seguir usando RedImpulso desde el navegador.";
+    else help.textContent = "Abrí el menú del navegador y buscá la opción «Instalar RedImpulso» o «Instalar este sitio como aplicación». Si no aparece, probá con Chrome o Edge actualizados.";
+    help.hidden = false;
+    showingHelp = true;
+    primary.textContent = "Entendido";
+  };
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (!banner.hidden && showingHelp) {
+      help.hidden = true;
+      showingHelp = false;
+      primary.textContent = "Instalar gratis";
+    }
+    refreshLinks();
+  });
+  window.addEventListener("appinstalled", () => {
+    installedInPage = true;
+    deferredPrompt = null;
+    markSeen();
+    refreshLinks();
+  });
+  if (media.addEventListener) media.addEventListener("change", refreshLinks);
+  else if (media.addListener) media.addListener(refreshLinks);
+  later.addEventListener("click", hide);
+  primary.addEventListener("click", async () => {
+    if (alreadyInstalled()) { refreshLinks(); return; }
+    if (showingHelp && !deferredPrompt) { hide(); return; }
+    if (!deferredPrompt) { manualHelp(); return; }
+    const prompt = deferredPrompt;
+    deferredPrompt = null;
+    primary.disabled = true;
+    later.disabled = true;
+    try {
+      await prompt.prompt();
+      const choice = await prompt.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        // La instalación real se confirma por appinstalled o el modo standalone.
+        hide();
+      } else hide();
+    } catch { manualHelp(); }
+    finally { primary.disabled = false; later.disabled = false; }
+  });
+  links.forEach(link => link.addEventListener("click", () => {
+    // Cierra el menú Mi cuenta si la acción se abrió desde allí.
+    const menu = link.closest(".modal");
+    if (menu && menu.classList.contains("open")) menu.querySelector("[data-close]")?.click();
+    open(true, link);
+  }));
+  window.addEventListener("storage", event => {
+    if (event.key === SEEN_KEY && event.newValue === "1" && !manuallyOpened && !primary.disabled) hide();
+  });
+  refreshLinks();
+  // Se difiere únicamente si hay un diálogo abierto; nunca interrumpe el acceso.
+  const offerOnce = () => {
+    if (alreadyInstalled() || hasSeen()) return;
+    if (document.querySelector(".modal.open") || document.visibilityState === "hidden") {
+      window.setTimeout(offerOnce, 700);
+      return;
+    }
+    open();
+  };
+  window.setTimeout(offerOnce, 450);
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register("./sw.js", {scope:"./"}).catch(() => {});
+  }
+})();
+</script>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,reload,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";

@@ -1,20 +1,42 @@
-REDIMPULSO 2.0 — SUBMENÚ DE CATEGORÍAS
-66 rubros en Empleos, Servicios, Compra y venta, Emprendimientos, Empresas y Pedidos y necesidades.
+REDIMPULSO — INSTALACIÓN DE LA APP WEB (PWA)
 
-ORDEN:
-1. Guardar una copia de index.html y de las reglas actuales.
-2. Abrir firestore.rules con el Bloc de notas. En Firebase > Firestore Database > Reglas, reemplazar todo por su contenido y presionar Publicar.
-3. Reemplazar index.html y firestore.rules en GitHub (main).
-4. En el hosting de redimpulso.com.ar, reemplazar solo index.html dentro de public_html. No subir firestore.rules ni este LEEME al hosting. Conservar imágenes y demás archivos.
-5. Recargar con Ctrl+F5.
+Esta actualización parte del index.html vigente de redimpulsoargentina/redimpulso.
+El código de Firebase, los favoritos, las publicaciones, la mensajería y el acceso
+se mantienen exactamente como estaban. No cambia firestore.rules.
 
-PRUEBAS:
-- Elegir Compra y venta > Quiero vender > Tecnología e informática.
-- Combinar el rubro con provincia/localidad y la búsqueda.
-- Publicar un anuncio de prueba seleccionando su rubro.
-- Editar un anuncio anterior para asignarle un rubro.
-- Verificar que las publicaciones antiguas sigan visibles en Todos los rubros y Sin rubro asignado.
-- Probar Favoritos, Mensajes, Mi cuenta y Salir.
-- No se cambia Cloudflare, ImageKit ni el plan de Firebase.
+ARCHIVOS PARA SUBIR (en los dos sitios)
+  index.html                     Reemplaza el actual.
+  manifest.webmanifest           Nuevo.
+  sw.js                          Nuevo.
+  icons/                         Carpeta nueva completa.
+    icon-192.png
+    icon-512.png
+    icon-maskable-512.png
+    apple-touch-icon.png
 
-Comprobación: sintaxis de JavaScript y pruebas simuladas de filtros, publicación y edición aprobadas. Las reglas de perfiles, chat y favoritos se conservaron intactas. Resta probar las nuevas reglas y la interfaz en producción. No se modificó GitHub ni el hosting desde aquí.
+1. En GitHub, dentro del repositorio redimpulsoargentina/redimpulso, reemplazá
+   index.html y subí manifest.webmanifest, sw.js y la carpeta icons/.
+2. En el hosting de redimpulso.com.ar, subí esos mismos archivos y la misma
+   carpeta a public_html (junto al index.html actual).
+3. Conservá encabezado.webp y los demás archivos que ya existían.
+4. LEEME.txt es solo una guía; no hace falta subirlo.
+5. Abrí el sitio con HTTPS. El aviso aparecerá automáticamente una vez por
+   navegador y dominio, si no se está usando la app instalada.
+   Para instalar después de cerrarlo: Mi cuenta > Instalar RedImpulso
+   o el enlace al final de la página.
+6. En Chrome/Edge compatibles, se usará el instalador nativo cuando esté
+   disponible. En iPhone/iPad el aviso explica cómo agregar desde Safari.
+   La disponibilidad del instalador nativo depende del navegador y dispositivo.
+7. Si ya tenías una instalación anterior, puede que debas quitarla e instalarla
+   nuevamente para que el sistema muestre el nuevo ícono.
+
+No se guardan datos privados en caché por el service worker. La app requiere
+internet para las funciones de Firebase. Si no hay conexión, hay una página
+de aviso y reintento.
+
+La permanencia del aviso se guarda localmente; limpiar los datos del sitio o
+cambiar de navegador/dominio permite que aparezca de nuevo.
+
+VALIDACIONES: sintaxis JS, manifiesto, rutas en las dos instalaciones, dimensiones
+de íconos y simulaciones del ciclo del aviso. La instalación nativa debe comprobarse
+en los dispositivos reales una vez que los archivos estén publicados.
