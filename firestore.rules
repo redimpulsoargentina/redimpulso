@@ -37,6 +37,110 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Valoraciones: las confirmaciones y el comprobante son privados.
+    // La reputación pública solo expone conteo, suma y un ID aleatorio, sin revelar el chat.
+    match /experiences/{conversationId} {
+      function conversationPath() {
+        return /databases/$(database)/documents/conversations/$(conversationId);
+      }
+      function party() {
+        let c = get(conversationPath()).data;
+        return request.auth != null
+          && request.auth.uid in [c.ownerUid,c.buyerUid]
+          && c.ownerUid != c.buyerUid
+          && c.lastMessageId is string && c.lastMessageId.size() == 20;
+      }
+      function validExperience(e) {
+        let c = get(conversationPath()).data;
+        return e.keys().hasAll(['ownerUid','buyerUid','ownerConfirmed','buyerConfirmed','score','eventId','updatedAt'])
+          && e.keys().hasOnly(['ownerUid','buyerUid','ownerConfirmed','buyerConfirmed','score','eventId','updatedAt'])
+          && e.ownerUid == c.ownerUid && e.buyerUid == c.buyerUid
+          && e.ownerConfirmed is bool && e.buyerConfirmed is bool
+          && e.score is int && e.score >= 0 && e.score <= 5
+          && e.eventId is string && e.updatedAt == request.time;
+      }
+      function validConfirmation(a,b) {
+        return (request.auth.uid == a.ownerUid && !a.ownerConfirmed
+            && b.ownerConfirmed && b.diff(a).affectedKeys().hasOnly(['ownerConfirmed','updatedAt']))
+          || (request.auth.uid == a.buyerUid && !a.buyerConfirmed
+            && b.buyerConfirmed && b.diff(a).affectedKeys().hasOnly(['buyerConfirmed','updatedAt']));
+      }
+      function validRating(a,b) {
+        let eventPath = /databases/$(database)/documents/ratingEvents/$(b.eventId);
+        return request.auth.uid == a.buyerUid && a.ownerConfirmed && a.buyerConfirmed
+          && a.score == 0 && a.eventId == '' && b.score >= 1 && b.score <= 5
+          && b.eventId.size() == 20 && b.eventId.matches('[A-Za-z0-9]{20}')
+          && b.diff(a).affectedKeys().hasOnly(['score','eventId','updatedAt'])
+          && !exists(eventPath) && existsAfter(eventPath)
+          && getAfter(eventPath).data.conversationId == conversationId
+          && getAfter(eventPath).data.ownerUid == b.ownerUid
+          && getAfter(eventPath).data.stars == b.score;
+      }
+      allow get: if party();
+      allow list: if false;
+      allow create: if party() && validExperience(request.resource.data)
+        && request.resource.data.score == 0 && request.resource.data.eventId == ''
+        && request.resource.data.ownerConfirmed == (request.auth.uid == request.resource.data.ownerUid)
+        && request.resource.data.buyerConfirmed == (request.auth.uid == request.resource.data.buyerUid);
+      allow update: if party() && validExperience(request.resource.data)
+        && (validConfirmation(resource.data,request.resource.data)
+          || validRating(resource.data,request.resource.data));
+      allow delete: if false;
+    }
+
+    match /ratingEvents/{eventId} {
+      function linkedRating(e) {
+        let expPath = /databases/$(database)/documents/experiences/$(e.conversationId);
+        let before = get(expPath).data;
+        let after = getAfter(expPath).data;
+        let summaryPath = /databases/$(database)/documents/ratingSummaries/$(e.ownerUid);
+        return request.auth.uid == before.buyerUid
+          && before.ownerUid == e.ownerUid && before.ownerConfirmed && before.buyerConfirmed
+          && before.score == 0 && before.eventId == ''
+          && after.score == e.stars && after.eventId == eventId
+          && after.updatedAt == request.time
+          && getAfter(summaryPath).data.lastEventId == eventId
+          && getAfter(summaryPath).data.updatedAt == request.time;
+      }
+      allow read, update, delete: if false;
+      allow create: if request.auth != null
+        && eventId.matches('[A-Za-z0-9]{20}')
+        && request.resource.data.keys().hasAll(['conversationId','ownerUid','stars','createdAt'])
+        && request.resource.data.keys().hasOnly(['conversationId','ownerUid','stars','createdAt'])
+        && request.resource.data.conversationId is string
+        && request.resource.data.ownerUid is string
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        && request.resource.data.createdAt == request.time
+        && linkedRating(request.resource.data);
+    }
+
+    match /ratingSummaries/{uid} {
+      function validSummary(s) {
+        return s.keys().hasAll(['count','total','lastEventId','updatedAt'])
+          && s.keys().hasOnly(['count','total','lastEventId','updatedAt'])
+          && s.count is int && s.count >= 1 && s.total is int
+          && s.total >= s.count && s.total <= s.count * 5
+          && s.lastEventId is string && s.lastEventId.matches('[A-Za-z0-9]{20}')
+          && s.updatedAt == request.time;
+      }
+      function changedByRating(s,oldCount,oldTotal) {
+        let eventPath = /databases/$(database)/documents/ratingEvents/$(s.lastEventId);
+        return !exists(eventPath) && existsAfter(eventPath)
+          && getAfter(eventPath).data.ownerUid == uid
+          && getAfter(eventPath).data.createdAt == request.time
+          && s.count == oldCount + 1
+          && s.total == oldTotal + getAfter(eventPath).data.stars;
+      }
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.auth != null && validSummary(request.resource.data)
+        && changedByRating(request.resource.data,0,0);
+      allow update: if request.auth != null && validSummary(request.resource.data)
+        && changedByRating(request.resource.data,resource.data.count,resource.data.total);
+      allow delete: if false;
+    }
+
     match /publications/{publicationId} {
       function ownerOfActivePost() {
         return request.auth != null
