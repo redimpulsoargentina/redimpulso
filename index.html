@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14234b">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RedImpulso">
+<title>RedImpulso — Las oportunidades nos conectan</title>
+<style>
+:root{--navy:#14234b;--blue:#3569d4;--cyan:#39b9c9;--ink:#18233b;--muted:#68748a;--line:#e5eaf2;--paper:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1100px,calc(100% - 30px));margin:auto}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:24px;font-weight:900;color:var(--navy)}.brand span{color:var(--blue)}.actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:750}.primary{background:var(--blue);color:white}.light{background:#edf3ff;color:#244f9e}.outline{background:white;border:1px solid var(--line);color:var(--navy)}
+.hero{background:linear-gradient(120deg,#14234b,#203d7a 70%,#236a91);color:white;padding:45px 0 38px}.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.08;margin:0 0 12px}.hero p{color:#d8e4ff;max-width:650px}.search{background:white;border-radius:16px;padding:15px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:9px;margin-top:25px;color:var(--ink)}input,select,textarea{width:100%;border:1px solid #dfe5ef;border-radius:10px;padding:12px;background:white;color:var(--ink)}.search button{align-self:end}
+section{padding:34px 0}.heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:17px}.heading h2{margin:0;color:var(--navy)}.muted{color:var(--muted);font-size:14px}.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left}.cat b{display:block;color:var(--navy);font-size:16px}.cat small{color:var(--muted)}.cat.active{border-color:var(--blue);background:#edf3ff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px}.card h3{margin:9px 0;color:var(--navy)}.tag{font-size:11px;background:#edf3ff;color:#2856ad;border-radius:20px;padding:5px 9px;font-weight:800}.place{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.empty{grid-column:1/-1;padding:28px;text-align:center;background:white;border:1px dashed #cbd5e5;border-radius:14px;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#07132bd9;z-index:10;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.dialog{background:white;border-radius:16px;padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto}.dialog h2{margin:0 0 12px;color:var(--navy)}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:5px}.close{float:right;border:0;background:#edf1f7;border-radius:8px;padding:5px 11px}.notice{background:#f3f6fb;padding:11px;border-radius:10px;font-size:12px;color:var(--muted)}#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#14234b;color:white;padding:12px 17px;border-radius:11px;display:none;z-index:20;max-width:90%;text-align:center}
+@media(max-width:700px){.search{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.nav{flex-wrap:wrap;padding:10px 0}.actions{flex-wrap:wrap}.btn{padding:9px 11px;font-size:13px}}
+.photo-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-bottom:10px;border-radius:10px}.photo-strip img{width:100%;min-width:100%;height:190px;object-fit:cover;scroll-snap-align:start;border-radius:10px;background:#edf1f7}.photo-count{display:block;margin:-4px 0 9px;color:var(--muted);font-size:12px}.photo-options{display:grid;gap:8px}.btn:disabled{opacity:.65;cursor:wait}
+
+.detail-dialog{width:min(720px,100%)}.detail-photo{display:block;width:100%;height:min(48vh,420px);object-fit:contain;background:#f3f6fb;border-radius:12px}.detail-nav{display:flex;align-items:center;justify-content:space-between;margin:10px 0}.detail-description{white-space:pre-wrap;overflow-wrap:anywhere}.detail-owner{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:15px 0}.detail-owner img{width:48px;height:48px;border-radius:50%;object-fit:cover}.detail-fields{display:grid;gap:8px;margin:15px 0}.detail-fields div{background:var(--paper);padding:10px;border-radius:8px}.open-post{width:100%;margin-top:12px}.detail-actions{display:flex;gap:8px;flex-wrap:wrap}.detail-title{overflow-wrap:anywhere}.detail-image-link{display:block;text-decoration:none}.detail-dialog .close{margin-left:8px}
+.subcategories{margin-top:14px;background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.subcategories[hidden]{display:none}.subcategories h3{margin:0 0 4px;color:var(--navy)}.sub-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.sub-options button{white-space:normal;text-align:left;min-height:54px}.sub-options button[aria-pressed="true"]{background:var(--blue);color:white;border-color:var(--blue)}.post-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px}.tag.mode{background:#e8f6ef;color:#23694a}.tag.legacy{background:#f1f3f7;color:#586477}.intent-choice{padding:12px;background:#f3f6fb;border-radius:12px}.intent-choice label{font-size:14px}.mode-help{display:block;margin-top:6px}.sub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.card p{overflow-wrap:anywhere}.cat[aria-pressed="true"]{border-color:var(--blue);background:#edf3ff}@media(max-width:400px){.sub-options{grid-template-columns:1fr}.cat{padding:12px}}
+.chat-dialog{width:min(600px,100%)}.chat-person{display:flex;gap:10px;align-items:center;margin:12px 0;overflow-wrap:anywhere}.chat-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}.chat-initial{display:grid;place-items:center;background:#e6edff;color:var(--navy);font-weight:800}.inbox-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid var(--line);padding:12px 3px;color:var(--ink)}.inbox-info{display:grid;gap:2px;min-width:0;flex:1;overflow-wrap:anywhere}.inbox-info small{color:var(--muted)}.unread-dot{color:var(--blue)}.chat-messages{display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:120px;height:min(42vh,380px);background:#f3f6fb;border-radius:12px;padding:12px;margin:12px 0}.chat-bubble{max-width:85%;padding:9px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere}.chat-bubble.mine{align-self:flex-end;background:var(--blue);color:white}.chat-bubble.theirs{align-self:flex-start;background:white;border:1px solid var(--line)}.chat-bubble b,.chat-bubble small{display:block;font-size:11px}.chat-bubble small{text-align:right;opacity:.85;margin-top:4px}.chat-compose{display:flex;gap:8px;align-items:end}.chat-compose textarea{resize:vertical;min-height:48px;max-height:120px}.chat-compose button{flex:none}.chat-post{overflow-wrap:anywhere}.chat-status{min-height:1.4em;margin:6px 0}.chat-dialog .notice{margin:8px 0}@media(max-width:700px){.chat-dialog{padding:14px;max-height:92dvh}.chat-messages{height:min(35dvh,320px)}.chat-compose textarea{font-size:16px}}
+
+.btn.danger{background:#b91c1c;color:white}.btn.has-unread{background:#c51e36;color:#fff;box-shadow:0 0 0 3px #fbd6dc}.btn.has-unread.new-alert{animation:message-pulse .65s ease-in-out 3}.unread-dot{color:#c51e36}.chat-top{position:sticky;top:0;z-index:2;background:white;display:flex;flex-wrap:wrap;gap:8px;padding:5px 0 10px;border-bottom:1px solid var(--line);margin-bottom:10px}.chat-top .btn{flex:1;white-space:nowrap}.my-row{padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.my-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.withdraw-options{display:grid;gap:9px;margin:14px 0}.withdraw-options label{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px}.withdraw-options input{width:auto;flex:none;margin-top:5px}.actions{flex-wrap:wrap;justify-content:flex-end}.chat-dialog{scroll-padding-top:70px}@keyframes message-pulse{50%{box-shadow:0 0 0 7px #fbd6dc}}@media(prefers-reduced-motion:reduce){.btn.has-unread.new-alert{animation:none}}@media(max-width:700px){.actions{justify-content:flex-start}.chat-top{top:-14px;padding-top:12px}.chat-top .btn{min-height:44px}}
+
+/* Encabezado fotográfico RedImpulso: únicamente presentación visual. */
+.brand{text-decoration:none;letter-spacing:-.035em}
+.hero{padding:0 0 32px;background:linear-gradient(120deg,#14234b,#203d7a 70%,#236a91);overflow:hidden}
+.hero-art{position:relative;width:min(100%,1600px);height:clamp(190px,24vw,330px);margin:0 auto;overflow:hidden;background:#203d7a;pointer-events:none}
+.hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,35,75,.04) 0%,rgba(20,35,75,.08) 48%,rgba(20,35,75,.62) 86%,#182f60 100%)}
+.hero>.wrap{position:relative;margin-top:-20px}
+.hero h1{text-align:center;font-size:clamp(30px,4.2vw,52px);line-height:1.12;letter-spacing:-.035em;margin:0 auto 10px;max-width:960px;text-wrap:balance;text-shadow:0 2px 12px rgba(10,24,55,.45)}
+.hero p{text-align:center;max-width:730px;margin:0 auto;color:#e1eaff;font-size:clamp(15px,1.65vw,19px);line-height:1.55;text-wrap:pretty}
+.hero .search{margin-top:22px;box-shadow:0 10px 30px rgba(8,24,60,.16)}
+.hero .search input,.hero .search select{min-width:0}
+@media(min-width:701px) and (max-width:900px){.hero .search{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .search button{align-self:stretch}}
+@media(max-width:700px){
+  header{position:relative}
+  .nav{gap:8px;padding:10px 0}
+  .brand{font-size:23px}
+  .actions{gap:6px}
+  .hero{padding-bottom:24px}
+  .hero-art{height:clamp(145px,43vw,260px)}
+  .hero-art img{object-position:50% 30%}
+  .hero>.wrap{margin-top:-9px}
+  .hero h1{font-size:clamp(29px,7.4vw,40px);margin-bottom:9px}
+  .hero p{font-size:15px;line-height:1.45}
+  .hero .search{margin-top:17px;padding:12px;gap:8px}
+  .hero .search input,.hero .search select{font-size:16px;padding:10px 12px;min-height:44px}
+  .hero .search button{min-height:44px;font-size:15px}
+}
+
+.btn.google-signin{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;min-height:52px;border:1px solid #edf0f3;border-radius:18px;background:#f3f4f6;color:#202124;font-size:15px;font-weight:650;line-height:1.3;text-align:center}.google-mark{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;background:#fff;border:1px solid #e4e7eb;border-radius:50%}.btn.google-signin:hover{background:#e9edf2}.btn.google-signin:focus-visible{outline:3px solid #3569d4;outline-offset:3px}
+
+/* Edición: conserva las fotos actuales y muestra los cambios antes de guardar. */
+.edit-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin:10px 0}
+.edit-photo{min-width:0;border:1px solid var(--line);border-radius:10px;padding:6px}
+.edit-photo img{display:block;width:100%;height:90px;object-fit:cover;border-radius:7px;background:var(--paper)}
+.edit-photo button{width:100%;padding:6px;margin-top:5px;font-size:12px}
+.edit-footer{display:flex;gap:8px;margin-top:16px}
+.edit-footer .btn{flex:1}.detail-owner .chat-avatar{width:48px;height:48px}
+
+/* RedImpulso 2.0 · identidad propia y navegación accesible. */
+[hidden]{display:none!important}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.nav .brand{flex:none}
+.nav .actions{gap:8px}
+.header-favorite{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.header-favorite svg{width:18px;height:18px}
+.header-favorite[aria-current="page"]{background:#edf3ff;border-color:#3569d4;color:#244f9e}
+.account-greeting{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-photo{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.mobile-nav{display:none}
+.free-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px;margin:0 auto 15px;color:#d9f5e7;font-weight:650;font-size:clamp(12px,2vw,15px)}
+.free-mark{display:inline-flex;align-items:center;gap:5px;background:#dcfae9;border:1px solid #c0f0d6;color:#176749;font-weight:900;letter-spacing:.045em;padding:6px 12px;border-radius:30px}
+.free-mark svg{width:16px;height:16px}
+.hero .free-line{position:relative}
+.favorite-view{min-height:60vh;padding:35px 0 70px}
+.favorite-view .heading{align-items:center;flex-wrap:wrap;gap:12px}
+.favorite-view h1{color:var(--navy);font-size:clamp(27px,4vw,36px);line-height:1.2;margin:0 0 6px}
+.favorite-empty{display:grid;justify-items:center;gap:8px;min-height:200px;align-content:center;padding:28px 18px}
+.favorite-empty svg{width:34px;height:34px;color:var(--blue)}
+.favorite-empty .btn{margin-top:6px}
+.favorite-unavailable{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:white}
+.card{position:relative;min-width:0}
+.favorite-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;border:1px solid #e5eaf2;border-radius:12px;background:#fff;color:#536480;padding:9px 12px;font-weight:750;cursor:pointer}
+.card .favorite-button{position:absolute;right:23px;top:23px;width:44px;height:44px;border-radius:50%;padding:9px;z-index:2;box-shadow:0 2px 12px #14234b20}
+.favorite-button svg{width:24px;height:24px;flex:none}
+.favorite-button[aria-pressed="true"]{color:#bc2352;background:#fff4f7;border-color:#f1b4c7}
+.favorite-button[aria-pressed="true"] svg{fill:currentColor}
+.favorite-button:disabled{cursor:wait;opacity:.55}
+
+.favorite-action-label{font-size:13px}
+.account-profile{display:flex;align-items:center;gap:12px;margin:18px 0;overflow-wrap:anywhere}
+.account-profile .chat-avatar{width:54px;height:54px}
+.account-options{display:grid;gap:9px}
+.account-options .btn{text-align:left;min-height:48px}
+.account-options .btn.primary{text-align:center}
+.account-menu .notice{margin:12px 0 0}
+button:focus-visible,a:focus-visible{outline:3px solid #3569d4;outline-offset:3px}
+@media(max-width:900px) and (min-width:701px){.nav{flex-wrap:wrap;padding:9px 0}.header-tools{flex:1;gap:6px}.nav .account-greeting{display:none}}
+@media(max-width:700px){
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ header{position:sticky;top:0;z-index:5}
+ .nav{min-height:59px;flex-wrap:nowrap;padding:8px 0;gap:8px}
+ .nav .brand{font-size:22px}
+ .header-tools{flex:1;gap:4px}
+ .header-favorite,.desktop-only{display:none!important}
+ .nav .actions{flex-wrap:nowrap;gap:6px}
+ .nav .account-greeting{font-size:12px;max-width:94px}
+ .nav .actions .btn{padding:9px 10px;white-space:nowrap;font-size:12px}
+ .nav .account-photo{width:30px;height:30px}
+ .mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dfe5ef;box-shadow:0 -6px 24px #14234b0d;z-index:8;padding:6px 5px max(7px,env(safe-area-inset-bottom,0px));min-height:68px}
+ .mobile-nav button{position:relative;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;min-height:54px;border:0;background:transparent;color:#66728b;font-size:clamp(9px,2.65vw,12px);font-weight:650;padding:4px 1px;white-space:nowrap}
+ .mobile-nav button svg{width:23px;height:23px}
+ .mobile-nav button[aria-current="page"]{color:#285bc2;font-weight:800}
+ .mobile-nav .publish-nav{color:var(--navy);padding-top:0}
+ .publish-nav .nav-circle{display:grid;place-items:center;background:var(--blue);color:#fff;border-radius:16px;width:42px;height:38px;box-shadow:0 3px 8px #3569d42b}
+ .nav-badge{position:absolute;top:1px;left:calc(50% + 5px);min-width:18px;height:18px;padding:1px 4px;background:#c51e36;color:#fff;border-radius:20px;font-size:10px;font-weight:800;line-height:16px;border:1px solid #fff}
+ .mobile-nav .has-unread{color:#c51e36}
+ .mobile-nav .new-alert .nav-badge{animation:message-pulse .65s ease-in-out 3}
+ #toast{bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:20}
+ .free-line{gap:6px;margin-bottom:12px}
+ .free-mark{padding:5px 10px}
+ .favorite-view{padding:22px 0 45px}
+ .favorite-unavailable{align-items:start;flex-direction:column}
+ .favorite-view .heading{margin-bottom:12px}
+ .card .favorite-button{right:23px;top:23px}
+}
+@media(max-width:350px){.nav .brand{font-size:19px}.nav .actions .btn{font-size:11px;padding:7px 8px}.nav .account-greeting{max-width:72px}}
+@media(prefers-reduced-motion:reduce){.mobile-nav .new-alert .nav-badge{animation:none}}
+
+/* Acceso RedImpulso: primero Google, luego el método por correo. */
+.auth-dialog{position:relative;width:min(445px,100%);padding:30px 28px 25px;text-align:left;border-radius:22px;box-shadow:0 20px 60px #07132b40}
+.auth-dialog .close{position:absolute;right:16px;top:16px;min-width:34px;height:34px;margin:0;color:#536480;background:#f1f4f8}
+.auth-brand{font-weight:900;letter-spacing:-.035em;color:var(--navy);font-size:23px;margin-bottom:20px}
+.auth-brand span{color:var(--blue)}
+.auth-heading{font-size:clamp(27px,6vw,32px);line-height:1.18;letter-spacing:-.035em;margin:0 0 6px!important;color:var(--navy);padding-right:10px}
+.auth-subtitle{margin:0 0 24px;font-size:14px;line-height:1.5;color:var(--muted)}
+.auth-dialog .google-signin{min-height:57px;background:#fff;border:1px solid #ccd6e6;box-shadow:0 2px 7px #14234b0b;border-radius:13px;margin:0;justify-content:center;gap:10px;color:#253348;font-size:15px;font-weight:750}
+.auth-dialog .google-signin:hover{background:#f8faff;border-color:#a9bce0}
+.auth-dialog .google-mark{border:0;background:transparent;width:30px;height:30px;flex-basis:30px}
+.auth-divider{display:flex;gap:12px;align-items:center;justify-content:center;margin:18px 0;color:#738096;font-size:12px}
+.auth-divider::before,.auth-divider::after{content:"";display:block;flex:1;height:1px;background:#e4eaf4}
+.auth-email-choice{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;min-height:53px;padding:13px 14px;background:#edf3ff;color:#244f9e;border:1px solid #dce7fc;border-radius:13px;font-weight:750;font-size:14px;text-align:left}
+.auth-email-choice .auth-email-label{display:flex;align-items:center;gap:9px}
+.auth-email-choice:hover{background:#e6efff}
+.auth-email-choice .auth-chevron{display:flex;flex:none;transition:transform .15s}
+.auth-email-choice[aria-expanded="true"] .auth-chevron{transform:rotate(180deg)}
+.auth-email-choice svg{flex:none}
+.auth-email-form{margin-top:17px}
+.auth-email-form .field{margin:12px 0}
+.auth-email-form .field label{font-size:13px;font-weight:750;margin-bottom:6px;color:var(--navy)}
+.auth-email-form input{min-height:46px;border-radius:10px;border-color:#dbe3ee;font-size:16px;padding:11px 12px}
+.auth-email-form input:focus{outline:2px solid #9dbaff;outline-offset:1px;border-color:var(--blue)}
+.auth-email-form .btn.primary{width:100%;min-height:48px;margin-top:8px;font-size:14px}
+.auth-forgot{margin:14px 0 2px;text-align:center;font-size:13px}
+.auth-switch{margin:24px 0 0;padding-top:17px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+.auth-link{padding:2px 4px;border:0;background:transparent;color:#285bc2;font-weight:750;font-size:inherit;cursor:pointer}
+.auth-link:hover{text-decoration:underline}
+.auth-status{color:#b91c1c;font-size:13px;line-height:1.4;margin:12px 0 0}
+.auth-status:empty{display:none}
+.logout-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#a21a35;border-color:#f0ced6;background:#fff8fa;white-space:nowrap;flex:none}
+.logout-button:hover{background:#fcecf1}
+.logout-button svg{width:17px;height:17px;flex:none}
+.account-options .logout-button{justify-content:flex-start}
+@media(max-width:700px){
+ .auth-dialog{padding:27px 21px 22px;max-height:calc(100dvh - 30px);border-radius:19px}
+ .auth-brand{margin-bottom:15px}
+ .auth-subtitle{margin-bottom:20px}
+ .nav .actions .logout-button{padding:8px 10px;min-height:38px;font-size:13px;gap:5px}
+}
+@media(max-width:360px){.nav .account-greeting{display:none}.nav .actions .logout-button{padding:8px 9px}}
+
+/* Submenú por rubros · identidad RedImpulso */
+.categories .cat{display:grid;grid-template-columns:45px 1fr;align-items:center;column-gap:10px;row-gap:0;min-height:88px;border-radius:15px;padding:13px 14px;transition:border-color .15s,background .15s}
+.categories .cat .category-icon{grid-row:1/3;display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#edf3ff;font-size:23px}
+.categories .cat b{line-height:1.3;font-size:15px;align-self:end}
+.categories .cat small{line-height:1.3;align-self:start;margin-top:4px}
+.categories .cat:hover{border-color:#9eb9eb;background:#f8faff}
+.categories .cat.active{border:1px solid #3569d4;background:#eaf1ff;box-shadow:0 0 0 1px #3569d4}
+.subcategories{position:relative;border-radius:17px;border-color:#dce5f3;padding:19px;margin-top:17px;scroll-margin-top:90px}
+.submenu-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.submenu-head h3{display:flex;align-items:center;gap:8px;font-size:21px;margin:0;color:var(--navy);letter-spacing:-.02em}
+.submenu-close{flex:none;padding:6px 10px;font-size:12px;color:var(--muted)}
+.submenu-label{display:block;margin:0 0 8px;color:var(--navy);font-size:13px;font-weight:800}
+.submenu-intents{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;margin-bottom:18px}
+.sub-intent{display:flex;align-items:center;justify-content:center;min-height:43px;padding:9px 11px;border-radius:11px;border:1px solid #e1e8f4;background:#f7f9fd;color:#34476b;font-weight:750;font-size:13px;text-align:center}
+.sub-intent:hover{background:#edf3ff}
+.sub-intent[aria-pressed="true"]{background:#e8f0ff;border-color:#3569d4;color:#2453a7;box-shadow:inset 0 0 0 1px #3569d4}
+.rubric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rubric-filter{display:flex;align-items:center;gap:8px;min-height:49px;padding:10px 11px;border:1px solid #e5eaf2;background:#fff;border-radius:11px;color:#263a5c;text-align:left;font-size:13px;line-height:1.25;font-weight:650;min-width:0;overflow-wrap:anywhere}
+.rubric-filter:hover{border-color:#91afe5;background:#f7faff}
+.rubric-filter[aria-pressed="true"]{border-color:#3569d4;background:#edf3ff;color:#244f9e;box-shadow:inset 0 0 0 1px #3569d4}
+.rubric-icon{width:27px;flex:none;font-size:19px;text-align:center}
+.rubric-filter.all-rubrics .rubric-icon{font-size:18px;color:#3569d4;font-weight:900}
+.submenu-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}
+.submenu-footer .btn{flex:1;min-width:130px;min-height:44px}
+.tag.rubric{background:#f3edff;color:#5e4596}
+#postsSection{scroll-margin-top:90px}
+.rubric-field{background:#f7f9fd;border:1px solid #e4eaf5;padding:12px;border-radius:12px}
+.rubric-field label{font-weight:800}
+.rubric-field select{font-size:16px}
+@media(max-width:700px){
+ .categories .cat{grid-template-columns:1fr;gap:5px;padding:12px;min-height:104px;align-items:start}
+ .categories .cat .category-icon{grid-row:auto;width:39px;height:39px;font-size:21px}
+ .categories .cat small{margin-top:0;font-size:11px}
+ .categories .cat b{font-size:14px}
+ .subcategories{padding:14px;scroll-margin-top:75px}
+ .submenu-head h3{font-size:19px}
+ .rubric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .rubric-filter{padding:9px 7px;gap:5px;min-height:53px;font-size:12px}
+ .rubric-icon{width:24px;font-size:18px}
+ .submenu-intents{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sub-intent{font-size:12px;padding:8px}
+ .submenu-footer{gap:7px}
+ .submenu-footer .btn{min-width:unset;font-size:12px}
+ #postsSection{scroll-margin-top:75px}
+}
+@media(max-width:335px){.rubric-filter{font-size:11px}.rubric-icon{width:20px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.categories .cat{transition:none}}
+/* Instalación PWA — aviso discreto, independiente de Firebase. */
+.ri-install-banner[hidden],.ri-install-link[hidden],.ri-install-help[hidden]{display:none!important}
+.ri-install-banner{position:fixed;z-index:9;right:max(24px,env(safe-area-inset-right,0px));bottom:max(24px,env(safe-area-inset-bottom,0px));width:min(410px,calc(100% - 32px));max-height:calc(100dvh - 100px);overflow:auto;background:#fff;border:1px solid #dfe8f5;border-top:3px solid var(--blue);border-radius:19px;box-shadow:0 12px 40px #14234b30;padding:17px;color:var(--navy);animation:ri-install-enter .25s ease-out}
+@keyframes ri-install-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.ri-install-brand{display:flex;gap:13px;align-items:center}
+.ri-install-icon{flex:none;width:65px;height:65px;object-fit:contain;border:1px solid #e0e9f6;border-radius:16px;box-shadow:0 4px 12px #14234b12;background:white}
+.ri-install-banner h2{font-size:18px;line-height:1.25;letter-spacing:-.025em;margin:0 0 4px;color:var(--navy)}
+.ri-install-banner p{font-size:13px;line-height:1.45;color:var(--muted);margin:0}
+.ri-install-banner .ri-install-free{color:#18734d;font-weight:800}
+.ri-install-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:14px}
+.ri-install-actions button{min-height:44px;border-radius:12px;padding:10px 15px;font-weight:750;font-size:13px;white-space:nowrap}
+.ri-install-later{border:0;background:#f2f5f9;color:var(--muted)}
+.ri-install-primary{border:0;background:var(--blue);color:white;flex:1;box-shadow:0 4px 12px #3569d425}
+.ri-install-primary:disabled{opacity:.7;cursor:wait}
+.ri-install-help{padding:11px 12px;margin-top:13px;background:#edf3ff;border-radius:11px;font-size:13px;line-height:1.5;color:var(--navy)}
+.ri-install-link-wrap{text-align:center;padding:15px 0 19px;background:var(--paper)}
+.ri-install-link{border:0;background:transparent;color:#285bc2;font-size:13px;font-weight:750;padding:10px 14px;border-radius:9px}
+.ri-install-link:hover{text-decoration:underline}
+.ri-install-menu{margin-top:9px;width:100%;min-height:44px;text-align:left}
+body:has(.modal.open) .ri-install-banner{visibility:hidden}
+@media(max-width:700px){.ri-install-banner{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));width:auto;bottom:calc(82px + env(safe-area-inset-bottom,0px));padding:15px;max-height:calc(100dvh - 155px)}.ri-install-icon{width:59px;height:59px}.ri-install-banner h2{font-size:17px}.ri-install-actions button{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.ri-install-banner{animation:none}}
+
+/* Foto de perfil durante el alta: cámara o galería, una sola imagen. */
+.reg-photo{border:1px solid #dbe3ee;border-radius:14px;padding:14px;background:#f8faff}
+.reg-photo-title{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:13px;font-weight:750;color:var(--navy)}
+.reg-photo-required{font-size:11px;color:#285bc2;font-weight:700}
+.reg-photo-body{display:flex;align-items:center;gap:12px;margin-top:12px}
+.reg-photo-preview{width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:#e8eef8;color:#285bc2;display:grid;place-items:center;overflow:hidden}
+.reg-photo-preview img{width:100%;height:100%;object-fit:cover}
+.reg-photo-preview img[hidden],.reg-photo-preview svg[hidden]{display:none!important}
+.reg-photo-choices{flex:1;display:grid;gap:6px;min-width:0}
+.auth-email-form .reg-photo-choice{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #cbd8eb;border-radius:9px;background:#fff;color:#285bc2;font-size:13px;font-weight:700;margin:0;cursor:pointer;padding:8px 6px;text-align:center}
+.reg-photo-choice:focus-within{outline:2px solid #9dbaff;outline-offset:2px}
+.auth-email-form .reg-photo-choice input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0;border:0}
+.reg-photo-note{display:block;margin-top:10px;line-height:1.4;font-size:12px;color:var(--muted)}
+.reg-photo-error{color:#b42318!important}
+.profile-required-note{margin:0 0 12px;background:#eaf1fc;color:#244e9a;font-size:13px}
+#profileStatus{margin:10px 0 0;min-height:0;overflow-wrap:anywhere}
+
+/* Portadas de publicaciones sin fotos y tarjetas alineadas (inicio y favoritos). */
+.cards > .card{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.cards > .card > .photo-strip,.cards > .card > .post-cover{flex:none}
+.cards > .card > .post-tags{flex:none}
+.cards > .card > h3{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.cards > .card > p{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:3px 0 12px}
+.cards > .card > .place{margin-top:auto;overflow-wrap:anywhere}
+.cards > .card > .open-post{flex:none;margin-top:12px}
+.post-cover{--cover-ink:#285bc2;--cover-light:#e9f0fc;--cover-end:#dbe7f8;--cover-accent:#b9cfee;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:190px;border-radius:10px;margin-bottom:10px;background:linear-gradient(135deg,var(--cover-light),var(--cover-end));color:var(--cover-ink);text-align:center;padding:20px 12px}
+.post-cover::before,.post-cover::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.post-cover::before{width:210px;height:210px;right:-108px;top:-124px;border:26px solid var(--cover-accent);opacity:.36}
+.post-cover::after{width:140px;height:140px;left:-82px;bottom:-95px;background:var(--cover-accent);opacity:.34}
+.post-cover-icon{width:70px;height:70px;flex:0 0 70px;display:grid;place-items:center;border:1px solid #ffffffb8;background:#ffffffa8;border-radius:23px;box-shadow:0 4px 15px #14234b0b}
+.post-cover-icon svg{width:37px;height:37px;display:block}
+.post-cover-label{position:relative;max-width:100%;padding:0 7px;font-weight:800;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.post-cover--services{--cover-ink:#226b4f;--cover-light:#edf7f1;--cover-end:#d9eee4;--cover-accent:#b0d9c5}
+.post-cover--market{--cover-ink:#925211;--cover-light:#fff5e7;--cover-end:#fbe8cc;--cover-accent:#ecc997}
+.post-cover--business{--cover-ink:#6445a0;--cover-light:#f4effb;--cover-end:#e7def8;--cover-accent:#d1bfee}
+.post-cover--company{--cover-ink:#206c81;--cover-light:#e9f6fa;--cover-end:#d7ebf2;--cover-accent:#aed6e4}
+.post-cover--need{--cover-ink:#a13e61;--cover-light:#fff1f5;--cover-end:#f8e0e9;--cover-accent:#ebbacd}
+.post-cover--generic{--cover-ink:#485d7d;--cover-light:#f2f5f9;--cover-end:#e5ebf3;--cover-accent:#cad6e4}
+.detail-dialog .post-cover{height:190px;margin:0 0 14px}
+@media(max-width:360px){.post-cover-label{font-size:14px}}
+
+/* Contacto Seguro: aviso preventivo antes de iniciar el contacto. */
+.safe-contact-dialog{position:fixed;inset:0;margin:auto;width:min(472px,calc(100% - 28px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:0;border:1px solid #e3eaf1;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 20px 70px #07132b45;overflow:auto;overscroll-behavior:contain}
+.safe-contact-dialog::backdrop{background:#07132bc4}
+.safe-contact-inner{padding:24px}
+.safe-contact-header{display:flex;align-items:center;gap:13px;padding-right:34px;position:relative}
+.safe-contact-icon{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:17px;background:#e5f4ec;color:#176749}
+.safe-contact-icon svg{width:30px;height:30px}
+.safe-contact-header h2{font-size:23px;line-height:1.2;letter-spacing:-.025em;color:var(--navy);margin:0 0 4px}
+.safe-contact-header p{font-size:13px;color:var(--muted);margin:0}
+.safe-contact-close{position:absolute;right:0;top:0;display:grid;place-items:center;width:36px;height:36px;float:none;padding:0}
+.safe-contact-intro{margin:20px 0 14px;font-size:15px;line-height:1.5}
+.safe-contact-tips{padding:0;margin:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
+.safe-contact-tips li{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.safe-contact-tips svg{flex:0 0 20px;width:20px;height:20px;color:#176749;margin-top:1px}
+.safe-contact-alert{display:flex;align-items:flex-start;gap:10px;background:#fff6e4;color:#75480c;border:1px solid #f4e3c2;border-radius:12px;padding:12px;margin:16px 0;font-size:13px;line-height:1.45}
+.safe-contact-alert svg{flex:none;width:20px;height:20px}
+.safe-contact-actions{display:grid;gap:8px}
+.safe-contact-actions .btn{width:100%;min-height:46px;font-size:15px}
+.safe-contact-actions .outline{color:var(--muted)}
+.safe-contact-foot{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center;line-height:1.4}
+body:has(.safe-contact-dialog[open]) .ri-install-banner{visibility:hidden}
+@media(max-width:400px){.safe-contact-inner{padding:19px}.safe-contact-header h2{font-size:21px}.safe-contact-icon{width:46px;height:46px;border-radius:14px}.safe-contact-intro{margin-top:16px}.safe-contact-tips li{padding:9px 0}.safe-contact-alert{margin:12px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#" id="homeBrand">Red<span>Impulso</span></a><div class="header-tools"><button class="btn outline header-favorite" type="button" id="desktopFavorites"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.3 5.3 0 0 1 0 7.5L12 21l-8.8-8.9a5.3 5.3 0 0 1 7.5-7.5L12 5.9l1.3-1.3a5.3 5.3 0 0 1 7.5 0Z"/></svg> Favoritos</button><div class="actions" id="account"><button class="btn outline" id="loginOpen">Ingresar</button><button class="btn primary" id="registerOpen">Crear cuenta</button></div></div></div></header>
+<main>
+<div id="homeView">
+<div class="hero"><div class="hero-art" aria-hidden="true"><img src="./encabezado.webp" alt="" width="1440" height="720" fetchpriority="high" decoding="async"></div><div class="wrap"><div class="free-line"><span class="free-mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg> 100% GRATIS</span><span>Publicá y contactá sin comisiones de RedImpulso.</span></div><h1>Las oportunidades nos conectan.</h1><p>Encontrá trabajo, ofrecé tus servicios, descubrí productos y conectá con personas de toda Argentina.</p>
+<div class="search"><input id="query" placeholder="¿Qué estás buscando? Ej. electricista"><select id="province"><option value="">Toda Argentina</option><option>Buenos Aires</option><option>Catamarca</option><option>Chaco</option><option>Chubut</option><option>Ciudad Autónoma de Buenos Aires</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option><option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option><option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option><option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option><option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option><option>Tucumán</option></select><input id="locality" placeholder="Localidad"><button class="btn primary" id="search">Buscar</button></div>
+</div></div>
+<section class="wrap"><div class="heading"><div><h2>Explorá por categoría</h2><div class="muted">Elegí qué oportunidad querés encontrar.</div></div><button class="btn light" id="all">Ver todo</button></div><div class="categories" id="categories"></div><div class="subcategories" id="subcategories" hidden></div></section>
+<section id="postsSection" style="background:white"><div class="wrap"><div class="heading"><div><h2 id="postsHeading">Publicaciones recientes</h2><div class="muted" id="status">Conectando con RedImpulso…</div></div><button class="btn primary" id="publishOpen">＋ Publicar</button></div><div class="cards" id="cards"><div class="empty">Cargando publicaciones…</div></div></div></section>
+</div>
+<section class="favorite-view wrap" id="favoritesView" hidden aria-labelledby="favoritesHeading">
+<div class="heading"><div><h1 id="favoritesHeading" tabindex="-1">Tus favoritos</h1><p class="muted" id="favoritesStatus" aria-live="polite" style="margin:0">Guardá las publicaciones que te interesan.</p></div><button type="button" class="btn outline" id="favoritesBack">Volver al inicio</button></div>
+<div id="favoriteUnavailable" class="favorite-unavailable" hidden><span class="muted" id="unavailableText"></span><button class="btn outline" type="button" id="clearUnavailable">Quitar no disponibles</button></div>
+<div class="cards" id="favoriteCards"></div>
+</section>
+<div class="ri-install-link-wrap"><button type="button" class="ri-install-link" data-ri-install hidden>Instalar RedImpulso</button></div>
+</main>
+<nav class="mobile-nav" aria-label="Navegación principal">
+<button type="button" id="navHome" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
+<button type="button" id="navFavorites"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.3 5.3 0 0 1 0 7.5L12 21l-8.8-8.9a5.3 5.3 0 0 1 7.5-7.5L12 5.9l1.3-1.3a5.3 5.3 0 0 1 7.5 0Z"/></svg><span>Favoritos</span></button>
+<button type="button" id="navPublish" class="publish-nav"><span class="nav-circle"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span>Publicar</span></button>
+<button type="button" id="navMessages"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.9-3.1A8 8 0 1 1 20 11.5Z"/><path d="M8 11.5h.01m4 0h.01m4 0h.01" stroke-width="2.7"/></svg><span>Mensajes</span><span id="mobileUnread" class="nav-badge" hidden></span></button>
+<button type="button" id="navAccount"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.3"/><path d="M4.5 21v-2.3a5.7 5.7 0 0 1 5.7-5.7h3.6a5.7 5.7 0 0 1 5.7 5.7V21"/></svg><span>Mi cuenta</span></button>
+</nav>
+<div class="modal" id="accountMenu" role="dialog" aria-modal="true" aria-labelledby="accountMenuHeading"><div class="dialog account-menu"><button class="close" data-close aria-label="Cerrar mi cuenta">✕</button><h2 id="accountMenuHeading">Mi cuenta</h2><div id="accountMenuContent"></div><button type="button" class="btn outline ri-install-link ri-install-menu" data-ri-install hidden>Instalar RedImpulso</button></div></div>
+<div class="modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerHeading"><div class="dialog auth-dialog">
+<button class="close" type="button" data-close aria-label="Cerrar registro">✕</button>
+<div class="auth-brand">Red<span>Impulso</span></div>
+<h2 class="auth-heading" id="registerHeading">Creá tu cuenta gratis</h2>
+<p class="auth-subtitle">Elegí cómo querés registrarte.</p>
+<button type="button" class="btn google-signin" id="googleRegister"><span class="google-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 48 48" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7V15.2H5.8a20 20 0 0 0 0 17.6z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.2l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4z"/></svg></span><span>Continuar con Google</span></button>
+<div class="auth-divider"><span>o</span></div>
+<button class="auth-email-choice" type="button" id="registerEmailToggle" aria-expanded="false" aria-controls="registerForm"><span class="auth-email-label"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Registrarme con correo</span><span class="auth-chevron"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<form id="registerForm" class="auth-email-form" hidden>
+<div class="field"><label for="regName">Nombre y apellido</label><input id="regName" name="name" autocomplete="name" required maxlength="70" placeholder="Tu nombre y apellido"></div>
+<div class="field"><label for="regEmail">Correo electrónico</label><input id="regEmail" name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></div>
+<div class="field"><label for="regPass">Contraseña</label><input id="regPass" name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="Mínimo 6 caracteres"></div>
+<div class="reg-photo" role="group" aria-labelledby="regPhotoLabel" aria-describedby="regPhotoNote">
+<div class="reg-photo-title"><span id="regPhotoLabel">Foto de perfil</span><span class="reg-photo-required">Obligatoria</span></div>
+<div class="reg-photo-body"><div class="reg-photo-preview"><svg id="regPhotoPlaceholder" width="30" height="30" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20v-2a7.5 7.5 0 0 1 15 0v2"/></svg><img id="regPhotoPreview" alt="Vista previa de tu foto de perfil" hidden></div>
+<div class="reg-photo-choices">
+<label class="reg-photo-choice">Elegir de la galería<input id="regPhoto" type="file" accept="image/*" aria-label="Elegir foto de perfil de la galería"></label>
+<label class="reg-photo-choice">Sacar una foto<input id="regCamera" type="file" accept="image/*" capture="user" aria-label="Sacar una foto de perfil con la cámara"></label>
+</div></div>
+<small class="reg-photo-note" id="regPhotoSelection" aria-live="polite">Todavía no elegiste una foto.</small>
+<small class="reg-photo-note" id="regPhotoNote">Tu foto será pública. Elegí una imagen que te represente; no subas documentos ni datos sensibles (hasta 25 MB).</small>
+</div>
+<button class="btn primary" type="submit" id="registerSubmit">Crear mi cuenta</button>
+</form><p class="auth-status" id="registerStatus" role="alert"></p>
+<div class="auth-switch">¿Ya tenés cuenta? <button class="auth-link" type="button" id="switchToLogin">Ingresá</button></div>
+</div></div>
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginHeading"><div class="dialog auth-dialog">
+<button class="close" type="button" data-close aria-label="Cerrar ingreso">✕</button>
+<div class="auth-brand">Red<span>Impulso</span></div>
+<h2 class="auth-heading" id="loginHeading">¡Qué bueno verte!</h2>
+<p class="auth-subtitle">Ingresá a tu cuenta de RedImpulso.</p>
+<button type="button" class="btn google-signin" id="googleLogin"><span class="google-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 48 48" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7V15.2H5.8a20 20 0 0 0 0 17.6z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.2l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4z"/></svg></span><span>Continuar con Google</span></button>
+<div class="auth-divider"><span>o</span></div>
+<button class="auth-email-choice" type="button" id="loginEmailToggle" aria-expanded="false" aria-controls="loginForm"><span class="auth-email-label"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Ingresar con correo</span><span class="auth-chevron"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<form id="loginForm" class="auth-email-form" hidden>
+<div class="field"><label for="loginEmail">Correo electrónico</label><input id="loginEmail" name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></div>
+<div class="field"><label for="loginPass">Contraseña</label><input id="loginPass" name="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></div>
+<button class="btn primary" type="submit" id="loginSubmit">Ingresar</button>
+<p class="auth-forgot"><a href="#" id="forgotPassword">¿Olvidaste tu contraseña?</a></p>
+</form><p class="auth-status" id="loginStatus" role="alert"></p>
+<div class="auth-switch">¿Todavía no tenés cuenta? <button class="auth-link" type="button" id="switchToRegister">Creala gratis</button></div>
+</div></div>
+<div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileHeading"><div class="dialog"><button class="close" type="button" data-close aria-label="Cerrar perfil">✕</button><h2 id="profileHeading">Mi perfil</h2><p class="notice profile-required-note" id="profileRequiredNote" hidden>Agregá una foto para completar tu cuenta gratis. Podés explorar RedImpulso mientras tanto, pero necesitás una foto para publicar, contactar y guardar nuevos favoritos.</p><div id="profileCurrent" class="muted" style="margin-bottom:12px"></div><div class="field photo-options"><label for="profilePhoto">Elegir foto de la galería</label><input id="profilePhoto" type="file" accept="image/*"><label for="profileCamera">Sacar una foto con la cámara</label><input id="profileCamera" type="file" accept="image/*" capture="user"><small id="profileSelection" class="muted" aria-live="polite">Ninguna foto seleccionada.</small></div><button class="btn primary" id="saveProfilePhoto" style="width:100%" type="button">Guardar foto de perfil</button><p class="auth-status" id="profileStatus" role="status" aria-live="polite"></p><p class="notice" style="margin-top:12px">La foto será visible en tu perfil. Se reduce automáticamente antes de subirla. Elegí una imagen de hasta 25 MB que tu navegador pueda abrir.</p></div></div>
+<div class="modal" id="publishModal"><div class="dialog"><button class="close" data-close>✕</button><h2>Crear publicación</h2><p class="notice" style="margin:0 0 12px;color:#176749;background:#e8f6ef;font-weight:700">Publicar en RedImpulso es gratis.</p><form id="publishForm">
+<div class="field"><label>¿Qué querés publicar?</label><select id="kind" required><option value="">Seleccioná una categoría</option><option>Empleos</option><option>Servicios</option><option>Compra y venta</option><option>Emprendimientos</option><option>Empresas</option><option>Pedidos y necesidades</option></select></div>
+<div id="intentFields"></div><div id="rubricFields"></div><div id="dynamicFields"></div><div class="field"><label>Fotos (opcional, hasta 8)</label><input id="publicationPhotos" type="file" accept="image/*" multiple><small class="muted">Elegí hasta 8 imágenes de hasta 25 MB cada una. Se comprimen automáticamente antes de subirlas.</small></div><div class="notice">No incluyas teléfonos, correos, domicilios particulares, CBU, alias ni datos sensibles en la publicación pública. Esta versión inicial guarda publicaciones en Firestore.</div><button class="btn primary" style="width:100%;margin-top:12px">Publicar</button></form></div></div>
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailHeading"><div class="dialog detail-dialog"><button class="close" data-close aria-label="Cerrar publicación">✕</button><h2 id="detailHeading">Detalle de publicación</h2><div id="detailContent"></div></div></div>
+
+<dialog class="safe-contact-dialog" id="safeContactDialog" aria-labelledby="safeContactTitle" aria-describedby="safeContactDescription">
+ <div class="safe-contact-inner">
+  <div class="safe-contact-header">
+   <span class="safe-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22S4 18 4 11V5l8-3 8 3v6c0 7-8 11-8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+   <div><h2 id="safeContactTitle">Contacto seguro</h2><p>RedImpulso · Cuidamos tu comunidad</p></div>
+   <button class="close safe-contact-close" id="safeContactClose" type="button" aria-label="Cerrar aviso" autofocus>✕</button>
+  </div>
+  <p class="safe-contact-intro" id="safeContactDescription">Antes de iniciar una conversación, tené en cuenta estas recomendaciones:</p>
+  <ul class="safe-contact-tips"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22S4 18 4 11V5l8-3 8 3v6c0 7-8 11-8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Verificá a la otra persona</strong> antes de pagar, entregar productos o contratar un servicio.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22S4 18 4 11V5l8-3 8 3v6c0 7-8 11-8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>No adelantes dinero</strong> sin comprobar que la oferta y las condiciones sean reales.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22S4 18 4 11V5l8-3 8 3v6c0 7-8 11-8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>No compartas claves, códigos de seguridad</strong> ni datos de tarjetas.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22S4 18 4 11V5l8-3 8 3v6c0 7-8 11-8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>No pagues para conseguir un empleo.</strong> Desconfiá si te piden dinero para postularte.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22S4 18 4 11V5l8-3 8 3v6c0 7-8 11-8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Conversá dentro de RedImpulso.</strong> Evitá enlaces sospechosos y acordá encuentros en lugares públicos.</span></li></ul>
+  <div class="safe-contact-alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.8 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg><span><strong>¿Algo te genera dudas?</strong> Interrumpí el contacto. Una foto de perfil no garantiza la identidad de una persona.</span></div>
+  <div class="safe-contact-actions">
+   <button class="btn primary" id="safeContactContinue" type="button">Entendido, continuar al chat</button>
+   <button class="btn outline" id="safeContactCancel" type="button">Cancelar</button>
+  </div>
+  <p class="safe-contact-foot">Estas recomendaciones ayudan a reducir el riesgo, pero no garantizan una operación segura.</p>
+ </div>
+</dialog>
+<div class="modal" id="inboxModal" role="dialog" aria-modal="true" aria-labelledby="inboxHeading"><div class="dialog chat-dialog"><div class="chat-top"><button class="btn outline" id="inboxClose" type="button">‹ Volver al inicio</button><button class="btn light" id="soundToggle" type="button" aria-pressed="false">🔇 Sonido apagado</button></div><h2 id="inboxHeading">Mis mensajes</h2><p class="muted">Conversaciones privadas · últimas 50</p><div id="inboxList" aria-live="polite"></div></div></div>
+<div class="modal" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="chatHeading"><div class="dialog chat-dialog"><div class="chat-top"><button class="btn outline" id="chatBack" type="button">‹ Mensajes</button><button class="btn primary" id="chatClose" type="button">⌂ Volver al inicio</button></div><h2 id="chatHeading" style="margin-top:10px">Chat privado</h2><div id="chatPerson" class="chat-person"></div><div id="chatPost" class="notice chat-post"></div><p class="notice">Contacto seguro: no compartas claves, códigos ni datos bancarios, ni adelantes dinero sin verificar la operación. Cuando se retire una publicación, su chat dejará de estar disponible. La eliminación definitiva de los datos se incorporará en una próxima versión.</p><div class="muted">Últimos 100 mensajes</div><div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div><form id="chatForm" class="chat-compose"><textarea id="chatInput" aria-label="Escribí tu mensaje" placeholder="Escribí tu mensaje…" maxlength="1000" rows="2" required></textarea><button id="chatSend" class="btn primary" type="submit" disabled>Enviar</button></form><div id="chatStatus" class="muted chat-status" role="status"></div></div></div>
+<div class="modal" id="myPostsModal" role="dialog" aria-modal="true" aria-labelledby="myPostsHeading"><div class="dialog"><button class="close" data-close aria-label="Cerrar mis publicaciones">✕</button><h2 id="myPostsHeading">Mis publicaciones</h2><p class="muted">Administrá tus publicaciones activas.</p><div id="myPostsList"></div><button class="btn outline" data-close style="width:100%;margin-top:15px">Volver al inicio</button></div></div>
+<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editHeading"><div class="dialog"><button class="close" type="button" id="editClose" aria-label="Cerrar edición">✕</button><h2 id="editHeading">Editar publicación</h2><p class="muted" id="editCategory"></p><form id="editForm">
+<div class="field"><label for="editTitle">Título</label><input id="editTitle" maxlength="120" required></div>
+<div class="field"><label for="editProvince">Provincia</label><select id="editProvince" required></select></div>
+<div class="field"><label for="editLocality">Localidad</label><input id="editLocality" maxlength="120" required></div>
+<div class="field"><label for="editDescription">Descripción</label><textarea id="editDescription" maxlength="1200" rows="5" required></textarea></div>
+<div class="field rubric-field" id="editRubricField" hidden><label for="editRubric">Rubro de la publicación</label><select id="editRubric"></select><small class="muted">Elegí el rubro para que más personas puedan encontrar tu publicación.</small></div><div id="editExtraFields"></div>
+<div class="field"><label>Fotos de la publicación</label><div id="editPhotos" class="edit-photos"></div><div id="editPhotoCount" class="muted" aria-live="polite"></div><label for="editFiles" style="margin-top:12px">Agregar fotos</label><input id="editFiles" type="file" accept="image/*" multiple><small class="muted">Hasta 8 fotos en total. Quitá las que quieras reemplazar y agregá las nuevas. Los cambios se aplican al guardar.</small></div>
+<p class="notice">Tu publicación y sus conversaciones se conservan. Las fotos que quites dejarán de mostrarse, pero esta versión no elimina los archivos del servidor.</p>
+<div class="edit-footer"><button type="button" class="btn outline" id="editCancel">Cancelar</button><button type="submit" class="btn primary" id="editSave">Guardar cambios</button></div>
+<p class="muted" id="editStatus" role="status" aria-live="polite"></p>
+</form></div></div>
+<div class="modal" id="withdrawModal" role="dialog" aria-modal="true" aria-labelledby="withdrawHeading"><div class="dialog"><h2 id="withdrawHeading">Retirar publicación</h2><p id="withdrawTitle"></p><form id="withdrawForm"><fieldset style="border:0;padding:0;margin:0"><legend>¿Por qué querés retirarla?</legend><div class="withdraw-options"><label><input type="radio" name="withdrawReason" value="redimpulso" required>Concreté mi oportunidad gracias a RedImpulso.</label><label><input type="radio" name="withdrawReason" value="outside">Concreté mi oportunidad por otro medio.</label><label><input type="radio" name="withdrawReason" value="cancel">Ya no estoy interesado o disponible.</label><label><input type="radio" name="withdrawReason" value="mistake">Publiqué por error.</label></div></fieldset><p class="notice">La publicación dejará de aparecer y su chat se cerrará. Tu cuenta, perfil y otros anuncios seguirán activos. Esta versión conserva los archivos y mensajes en el servidor hasta implementar su eliminación definitiva. El motivo se guarda de forma no pública; todavía no se publican historias ni estadísticas.</p><div class="my-actions"><button class="btn outline" type="button" id="withdrawCancel">Cancelar</button><button class="btn danger" type="submit" id="withdrawConfirm">Confirmar retiro</button></div></form></div></div>
+<div id="toast"></div>
+<aside id="riInstallBanner" class="ri-install-banner" aria-labelledby="riInstallTitle" hidden>
+  <div class="ri-install-brand">
+    <img class="ri-install-icon" src="./icons/icon-192.png" width="65" height="65" alt="" decoding="async">
+    <div>
+      <h2 id="riInstallTitle">Llevá RedImpulso con vos</h2>
+      <p>Accedé desde tu pantalla de inicio o escritorio. <span class="ri-install-free">100% gratis.</span></p>
+    </div>
+  </div>
+  <div id="riInstallHelp" class="ri-install-help" role="status" aria-live="polite" hidden></div>
+  <div class="ri-install-actions">
+    <button type="button" id="riInstallLater" class="ri-install-later">Ahora no</button>
+    <button type="button" id="riInstallPrimary" class="ri-install-primary">Instalar gratis</button>
+  </div>
+</aside>
+<script>
+/* El aviso aparece como máximo una vez por navegador y origen; la opción manual sigue disponible. */
+(() => {
+  "use strict";
+  const SEEN_KEY = "redimpulso:pwa:install-offer-v1";
+  const banner = document.getElementById("riInstallBanner");
+  const primary = document.getElementById("riInstallPrimary");
+  const later = document.getElementById("riInstallLater");
+  const help = document.getElementById("riInstallHelp");
+  const links = [...document.querySelectorAll("[data-ri-install]")];
+  const media = window.matchMedia("(display-mode: standalone)");
+  let deferredPrompt = null, seenInPage = false, installedInPage = false, showingHelp = false;
+  let manuallyOpened = false, returnFocus = null;
+  const alreadyInstalled = () => installedInPage || media.matches || navigator.standalone === true;
+  const hasSeen = () => {
+    if (seenInPage) return true;
+    try { return localStorage.getItem(SEEN_KEY) === "1"; }
+    catch { try { return sessionStorage.getItem(SEEN_KEY) === "1"; } catch { return false; } }
+  };
+  const markSeen = () => {
+    seenInPage = true;
+    try { localStorage.setItem(SEEN_KEY, "1"); }
+    catch { try { sessionStorage.setItem(SEEN_KEY, "1"); } catch {} }
+  };
+  const hide = () => {
+    banner.hidden = true;
+    help.hidden = true;
+    showingHelp = false;
+    primary.textContent = "Instalar gratis";
+    if (manuallyOpened && returnFocus && document.contains(returnFocus) && !returnFocus.hidden) returnFocus.focus();
+    manuallyOpened = false;
+    returnFocus = null;
+  };
+  const refreshLinks = () => {
+    const installed = alreadyInstalled();
+    links.forEach(link => { link.hidden = installed; });
+    if (installed) hide();
+  };
+  const open = (manual = false, trigger = null) => {
+    if (alreadyInstalled()) { refreshLinks(); return; }
+    if (!manual && hasSeen()) return;
+    markSeen();
+    manuallyOpened = manual;
+    returnFocus = trigger;
+    banner.hidden = false;
+    help.hidden = true;
+    showingHelp = false;
+    primary.textContent = "Instalar gratis";
+    if (manual) primary.focus();
+  };
+  const manualHelp = () => {
+    const ua = navigator.userAgent || "";
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    const android = /Android/i.test(ua);
+    const safari = /Safari/i.test(ua) && !/Chrome|Chromium|Edg|OPR|CriOS|FxiOS/i.test(ua);
+    if (ios) help.textContent = "En iPhone o iPad, abrí RedImpulso en Safari, tocá Compartir y elegí «Agregar a pantalla de inicio». Confirmá con Agregar.";
+    else if (android) help.textContent = "Abrí el menú ⋮ de tu navegador y buscá «Instalar aplicación» o «Agregar a pantalla de inicio». Si no aparece, probá con Chrome.";
+    else if (safari && /Macintosh/i.test(ua)) help.textContent = "En Safari, buscá Archivo → Agregar al Dock. Si tu versión no ofrece esta opción, podés seguir usando RedImpulso desde el navegador.";
+    else help.textContent = "Abrí el menú del navegador y buscá la opción «Instalar RedImpulso» o «Instalar este sitio como aplicación». Si no aparece, probá con Chrome o Edge actualizados.";
+    help.hidden = false;
+    showingHelp = true;
+    primary.textContent = "Entendido";
+  };
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (!banner.hidden && showingHelp) {
+      help.hidden = true;
+      showingHelp = false;
+      primary.textContent = "Instalar gratis";
+    }
+    refreshLinks();
+  });
+  window.addEventListener("appinstalled", () => {
+    installedInPage = true;
+    deferredPrompt = null;
+    markSeen();
+    refreshLinks();
+  });
+  if (media.addEventListener) media.addEventListener("change", refreshLinks);
+  else if (media.addListener) media.addListener(refreshLinks);
+  later.addEventListener("click", hide);
+  primary.addEventListener("click", async () => {
+    if (alreadyInstalled()) { refreshLinks(); return; }
+    if (showingHelp && !deferredPrompt) { hide(); return; }
+    if (!deferredPrompt) { manualHelp(); return; }
+    const prompt = deferredPrompt;
+    deferredPrompt = null;
+    primary.disabled = true;
+    later.disabled = true;
+    try {
+      await prompt.prompt();
+      const choice = await prompt.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        // La instalación real se confirma por appinstalled o el modo standalone.
+        hide();
+      } else hide();
+    } catch { manualHelp(); }
+    finally { primary.disabled = false; later.disabled = false; }
+  });
+  links.forEach(link => link.addEventListener("click", () => {
+    // Cierra el menú Mi cuenta si la acción se abrió desde allí.
+    const menu = link.closest(".modal");
+    if (menu && menu.classList.contains("open")) menu.querySelector("[data-close]")?.click();
+    open(true, link);
+  }));
+  window.addEventListener("storage", event => {
+    if (event.key === SEEN_KEY && event.newValue === "1" && !manuallyOpened && !primary.disabled) hide();
+  });
+  refreshLinks();
+  // Se difiere únicamente si hay un diálogo abierto; nunca interrumpe el acceso.
+  const offerOnce = () => {
+    if (alreadyInstalled() || hasSeen()) return;
+    if (document.querySelector(".modal.open") || document.visibilityState === "hidden") {
+      window.setTimeout(offerOnce, 700);
+      return;
+    }
+    open();
+  };
+  window.setTimeout(offerOnce, 450);
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register("./sw.js", {scope:"./"}).catch(() => {});
+  }
+})();
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,reload,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,setDoc,doc,onSnapshot,query,where,serverTimestamp,orderBy,limit,runTransaction,updateDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+const firebaseConfig={apiKey:"AIzaSyAc8drXk-OuFy3SYBkxqjh51biaPg4Rmy8",authDomain:"redimpulso-argentina.firebaseapp.com",projectId:"redimpulso-argentina",storageBucket:"redimpulso-argentina.firebasestorage.app",messagingSenderId:"1001238067079",appId:"1:1001238067079:web:0cbdde7ef137320afd0522"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),googleProvider=new GoogleAuthProvider();
+const $=id=>document.getElementById(id);
+const IMAGE_UPLOAD_URL = "https://redimpulso-imagekit.redimpulso4.workers.dev/upload";
+const MAX_SOURCE_BYTES = 25 * 1024 * 1024;
+const MAX_COMPRESSED_BYTES = 1500 * 1024;
+
+// Aceptar solo URLs HTTPS, también para fotos antiguas de Firebase o Google.
+function safeImageUrl(value) {
+  if (typeof value !== "string" || !value) return "";
+  try { const u = new URL(value); return u.protocol === "https:" && !u.username && !u.password ? u.href : ""; }
+  catch { return ""; }
+}
+// Un perfil público por UID: no se guarda el correo ni ningún dato privado.
+let profileSyncQueue=Promise.resolve();
+function syncPublicProfile(user){
+ const task=profileSyncQueue.catch(()=>{}).then(async()=>{
+  if(auth.currentUser?.uid!==user.uid)return;
+  // Leer la cuenta del servidor evita que una sesión vieja sobrescriba una foto nueva.
+  await reload(user);
+  if(auth.currentUser?.uid!==user.uid)return;
+  const ref=doc(db,"publicProfiles",user.uid);
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);
+   if(auth.currentUser?.uid!==user.uid)throw new Error("La sesión cambió.");
+   const name=String(user.displayName||"Usuario").slice(0,120);
+   const photo=safeImageUrl(user.photoURL);
+   const previous=snap.data();
+   if(previous?.name===name&&previous?.photo===photo)return;
+   tx.set(ref,{name,photo,updatedAt:serverTimestamp()});
+  });
+ });
+ profileSyncQueue=task;
+ return task;
+}
+function validateImage(file) {
+  if (!file || !file.size || file.size > MAX_SOURCE_BYTES) throw new Error("Elegí una foto de hasta 25 MB.");
+  if (file.type && (!file.type.startsWith("image/") || file.type === "image/svg+xml")) throw new Error("Elegí una imagen de cámara o galería, no un documento.");
+}
+function loadImage(file) {
+  return new Promise((resolve,reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("No se pudo abrir la foto. Probá con JPG, PNG o WebP.")); };
+    img.src = url;
+  });
+}
+function canvasJpeg(canvas, quality) {
+  return new Promise((resolve,reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("No se pudo comprimir la foto.")), "image/jpeg", quality));
+}
+async function compressImage(file, type) {
+  validateImage(file);
+  const img = await loadImage(file);
+  const canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
+  if (!ctx || !img.naturalWidth || !img.naturalHeight) throw new Error("No se pudo procesar la imagen.");
+  const maxSide = type === "profile" ? 800 : 1600;
+  let scale = Math.min(1, maxSide / Math.max(img.naturalWidth,img.naturalHeight));
+  try {
+    for (let attempt=0; attempt<5; attempt++) {
+      canvas.width = Math.max(1,Math.round(img.naturalWidth*scale));
+      canvas.height = Math.max(1,Math.round(img.naturalHeight*scale));
+      ctx.fillStyle = "#fff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      for (const quality of [0.84,0.72,0.60]) {
+        const blob = await canvasJpeg(canvas,quality);
+        if (blob.type === "image/jpeg" && blob.size <= MAX_COMPRESSED_BYTES) return blob;
+      }
+      scale *= 0.75;
+    }
+    throw new Error("No se pudo reducir la foto. Elegí una imagen más pequeña.");
+  } finally { canvas.width = canvas.height = 1; }
+}
+async function uploadImage(user,file,type) {
+  return uploadPreparedImage(user,await compressImage(file,type),type);
+}
+async function uploadPreparedImage(user,blob,type) {
+  if (auth.currentUser?.uid !== user.uid) throw new Error("La sesión cambió. Volvé a ingresar.");
+  const token = await user.getIdToken();
+  const form = new FormData();
+  form.append("file",blob,`${type}-${Date.now()}.jpg`);
+  form.append("type",type);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(),60000);
+  try {
+    const response = await fetch(IMAGE_UPLOAD_URL,{method:"POST",headers:{Authorization:`Bearer ${token}`},body:form,signal:controller.signal,credentials:"omit"});
+    const data = await response.json().catch(() => null);
+    if (!response.ok || data?.success !== true || !safeImageUrl(data.url)) {
+      if (response.status === 401 || response.status === 403) throw new Error("La sesión no fue autorizada para subir fotos. Salí y volvé a ingresar.");
+      if (response.status === 413) throw new Error("La foto supera el tamaño permitido.");
+      throw new Error(`No se pudo subir la foto a ImageKit (código ${response.status}).`);
+    }
+    return safeImageUrl(data.url);
+  } catch (err) {
+    if (err.name === "AbortError") throw new Error("La subida tardó demasiado. Revisá tu conexión.");
+    if (err instanceof TypeError) throw new Error("No se pudo conectar con el servidor de imágenes. Revisá la conexión.");
+    throw err;
+  } finally { clearTimeout(timer); }
+}
+// Portadas de categoría generadas localmente; no son fotografías ni se guardan en Firestore.
+const COVER_ART={
+ "Empleos":{style:"jobs",icon:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a27 27 0 0 0 18 0M10 13h4"/>'},
+ "Servicios":{style:"services",icon:'<path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8l-6 6a2 2 0 1 0 2.8 2.8l6-6a4.5 4.5 0 0 0 5.8-5.8l-2.7 2.7-2.8-2.8 2.7-2.7Z"/><path d="m14.8 14.5 5 5a2 2 0 0 0 2.7-2.7l-4.7-4.7M3 4l2-1 3.7 3.7-2 2L3 5V4Z"/>'},
+ "Compra y venta":{style:"market",icon:'<path d="M5 7h14l2 13H3L5 7Z"/><path d="M9 9V6a3 3 0 1 1 6 0v3"/>'},
+ "Emprendimientos":{style:"business",icon:'<path d="M13 5c3.1-2.3 6-2 7-2 0 1 .3 3.9-2 7l-6 6-4-4 5-7ZM8 12l-4 1-1 4 5-1m4 0-1 5 4-1 1-4M7 18l-3 3m11-12h.01"/><circle cx="15.5" cy="8.5" r="1.7"/>'},
+ "Empresas":{style:"company",icon:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3"/>'},
+ "Pedidos y necesidades":{style:"need",icon:'<path d="M12 18s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 9c0 4.7-7 9-7 9Z"/><path d="M4 20h16M8 12l2 2 4-4"/>'}
+};
+const DEFAULT_COVER_ART={style:"generic",icon:'<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>'};
+function automaticCover(post){
+ const category=String(post.category||"");
+ const art=Object.prototype.hasOwnProperty.call(COVER_ART,category)?COVER_ART[category]:DEFAULT_COVER_ART;
+ const label=postIntent(post)?.label||category||"Publicación";
+ return `<div class="post-cover post-cover--${art.style}" role="img" aria-label="${esc("Portada automática: "+label+". Publicación sin fotografías.")}"><span class="post-cover-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${art.icon}</svg></span><span class="post-cover-label" aria-hidden="true">${esc(label)}</span></div>`;
+}
+function photoGallery(post) {
+  const urls = Array.isArray(post.imageUrls) ? post.imageUrls.slice(0,8).map(safeImageUrl).filter(Boolean) : [];
+  if (!urls.length) return "";
+  return `<div class="photo-strip" tabindex="0" aria-label="Fotos de la publicación">${urls.map((url,i)=>`<img src="${esc(url)}" alt="Foto ${i+1} de ${esc(post.title)}" loading="lazy" decoding="async">`).join("")}</div>${urls.length>1?`<small class="photo-count">${urls.length} fotos · Deslizá para ver más</small>`:""}`;
+}
+const categories=[["Empleos","💼","Trabajo y búsquedas laborales"],["Servicios","🧰","Oficios y profesionales"],["Compra y venta","🛍️","Productos nuevos y usados"],["Emprendimientos","🚀","Negocios que crecen"],["Empresas","🏢","Comercios y organizaciones"],["Pedidos y necesidades","🙋","Publicá lo que necesitás"]];
+// Los datos nuevos se guardan dentro de details para conservar la estructura de Firestore.
+// No se adivina la intención de las publicaciones anteriores.
+const intents={
+ "Empleos":[{id:"job_seek",label:"Busco empleo",browse:"Personas que buscan empleo",hint:"Encontrá candidatos disponibles.",mode:"puntual",fields:[["role","Profesión, oficio o puesto buscado","Ej. ayudante de cocina"],["experience","Experiencia laboral","Ej. 5 años" ,false],["education","Estudios o conocimientos","Ej. manipulación de alimentos",false],["schedule","Disponibilidad horaria","Ej. tiempo completo"],["salary","Remuneración pretendida","Ej. a convenir",false]]},{id:"hire",label:"Busco empleados",browse:"Ofertas de empleo",hint:"Encontrá empresas o personas que contratan.",mode:"puntual",fields:[["role","Puesto ofrecido","Ej. vendedor"],["company","Empresa o comercio","Ej. comercio local",false],["requirements","Requisitos","Ej. experiencia en atención al público",false],["schedule","Jornada laboral","Ej. medio tiempo"],["salary","Sueldo ofrecido","Ej. a convenir",false]]}],
+ "Servicios":[{id:"service_offer",label:"Ofrezco servicios",browse:"Servicios ofrecidos",hint:"Electricistas, plomeros, pintores, costureras y más.",mode:"permanente",flex:true,fields:[["trade","Oficio o servicio","Ej. electricidad"],["experience","Experiencia","Ej. 5 años",false],["price","Tarifa orientativa","Ej. a convenir",false]]},{id:"service_seek",label:"Busco servicios",browse:"Personas que necesitan un servicio",hint:"Encontrá solicitudes de trabajo por oficio.",mode:"puntual",fields:[["trade","Servicio que necesitás","Ej. plomería"],["need","Trabajo a realizar","Ej. reparar una pérdida"],["price","Presupuesto aproximado","Ej. a convenir",false]]}],
+ "Compra y venta":[{id:"sell",label:"Quiero vender",browse:"Productos en venta",hint:"Ropa, perfumes, electrodomésticos, pinturas y más.",mode:"puntual",flex:true,fields:[["product","Producto","Ej. lavarropas"],["condition","Estado del producto","Nuevo o usado"],["price","Precio","Ej. 150000",false]]},{id:"buy",label:"Quiero comprar",browse:"Personas que buscan productos",hint:"Encontrá compradores que buscan lo que ofrecés.",mode:"puntual",fields:[["product","Producto que buscás","Ej. ropa de abrigo"],["condition","Estado preferido","Nuevo, usado o indistinto",false],["price","Presupuesto aproximado","Ej. 50000",false]]}],
+ "Emprendimientos":[{id:"venture_offer",label:"Ofrezco mis productos",browse:"Productos de emprendedores",hint:"Tortas, helados, comidas, artesanías y más.",mode:"permanente",flex:true,fields:[["activity","Rubro o actividad","Ej. repostería"],["offer","Qué ofrecés","Ej. tortas por encargo"],["price","Precio orientativo","Ej. a consultar",false]]},{id:"venture_seek",label:"Busco comercios",browse:"Personas que buscan comercios",hint:"Encontrá personas interesadas en comprar a emprendedores.",mode:"puntual",fields:[["activity","Rubro que buscás","Ej. heladería"],["need","Qué necesitás","Ej. torta para cumpleaños"]]}],
+ "Empresas":[{id:"business_offer",label:"Ofrezco productos o servicios",browse:"Empresas y comercios",hint:"Descubrí negocios y proveedores.",mode:"permanente",flex:true,fields:[["company","Nombre de la empresa o comercio","Ej. mi comercio"],["activity","Rubro o actividad","Ej. perfumería"],["offer","Qué ofrecés","Ej. perfumes y cosméticos"]]},{id:"business_seek",label:"Busco empresas",browse:"Personas que buscan empresas",hint:"Encontrá solicitudes de proveedores y comercios.",mode:"puntual",fields:[["activity","Rubro buscado","Ej. distribuidora"],["need","Qué necesitás","Ej. proveedor de ropa"]]}],
+ "Pedidos y necesidades":[{id:"request",label:"Publico una necesidad",browse:"Pedidos y necesidades",hint:"Encontrá pedidos de ayuda o necesidades puntuales.",mode:"puntual",fields:[["need","Qué necesitás","Ej. reparar una heladera"]]}]
+};
+const RUBRICS={"Empleos":[["comercio","Comercio y ventas","🛒"],["administracion","Administración y atención","🗂️"],["construccion","Construcción y oficios","👷"],["gastronomia","Gastronomía","🍽️"],["transporte","Transporte y logística","🚚"],["limpieza","Limpieza y mantenimiento","🧹"],["industria","Industria y producción","🏭"],["tecnologia","Tecnología e informática","💻"],["salud","Salud y cuidados","🩺"],["educacion","Educación","📚"],["seguridad","Seguridad y vigilancia","🦺"],["otros","Otros empleos","📋"]],"Servicios":[["electricidad","Electricidad","💡"],["plomeria","Plomería y gas","🚰"],["construccion","Albañilería y construcción","🧱"],["pintura","Pintura y decoración","🎨"],["carpinteria","Carpintería y herrería","🪚"],["reparaciones","Reparación de electrodomésticos","🔧"],["informatica","Informática y celulares","💻"],["climatizacion","Refrigeración y climatización","❄️"],["mecanica","Mecánica y automotor","🛠️"],["jardineria","Jardinería","🌱"],["limpieza","Limpieza y mantenimiento","🧹"],["costura","Costura y arreglos","🧵"],["belleza","Peluquería y belleza","✂️"],["transporte","Fletes y mudanzas","🚚"],["profesionales","Servicios profesionales","📋"],["otros","Otros servicios","🧰"]],"Compra y venta":[["tecnologia","Tecnología e informática","💻"],["celulares","Celulares y accesorios","📱"],["vehiculos","Vehículos y motos","🚗"],["repuestos","Repuestos y accesorios","🛞"],["hogar","Hogar y muebles","🛋️"],["electrodomesticos","Electrodomésticos","🧺"],["ropa","Ropa y calzado","👕"],["herramientas","Herramientas y construcción","🛠️"],["deportes","Deportes y aire libre","⚽"],["infantil","Bebés y juguetes","🧸"],["belleza","Belleza y perfumería","🧴"],["libros","Libros y entretenimiento","📚"],["mascotas","Artículos para mascotas","🐾"],["otros","Otros productos","📦"]],"Emprendimientos":[["gastronomia","Gastronomía y repostería","🍰"],["indumentaria","Indumentaria y accesorios","👗"],["belleza","Belleza y cuidado personal","🧴"],["artesanias","Artesanías y decoración","🎨"],["hogar","Productos para el hogar","🏠"],["regalos","Regalos y eventos","🎁"],["digital","Diseño y productos digitales","💻"],["otros","Otros emprendimientos","🚀"]],"Empresas":[["comercios","Comercios","🏪"],["distribuidores","Distribuidores y mayoristas","📦"],["industria","Industria y fabricación","🏭"],["construccion","Construcción e instalaciones","🧱"],["profesionales","Servicios profesionales","📋"],["gastronomia","Gastronomía y hotelería","🍽️"],["tecnologia","Tecnología y comunicaciones","💻"],["logistica","Transporte y logística","🚚"],["otros","Otras empresas","🏢"]],"Pedidos y necesidades":[["alimentos","Alimentos y artículos básicos","🛒"],["hogar","Artículos para el hogar","🏠"],["vestimenta","Vestimenta y calzado","👕"],["educacion","Educación y útiles","📚"],["movilidad","Transporte y movilidad","🚌"],["servicios","Servicios y asistencia","🤝"],["otros","Otras necesidades","🙋"]]};
+const NO_RUBRIC="__unclassified__";
+let activeCategory="",activeIntent="",activeRubric="",allPosts=[],postsReady=false,postsConfirmed=false;
+function rubricsFor(category){return Object.prototype.hasOwnProperty.call(RUBRICS,category)?RUBRICS[category]:[];}
+function intentsFor(category){return Object.prototype.hasOwnProperty.call(intents,category)?intents[category]:[];}
+function rubricFor(category,id){return rubricsFor(category).find(row=>row[0]===id);}
+function postRubric(post){return rubricFor(post.category,post.details?.subcategory);}
+function validRubric(category,id){return Boolean(rubricFor(category,id));}
+function rubricOptions(category,blankLabel="Seleccioná un rubro"){
+ return `<option value="">${esc(blankLabel)}</option>`+rubricsFor(category).map(([id,label])=>`<option value="${esc(id)}">${esc(label)}</option>`).join("");
+}
+function normalizeSearch(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
+function matchesPost(post,filters){
+ const intent=postIntent(post),rubric=postRubric(post);
+ const searchable=normalizeSearch([post.title,post.description,post.category,intent?.label,rubric?.[1],...Object.values(post.details||{}).filter(v=>typeof v==="string"),post.trade].join(" "));
+ return (!filters.category||post.category===filters.category)
+  &&(!filters.intent||(filters.intent==="legacy"?!intent:intent?.id===filters.intent))
+  &&(!filters.rubric||(filters.rubric===NO_RUBRIC?!rubric:rubric?.[0]===filters.rubric))
+  &&(!filters.province||post.province===filters.province)
+  &&(!filters.locality||normalizeSearch(post.locality).includes(normalizeSearch(filters.locality)))
+  &&(!filters.query||searchable.includes(normalizeSearch(filters.query)));
+}
+function scrollToSection(id){
+ const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ $(id).scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"});
+}
+function postIntent(post){return intentsFor(post.category).find(item=>item.id===post.details?.intent);}
+function postTags(post){
+ const intent=postIntent(post),mode=post.details?.duration,rubric=postRubric(post);
+ return `<div class="post-tags"><span class="tag">${esc(post.category)}</span>${intent?`<span class="tag">${esc(intent.label)}</span>`:""}${rubric?`<span class="tag rubric">${esc(rubric[1])}</span>`:""}${intent&&["puntual","permanente"].includes(mode)?`<span class="tag mode">${mode==="puntual"?"Puntual":"Permanente"}</span>`:""}</div>`;
+}
+function renderSubcategories(resultCount=0){
+ const panel=$("subcategories");panel.hidden=!activeCategory;
+ document.querySelectorAll("[data-cat]").forEach(b=>{const selected=b.dataset.cat===activeCategory;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected));b.setAttribute("aria-expanded",String(selected));});
+ if(!activeCategory){panel.innerHTML="";return;}
+ const prevFocus=panel.contains(document.activeElement)?document.activeElement:null;
+ const focusIntent=prevFocus?.dataset?.intent,focusRubric=prevFocus?.dataset?.rubric,focusId=prevFocus?.id;
+ const cat=categories.find(row=>row[0]===activeCategory);
+ const options=intentsFor(activeCategory),rubrics=rubricsFor(activeCategory);
+ const categoryPosts=allPosts.filter(p=>p.category===activeCategory);
+ const legacy=categoryPosts.some(p=>!postIntent(p))||activeIntent==="legacy";
+ const unclassified=categoryPosts.some(p=>!postRubric(p))||activeRubric===NO_RUBRIC;
+ const intentButton=(id,label)=>`<button type="button" class="sub-intent" data-intent="${esc(id)}" aria-pressed="${activeIntent===id}">${esc(label)}</button>`;
+ const rubricButton=(id,label,icon)=>`<button type="button" class="rubric-filter${id===""?" all-rubrics":""}" data-rubric="${esc(id)}" aria-pressed="${activeRubric===id}"><span class="rubric-icon" aria-hidden="true">${esc(icon)}</span><span>${esc(label)}</span></button>`;
+ panel.innerHTML=`<div class="submenu-head"><h3><span aria-hidden="true">${esc(cat?.[1]||"")}</span>${esc(activeCategory)}</h3><button type="button" class="btn outline submenu-close" id="closeSubmenu">Cerrar</button></div>
+ <span class="submenu-label">Tipo de publicación</span><div class="submenu-intents" role="group" aria-label="Tipo de publicación">${intentButton("","Todas")}${options.map(item=>intentButton(item.id,item.label)).join("")}${legacy?intentButton("legacy","Anuncios anteriores"):""}</div>
+ <span class="submenu-label">Elegí un rubro</span><div class="rubric-grid" role="group" aria-label="Rubros de ${esc(activeCategory)}">${rubricButton("","Todos los rubros","▦")}${rubrics.map(([id,label,icon])=>rubricButton(id,label,icon)).join("")}${unclassified?rubricButton(NO_RUBRIC,"Sin rubro asignado","📋"):""}</div>
+ <div class="submenu-footer"><button class="btn outline" type="button" id="submenuResults">Ver ${postsReady?resultCount+" "+(resultCount===1?"publicación":"publicaciones"):"publicaciones"}</button><button class="btn primary" type="button" id="categoryPublish">＋ Publicar gratis</button></div>`;
+ panel.querySelectorAll("[data-intent]").forEach(b=>b.onclick=()=>{activeIntent=b.dataset.intent;render();});
+ panel.querySelectorAll("[data-rubric]").forEach(b=>b.onclick=()=>{activeRubric=b.dataset.rubric;render();});
+ $("closeSubmenu").onclick=()=>{const current=activeCategory;activeCategory=activeIntent=activeRubric="";render();[...document.querySelectorAll("[data-cat]")].find(b=>b.dataset.cat===current)?.focus();};
+ $("submenuResults").onclick=()=>scrollToSection("postsSection");
+ $("categoryPublish").onclick=()=>openPublish(activeCategory,activeIntent,activeRubric);
+ const restored=focusIntent!==undefined?[...panel.querySelectorAll("[data-intent]")].find(b=>b.dataset.intent===focusIntent):focusRubric!==undefined?[...panel.querySelectorAll("[data-rubric]")].find(b=>b.dataset.rubric===focusRubric):focusId?$(focusId):null;
+ restored?.focus({preventScroll:true});
+}
+function openPublish(category="",intent="",rubric=""){
+ if(!auth.currentUser){modal("loginModal");return;}
+ if(!requireProfilePhoto())return;
+ if(category&&$("kind").value!==category){$("kind").value=category;$("kind").onchange();}
+ if(category&&intentsFor(category).some(item=>item.id===intent)&&$("intent")?.value!==intent){$("intent").value=intent;renderPublishFields();}
+ if(category&&validRubric(category,rubric)&&$("publicationRubric"))$("publicationRubric").value=rubric;
+ modal("publishModal");
+}
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3600)}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function modal(id,open=true){
+ const wasOpen=$(id).classList.contains("open");
+ $(id).classList.toggle("open",open);
+ if(id==="detailModal"&&!open)stopDetailProfile();
+ if(open&&!wasOpen&&(id==="registerModal"||id==="loginModal")){
+  const mode=id==="registerModal"?"register":"login";
+  setEmailMethod(mode,false);$(mode+"Status").textContent="";
+ }
+ if(open&&!wasOpen&&(id==="registerModal"||id==="loginModal")){
+  const button=id==="registerModal"?$("googleRegister"):$("googleLogin");
+  button.focus({preventScroll:true});
+ }
+}
+function field(id,label,placeholder,type="text"){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" maxlength="120" placeholder="${placeholder}" required></div>`}
+$("categories").innerHTML=categories.map(([n,ic,d])=>`<button class="cat" data-cat="${n}"><span class="category-icon" aria-hidden="true">${ic}</span><b>${n}</b><small>${d}</small></button>`).join("");
+document.querySelectorAll("[data-cat]").forEach(b=>{
+ b.setAttribute("aria-pressed","false");b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","subcategories");
+ b.onclick=()=>{activeCategory=activeCategory===b.dataset.cat?"":b.dataset.cat;activeIntent=activeRubric="";render();if(activeCategory)scrollToSection("subcategories");};
+});
+
+// Favoritos privados de cada cuenta. Un documento por usuario evita una lectura por anuncio.
+const MAX_FAVORITES=100;
+const HEART_ICON="<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20.8 4.6a5.3 5.3 0 0 1 0 7.5L12 21l-8.8-8.9a5.3 5.3 0 0 1 7.5-7.5L12 5.9l1.3-1.3a5.3 5.3 0 0 1 7.5 0Z\"/></svg>";
+let favoriteUid=null,favoriteStop=null,favoriteEpoch=0,favoriteReady=false,favoriteError="",favoriteIds=new Set(),favoriteBusy=new Set(),favoriteClearing=false,mainView="home";
+function readFavorites(data){
+ const map=data?.posts;
+ return new Set(map&&typeof map==="object"&&!Array.isArray(map)?Object.entries(map).filter(([id,value])=>typeof id==="string"&&id.length>0&&id.length<=1500&&value===true).map(([id])=>id):[]);
+}
+function favoriteButton(id,withText=false){
+ const saved=favoriteIds.has(id);
+ return `<button class="favorite-button" type="button" data-save-id="${esc(id)}" aria-pressed="${saved}" aria-label="${saved?"Quitar de favoritos":"Guardar en favoritos"}" title="${saved?"Quitar de favoritos":"Guardar en favoritos"}" ${favoriteBusy.has(id)||favoriteClearing?"disabled":""}>${HEART_ICON}${withText?`<span class="favorite-action-label">${saved?"Guardado":"Guardar favorito"}</span>`:""}</button>`;
+}
+function syncFavoriteButtons(){
+ document.querySelectorAll("[data-save-id]").forEach(b=>{
+  const id=b.dataset.saveId,saved=favoriteIds.has(id);
+  b.setAttribute("aria-pressed",String(saved));
+  b.setAttribute("aria-label",saved?"Quitar de favoritos":"Guardar en favoritos");
+  b.title=saved?"Quitar de favoritos":"Guardar en favoritos";
+  b.disabled=favoriteBusy.has(id)||favoriteClearing;
+  const label=b.querySelector(".favorite-action-label");if(label)label.textContent=saved?"Guardado":"Guardar favorito";
+ });
+}
+function postCard(x){
+ const gallery=photoGallery(x);
+ return `<article class="card${gallery?"":" no-photos"}" data-post-id="${esc(x.id)}">${gallery||automaticCover(x)}${favoriteButton(x.id)}${postTags(x)}<h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><div class="place">📍 ${esc(x.locality)}, ${esc(x.province)}</div><button class="btn primary open-post" data-open-post="${esc(x.id)}">Ver publicación</button></article>`;
+}
+function favoriteEmpty(title,description,action="",label=""){
+ return `<div class="empty favorite-empty">${HEART_ICON}<b>${esc(title)}</b><span>${esc(description)}</span>${action?`<button type="button" class="btn primary" data-fav-action="${action}">${esc(label)}</button>`:""}</div>`;
+}
+function renderFavorites(){
+ const el=$("favoriteCards"),status=$("favoritesStatus"),unavailable=$("favoriteUnavailable");
+ unavailable.hidden=true;
+ if(!auth.currentUser){
+  status.textContent="Guardá las publicaciones que te interesan.";
+  el.innerHTML=favoriteEmpty("Tus oportunidades, en un solo lugar","Ingresá o creá una cuenta gratis para guardar favoritos.","login","Ingresar o registrarme");return;
+ }
+ if(favoriteError){
+  status.textContent="No se pudieron cargar los favoritos.";
+  el.innerHTML=favoriteEmpty("No pudimos conectar","Revisá tu conexión y volvé a intentar.","retry","Reintentar");return;
+ }
+ if(!favoriteReady||!postsReady){
+  status.textContent="Cargando tus favoritos…";el.innerHTML='<div class="empty">Cargando…</div>';return;
+ }
+ const rows=allPosts.filter(p=>favoriteIds.has(p.id));
+ const missing=postsConfirmed?Math.max(0,favoriteIds.size-rows.length):0;
+ status.textContent=`${rows.length} ${rows.length===1?"publicación guardada":"publicaciones guardadas"} · ${favoriteIds.size} de ${MAX_FAVORITES}`;
+ if(missing){unavailable.hidden=false;$("unavailableText").textContent=`${missing} ${missing===1?"publicación ya no está disponible":"publicaciones ya no están disponibles"}.`;$("clearUnavailable").disabled=favoriteClearing||favoriteBusy.size>0;}
+ el.innerHTML=rows.length?rows.map(postCard).join(""):favoriteEmpty("Todavía no tenés favoritos","Tocá el corazón de una publicación para guardarla.","explore","Explorar publicaciones");
+ syncFavoriteButtons();
+}
+function refreshFavorites(){syncFavoriteButtons();if(mainView==="favorites")renderFavorites();}
+function startFavorites(user,force=false){
+ const uid=user?.uid||null;if(uid===favoriteUid&&!force)return;
+ favoriteEpoch++;favoriteStop?.();favoriteStop=null;favoriteUid=uid;favoriteReady=false;favoriteError="";favoriteIds=new Set();favoriteBusy=new Set();favoriteClearing=false;refreshFavorites();
+ if(!uid)return;
+ const epoch=favoriteEpoch;
+ favoriteStop=onSnapshot(doc(db,"favorites",uid),snap=>{
+  if(epoch!==favoriteEpoch||auth.currentUser?.uid!==uid)return;
+  favoriteIds=readFavorites(snap.data());favoriteReady=true;favoriteError="";refreshFavorites();
+ },err=>{
+  if(epoch!==favoriteEpoch)return;
+  favoriteReady=false;favoriteError=err?.code||"unavailable";refreshFavorites();
+ });
+}
+function setMainView(view){
+ mainView=view==="favorites"?"favorites":"home";
+ const saved=mainView==="favorites";
+ $("homeView").hidden=saved;$("favoritesView").hidden=!saved;
+ if(saved){$("navHome").removeAttribute("aria-current");$("navFavorites").setAttribute("aria-current","page");$("desktopFavorites").setAttribute("aria-current","page");renderFavorites();}
+ else{$("navHome").setAttribute("aria-current","page");$("navFavorites").removeAttribute("aria-current");$("desktopFavorites").removeAttribute("aria-current");}
+ window.scrollTo({top:0,behavior:"auto"});if(saved)$("favoritesHeading").focus({preventScroll:true});
+}
+function requireFavoriteLogin(){
+ if($("detailModal").classList.contains("open"))modal("detailModal",false);
+ openAccountMenu();toast("Ingresá o creá una cuenta gratis para guardar favoritos.");
+}
+async function changeFavorite(id){
+ const user=auth.currentUser;
+ if(!user){requireFavoriteLogin();return;}
+ if(!favoriteIds.has(id)&&!requireProfilePhoto())return;
+ if(!favoriteReady||favoriteError){if(favoriteError)setMainView("favorites");else toast("Esperá un momento: estamos cargando tus favoritos.");return;}
+ if(favoriteBusy.has(id)||favoriteClearing||!allPosts.some(p=>p.id===id))return;
+ const uid=user.uid,epoch=favoriteEpoch,want=!favoriteIds.has(id),ref=doc(db,"favorites",uid);
+ favoriteBusy.add(id);syncFavoriteButtons();
+ try{
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);
+   if(auth.currentUser?.uid!==uid||epoch!==favoriteEpoch)throw Error("La sesión cambió.");
+   const ids=readFavorites(snap.data());
+   if(want){if(!ids.has(id)&&ids.size>=MAX_FAVORITES)throw Error("Podés guardar hasta 100 favoritos. Quitá alguno para guardar otro.");ids.add(id);}
+   else ids.delete(id);
+   tx.set(ref,{posts:Object.fromEntries([...ids].map(key=>[key,true])),updatedAt:serverTimestamp()});
+  });
+  if(epoch===favoriteEpoch&&auth.currentUser?.uid===uid){if(want)favoriteIds.add(id);else favoriteIds.delete(id);toast(want?"Guardado en favoritos.":"Quitado de favoritos.");}
+ }catch(err){if(epoch===favoriteEpoch)toast(err?.code==="permission-denied"?"No se pudo guardar. Revisá las reglas de favoritos.":err?.message||"No se pudo guardar el favorito.");}
+ finally{if(epoch===favoriteEpoch){favoriteBusy.delete(id);refreshFavorites();}}
+}
+async function clearMissingFavorites(){
+ const user=auth.currentUser;if(!user||!postsReady||!postsConfirmed||!favoriteReady||favoriteClearing||favoriteBusy.size)return;
+ const uid=user.uid,epoch=favoriteEpoch,active=new Set(allPosts.map(p=>p.id)),missing=[...favoriteIds].filter(id=>!active.has(id));
+ if(!missing.length)return;
+ favoriteClearing=true;refreshFavorites();
+ try{
+  await runTransaction(db,async tx=>{
+   const ref=doc(db,"favorites",uid),snap=await tx.get(ref);
+   if(auth.currentUser?.uid!==uid||epoch!==favoriteEpoch)throw Error("La sesión cambió.");
+   const ids=readFavorites(snap.data());for(const id of missing)ids.delete(id);
+   tx.set(ref,{posts:Object.fromEntries([...ids].map(id=>[id,true])),updatedAt:serverTimestamp()});
+  });
+  if(epoch===favoriteEpoch){for(const id of missing)favoriteIds.delete(id);toast("Favoritos no disponibles eliminados.");}
+ }catch(err){if(epoch===favoriteEpoch)toast("No se pudieron quitar los favoritos.");}
+ finally{if(epoch===favoriteEpoch){favoriteClearing=false;refreshFavorites();}}
+}
+function favoriteCardClick(e){
+ const b=e.target.closest("[data-save-id]");if(b){changeFavorite(b.dataset.saveId);return;}
+ const button=e.target.closest("[data-open-post]");
+ if(button){openDetail(button.dataset.openPost);return;}
+ const card=e.target.closest("[data-post-id]");if(card&&!e.target.closest(".photo-strip"))openDetail(card.dataset.postId);
+}
+$("favoriteCards").addEventListener("click",e=>{
+ const action=e.target.closest("[data-fav-action]")?.dataset.favAction;
+ if(action==="login")openAccountMenu();
+ else if(action==="retry")startFavorites(auth.currentUser,true);
+ else if(action==="explore")setMainView("home");
+ else favoriteCardClick(e);
+});
+$("clearUnavailable").onclick=clearMissingFavorites;
+$("homeBrand").onclick=e=>{e.preventDefault();setMainView("home");if(location.hash)history.replaceState(null,"",location.pathname+location.search);};
+$("navHome").onclick=()=>setMainView("home");
+$("favoritesBack").onclick=()=>setMainView("home");
+$("navFavorites").onclick=$("desktopFavorites").onclick=()=>setMainView("favorites");
+$("navPublish").onclick=()=>openPublish();
+$("navMessages").onclick=showInbox;
+$("navAccount").onclick=openAccountMenu;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("accountMenu").classList.contains("open"))modal("accountMenu",false);});
+let detailId=null, detailIndex=0,detailProfileStop=null,detailProfileUid=null,detailProfile=null;
+function stopDetailProfile(){
+ detailProfileStop?.();detailProfileStop=null;detailProfileUid=null;detailProfile=null;
+}
+function watchDetailProfile(uid){
+ if(!uid||detailProfileUid===uid)return;
+ stopDetailProfile();detailProfileUid=uid;
+ detailProfileStop=onSnapshot(doc(db,"publicProfiles",uid),snap=>{
+  if(detailProfileUid!==uid||!$("detailModal").classList.contains("open"))return;
+  detailProfile=snap.exists()?snap.data():null;
+  drawDetail();
+ },()=>{ /* Si aún no existe el perfil público, se mantiene la foto original. */ });
+}
+function liveAdvertiser(post){
+ if(auth.currentUser?.uid===post.ownerUid){
+  const u=auth.currentUser;
+  return {name:u.displayName||"Usuario",photo:safeImageUrl(u.photoURL)};
+ }
+ if(detailProfileUid===post.ownerUid&&detailProfile){
+  return {name:detailProfile.name||"Usuario",photo:safeImageUrl(detailProfile.photo)};
+ }
+ return {name:post.ownerName||"Usuario",photo:safeImageUrl(post.ownerPhoto)};
+}
+const detailLabels={role:"Puesto o tarea",schedule:"Jornada o disponibilidad",trade:"Oficio o servicio",experience:"Experiencia",education:"Estudios o conocimientos",salary:"Remuneración",company:"Empresa o comercio",requirements:"Requisitos",product:"Producto",condition:"Estado",price:"Precio o presupuesto",activity:"Rubro",offer:"Qué ofrece",need:"Qué necesita"};
+function openDetail(id){
+ const post=allPosts.find(p=>p.id===id);if(!post)return;
+ stopDetailProfile();detailId=id;detailIndex=0;
+ modal("detailModal");drawDetail();watchDetailProfile(post.ownerUid);
+ $("detailModal").querySelector(".close").focus();
+}
+function drawDetail(){
+ const post=allPosts.find(p=>p.id===detailId);if(!post){modal("detailModal",false);return;}
+ const urls=Array.isArray(post.imageUrls)?post.imageUrls.slice(0,8).map(safeImageUrl).filter(Boolean):[];
+ detailIndex=Math.max(0,Math.min(detailIndex,urls.length-1));
+ const advertiser=liveAdvertiser(post), photo=advertiser.photo, details=post.details||{};
+ $("detailContent").innerHTML=`${urls.length?`<a class="detail-image-link" id="detailImageLink" href="${esc(urls[detailIndex])}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar foto"><img class="detail-photo" src="${esc(urls[detailIndex])}" alt="Foto ${detailIndex+1}"></a><div class="detail-nav"><button class="btn outline" id="detailPrev" aria-label="Foto anterior" ${detailIndex===0?"disabled":""}>‹</button><span>${detailIndex+1} de ${urls.length} · Tocá para ampliar</span><button class="btn outline" id="detailNext" aria-label="Foto siguiente" ${detailIndex===urls.length-1?"disabled":""}>›</button></div>`:automaticCover(post)}${postTags(post)}<h2 class="detail-title">${esc(post.title)}</h2><p class="detail-description">${esc(post.description)}</p><div class="detail-fields">${Object.entries(detailLabels).filter(([key])=>typeof details[key]==="string"&&details[key].trim()).map(([key,label])=>`<div><b>${label}:</b> ${esc(details[key])}</div>`).join("")}</div><p class="place">📍 ${esc(post.locality)}, ${esc(post.province)}</p><div class="detail-owner">${photo?`<img src="${esc(photo)}" alt="Foto del anunciante" referrerpolicy="no-referrer">`:chatAvatar(advertiser.name,"")}<div><b>${esc(advertiser.name)}</b><div class="muted">Anunciante</div></div></div><div class="detail-actions">${post.ownerUid&&post.ownerUid!==auth.currentUser?.uid?`<button class="btn primary" id="detailContact">💬 Contactar al anunciante</button>`:""}${post.ownerUid===auth.currentUser?.uid?`<button class="btn light" id="detailEdit">Editar publicación</button><button class="btn danger" id="detailWithdraw">Retirar publicación</button>`:""}${favoriteButton(post.id,true)}<button class="btn outline" id="detailShare">Compartir publicación</button><button class="btn outline" id="detailBack">Volver</button></div>`;
+ if(urls.length){$("detailPrev").onclick=()=>{if(detailIndex>0){detailIndex--;drawDetail();}};$("detailNext").onclick=()=>{if(detailIndex<urls.length-1){detailIndex++;drawDetail();}};let start=null;const link=$("detailImageLink");link.addEventListener("touchstart",e=>{start=e.changedTouches[0].clientX;},{passive:true});link.addEventListener("touchend",e=>{if(start===null)return;const delta=e.changedTouches[0].clientX-start;start=null;if(Math.abs(delta)>45){detailIndex=Math.max(0,Math.min(urls.length-1,detailIndex+(delta<0?1:-1)));drawDetail();}},{passive:true});}
+ if($("detailContact"))$("detailContact").onclick=()=>requestSafeContact(post);
+ if($("detailWithdraw"))$("detailWithdraw").onclick=()=>openWithdraw(post.id);
+ if($("detailEdit"))$("detailEdit").onclick=()=>openEdit(post.id);
+ $("detailBack").onclick=()=>modal("detailModal",false);
+ $("detailShare").onclick=async()=>{const url=new URL(location.href);url.hash="publicacion="+encodeURIComponent(post.id);try{if(navigator.share){await navigator.share({title:post.title,text:post.title,url:url.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);toast("Enlace copiado.");}else{window.prompt("Copiá el enlace",url.href);}}catch(e){if(e.name!=="AbortError")toast("No se pudo compartir el enlace.");}};
+}
+function openSharedDetail(){const prefix="#publicacion=";if(!location.hash.startsWith(prefix))return;try{const id=decodeURIComponent(location.hash.slice(prefix.length));if(allPosts.some(p=>p.id===id))openDetail(id);}catch{}}
+$("cards").addEventListener("click",favoriteCardClick);
+$("detailContent").addEventListener("click",e=>{const b=e.target.closest("[data-save-id]");if(b)changeFavorite(b.dataset.saveId);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("detailModal").classList.contains("open"))modal("detailModal",false);});
+window.addEventListener("hashchange",openSharedDetail);
+
+function render(){
+ const filters={category:activeCategory,intent:activeIntent,rubric:activeRubric,query:$("query").value,province:$("province").value,locality:$("locality").value};
+ const rows=allPosts.filter(x=>matchesPost(x,filters));
+ renderSubcategories(rows.length);
+ const heading=activeCategory?(activeIntent==="legacy"?"Publicaciones anteriores":intentsFor(activeCategory).find(x=>x.id===activeIntent)?.browse||activeCategory):"Publicaciones recientes";
+ const rubricName=activeRubric===NO_RUBRIC?"Sin rubro asignado":rubricFor(activeCategory,activeRubric)?.[1];
+ $("postsHeading").textContent=rubricName?heading+" · "+rubricName:heading;
+ $("cards").innerHTML=rows.length?rows.map(postCard).join(""):`<div class="empty">Todavía no hay publicaciones que coincidan con tu búsqueda.</div>`;
+ $("status").textContent=postsReady?`${rows.length} publicación(es) encontradas · actualización en tiempo real`:"Cargando publicaciones…";
+ if(mainView==="favorites")renderFavorites();
+}
+$("search").onclick=render;$("query").onkeydown=e=>{if(e.key==="Enter")render()};$("all").onclick=()=>{activeCategory="";activeIntent="";activeRubric="";$("query").value="";$("province").value="";$("locality").value="";render();document.querySelectorAll("[data-cat]").forEach(x=>x.classList.remove("active"))};
+$("registerOpen").onclick=()=>modal("registerModal");$("loginOpen").onclick=()=>modal("loginModal");$("publishOpen").onclick=()=>openPublish(activeCategory,activeIntent,activeRubric);
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{const m=b.closest(".modal");modal(m.id,false);if(["loginModal","registerModal","profileModal"].includes(m.id))pendingContact=null;});
+// Métodos de acceso: los formularios de correo se expanden solo cuando se eligen.
+function setEmailMethod(mode,expanded){
+ const form=$(mode+"Form"),button=$(mode+"EmailToggle");
+ form.hidden=!expanded;button.setAttribute("aria-expanded",String(expanded));
+}
+for(const mode of ["register","login"]){
+ $(mode+"EmailToggle").onclick=()=>{
+  const expanded=$(mode+"Form").hidden;
+  setEmailMethod(mode,expanded);$(mode+"Status").textContent="";
+  if(expanded)$(mode==="register"?"regName":"loginEmail").focus();
+ };
+}
+$("switchToLogin").onclick=()=>{modal("registerModal",false);modal("loginModal");};
+$("switchToRegister").onclick=()=>{modal("loginModal",false);modal("registerModal");};
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Escape")return;
+ if($("loginModal").classList.contains("open")){modal("loginModal",false);pendingContact=null;}
+ else if($("registerModal").classList.contains("open")){modal("registerModal",false);pendingContact=null;}
+});
+// Cerrar sesión de Firebase; no elimina la cuenta ni sus publicaciones.
+let logoutBusy=false;
+async function logoutAccount(){
+ if(!auth.currentUser||logoutBusy)return;
+ logoutBusy=true;
+ for(const id of ["logoutOpen","menuLogout"])if($(id)){$(id).disabled=true;}
+ try{await signOut(auth);modal("accountMenu",false);toast("Cerraste sesión correctamente.");}
+ catch(err){toast(errorText(err));}
+ finally{logoutBusy=false;for(const id of ["logoutOpen","menuLogout"])if($(id))$(id).disabled=false;}
+}
+function hasProfilePhoto(user=auth.currentUser){return !!safeImageUrl(user?.photoURL);}
+function openProfile(){
+ const user=auth.currentUser;if(!user){openAccountMenu();return;}
+ const missing=!hasProfilePhoto(user);
+ $("profileHeading").textContent=missing?"Completá tu perfil":"Mi perfil";
+ $("profileRequiredNote").hidden=!missing;
+ $("profileCurrent").textContent=user.email||"";
+ if(!$("saveProfilePhoto").disabled)$("saveProfilePhoto").textContent=missing?"Guardar foto y completar cuenta":"Guardar foto de perfil";
+ modal("accountMenu",false);modal("profileModal");
+}
+function requireProfilePhoto(){
+ if(hasProfilePhoto())return true;
+ if(!auth.currentUser)return false;
+ for(const id of ["detailModal","publishModal","inboxModal","chatModal","loginModal","registerModal"])modal(id,false);
+ openProfile();return false;
+}
+function openAccountMenu(){
+ drawAccountMenu(auth.currentUser);modal("accountMenu");$("accountMenu").querySelector(".close").focus();
+}
+function drawAccountMenu(user){
+ const content=$("accountMenuContent");
+ if(user){
+  const name=user.displayName||"Usuario";
+  content.innerHTML=`<div class="account-profile">${chatAvatar(name,user.photoURL)}<div><b>${esc(name)}</b><div class="muted">${esc(user.email||"")}</div></div></div><div class="account-options"><button class="btn outline" type="button" id="menuProfile">Mi perfil</button><button class="btn outline" type="button" id="menuPosts">Mis publicaciones</button><button class="btn outline" type="button" id="menuFavorites">Mis favoritos</button><button class="btn outline logout-button" type="button" id="menuLogout"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M8 12h13"/></svg> Cerrar sesión</button></div>`;
+  $("menuProfile").onclick=openProfile;
+  $("menuPosts").onclick=()=>{modal("accountMenu",false);showMyPosts();};
+  $("menuFavorites").onclick=()=>{modal("accountMenu",false);setMainView("favorites");};
+  $("menuLogout").onclick=logoutAccount;
+ }else{
+  content.innerHTML='<p>Ingresá para publicar, contactar a otras personas y guardar tus favoritos.</p><div class="account-options"><button class="btn primary" type="button" id="menuRegister">Crear cuenta gratis</button><button class="btn outline" type="button" id="menuLogin">Ya tengo una cuenta</button></div>';
+  $("menuRegister").onclick=()=>{modal("accountMenu",false);modal("registerModal");};
+  $("menuLogin").onclick=()=>{modal("accountMenu",false);modal("loginModal");};
+ }
+}
+function renderAccount(user){
+ $("account").innerHTML=user?`${safeImageUrl(user.photoURL)?`<img class="account-photo" src="${esc(safeImageUrl(user.photoURL))}" alt="Perfil" referrerpolicy="no-referrer">`:""}<span class="muted account-greeting">Hola, ${esc((user.displayName||"Usuario").split(" ")[0])}</span><button class="btn light desktop-only" id="messageOpen">💬 Mensajes</button><button class="btn outline desktop-only" id="myPostsOpen">Mis publicaciones</button><button class="btn outline desktop-only" id="accountMenuOpen">Mi cuenta</button><button class="btn primary desktop-only" id="newpost">＋ Publicar</button><button class="btn outline logout-button" id="logoutOpen" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M8 12h13"/></svg> Salir</button>`:'<button class="btn outline" id="loginOpen2">Ingresar</button><button class="btn primary" id="registerOpen2">Crear cuenta</button>';
+ if(user){$("messageOpen").onclick=showInbox;$("myPostsOpen").onclick=showMyPosts;$("accountMenuOpen").onclick=openAccountMenu;$("newpost").onclick=()=>openPublish();$("logoutOpen").onclick=logoutAccount;$("logoutOpen").disabled=logoutBusy;updateInboxBadge();}
+ else{$("loginOpen2").onclick=()=>modal("loginModal");$("registerOpen2").onclick=()=>modal("registerModal");$("mobileUnread").hidden=true;$("navMessages").classList.remove("has-unread","new-alert");$("navMessages").setAttribute("aria-label","Mensajes");}
+ if($("accountMenu").classList.contains("open"))drawAccountMenu(user);
+}
+// Gestión de publicaciones: retiro lógico, sin borrar datos asociados todavía.
+let withdrawId=null,withdrawBusy=false;
+function drawMyPosts(){const uid=auth.currentUser?.uid;const rows=uid?allPosts.filter(p=>p.ownerUid===uid):[];$("myPostsList").innerHTML=!postsReady?'<p class="muted">Cargando publicaciones…</p>':rows.length?rows.map(p=>`<div class="my-row"><b>${esc(p.title)}</b>${postTags(p)}${!postRubric(p)&&rubricsFor(p.category).length?'<div class="muted" style="margin-top:5px">Sin rubro · Editá para clasificarla</div>':""}<div class="my-actions"><button class="btn outline" data-my-view="${esc(p.id)}">Ver</button><button class="btn light" data-my-edit="${esc(p.id)}">Editar</button><button class="btn danger" data-my-withdraw="${esc(p.id)}">Retirar</button></div></div>`).join(""):'<p class="muted">No tenés publicaciones activas.</p>';}
+function showMyPosts(){if(!auth.currentUser)return;drawMyPosts();modal("myPostsModal");}
+function openWithdraw(id){const p=allPosts.find(x=>x.id===id&&x.ownerUid===auth.currentUser?.uid);if(!p||withdrawBusy)return;withdrawId=id;$("withdrawTitle").textContent=p.title;$("withdrawForm").reset();modal("detailModal",false);modal("myPostsModal",false);modal("withdrawModal");}
+$("myPostsList").onclick=e=>{const b=e.target.closest("[data-my-view],[data-my-edit],[data-my-withdraw]");if(!b)return;if(b.dataset.myView){modal("myPostsModal",false);openDetail(b.dataset.myView);}else if(b.dataset.myEdit)openEdit(b.dataset.myEdit);else openWithdraw(b.dataset.myWithdraw);};
+$("withdrawCancel").onclick=()=>{if(withdrawBusy)return;withdrawId=null;modal("withdrawModal",false);showMyPosts();};
+$("withdrawForm").onsubmit=async e=>{e.preventDefault();const user=auth.currentUser,id=withdrawId,reason=new FormData(e.target).get("withdrawReason");if(!user||!id||withdrawBusy||!["redimpulso","outside","cancel","mistake"].includes(reason)||!allPosts.some(p=>p.id===id&&p.ownerUid===user.uid))return;withdrawBusy=true;$("withdrawConfirm").disabled=true;$("withdrawCancel").disabled=true;try{await updateDoc(doc(db,"publications",id),{status:"withdrawn",withdrawReason:reason,withdrawnAt:serverTimestamp()});modal("withdrawModal",false);withdrawId=null;toast("Publicación retirada. Tu perfil sigue activo.");if(auth.currentUser?.uid===user.uid)showMyPosts();}catch(err){toast(errorText(err));}finally{withdrawBusy=false;$("withdrawConfirm").disabled=false;$("withdrawCancel").disabled=false;}};
+// Edición de publicaciones: sin cambiar ID, propietario, categoría ni fecha de creación.
+let editing=null,editBusy=false;
+function editDetails(post){
+ const selected=postIntent(post);
+ if(selected)return selected.fields;
+ // Las publicaciones antiguas no tienen una intención definida. No la inventamos.
+ const fields=Object.keys(detailLabels).filter(k=>typeof post.details?.[k]==="string");
+ if(["Compra y venta","Servicios","Emprendimientos"].includes(post.category)&&!fields.includes("price"))fields.push("price");
+ if(post.category==="Empleos"&&!fields.includes("salary"))fields.push("salary");
+ return fields.map(k=>[k,detailLabels[k],"",false]);
+}
+function clearEdit(){
+ if(editing)for(const item of editing.photos)if(item.preview)URL.revokeObjectURL(item.preview);
+ editing=null;$("editFiles").value="";$("editStatus").textContent="";
+}
+function drawEditPhotos(){
+ if(!editing)return;
+ const photos=editing.photos;
+ $("editPhotos").innerHTML=photos.length?photos.map((p,i)=>`<div class="edit-photo"><img alt="Foto ${i+1}" src="${esc(p.url||p.preview)}"><button type="button" class="btn outline" data-remove-photo="${i}" ${editBusy?"disabled":""}>Quitar foto</button></div>`).join(""):'<p class="muted">Sin fotos.</p>';
+ $("editPhotoCount").textContent=`${photos.length} de 8 fotos`;
+ $("editFiles").disabled=editBusy||photos.length>=8;
+}
+function openEdit(id){
+ if(editBusy)return;
+ const p=allPosts.find(x=>x.id===id&&x.ownerUid===auth.currentUser?.uid&&x.status==="published");if(!p)return;
+ clearEdit();
+ const fields=editDetails(p),photos=(Array.isArray(p.imageUrls)?p.imageUrls:[]).slice(0,8).map(safeImageUrl).filter(Boolean).map(url=>({url}));
+ const details=p.details&&typeof p.details==="object"&&!Array.isArray(p.details)?p.details:{};
+ editing={id,uid:p.ownerUid,original:p,fields,photos};
+ $("editCategory").textContent=p.category+(postIntent(p)?" · "+postIntent(p).label:"");
+ $("editRubricField").hidden=!(rubricsFor(p.category).length);
+ $("editRubric").innerHTML=rubricOptions(p.category,"Sin rubro asignado");
+ $("editRubric").value=postRubric(p)?.[0]||"";
+ $("editTitle").value=p.title||"";$("editLocality").value=p.locality||"";$("editDescription").value=p.description||"";
+ const provinces=[...$("province").options].map(o=>o.value).filter(Boolean);
+ if(p.province&&!provinces.includes(p.province))provinces.push(p.province);
+ $("editProvince").innerHTML='<option value="">Seleccioná</option>'+provinces.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+ $("editProvince").value=p.province||"";
+ $("editExtraFields").innerHTML=fields.map(([k,label,placeholder,required=true])=>`<div class="field"><label for="edit-detail-${k}">${esc(label)}${required?"":" (opcional)"}</label><input id="edit-detail-${k}" maxlength="120" placeholder="${esc(placeholder)}" ${required?"required":""}></div>`).join("");
+ for(const [key] of fields)$("edit-detail-"+key).value=typeof details[key]==="string"?details[key]:"";
+ drawEditPhotos();modal("myPostsModal",false);modal("detailModal",false);modal("editModal");$("editTitle").focus();
+}
+function closeEdit(){
+ if(editBusy)return;
+ clearEdit();modal("editModal",false);showMyPosts();
+}
+$("editClose").onclick=$("editCancel").onclick=closeEdit;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("editModal").classList.contains("open"))closeEdit();});
+$("editPhotos").onclick=e=>{
+ if(!editing||editBusy)return;
+ const b=e.target.closest("[data-remove-photo]");if(!b)return;
+ const i=Number(b.dataset.removePhoto),p=editing.photos[i];if(!p)return;
+ if(p.preview)URL.revokeObjectURL(p.preview);editing.photos.splice(i,1);drawEditPhotos();
+};
+$("editFiles").onchange=()=>{
+ if(!editing||editBusy)return;
+ const files=[...$("editFiles").files];$("editFiles").value="";
+ if(editing.photos.length+files.length>8){toast("Podés tener hasta 8 fotos en total.");return;}
+ try{files.forEach(validateImage);}catch(err){toast(errorText(err));return;}
+ for(const file of files)editing.photos.push({file,preview:URL.createObjectURL(file)});
+ drawEditPhotos();
+};
+function setEditBusy(busy){
+ editBusy=busy;
+ for(const el of $("editForm").querySelectorAll("input,select,textarea,button"))el.disabled=busy;
+ $("editClose").disabled=busy;
+ $("editSave").textContent=busy?"Guardando…":"Guardar cambios";
+ drawEditPhotos();
+}
+function sameEditable(a,b){
+ const keys=["title","description","province","locality","details","imageUrls","category"];
+ // Comparación estable incluso cuando Firestore devuelve mapas en otro orden.
+ const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
+ return keys.every(k=>JSON.stringify(stable(a[k]))===JSON.stringify(stable(b[k])));
+}
+$("editForm").onsubmit=async e=>{
+ e.preventDefault();const state=editing,user=auth.currentUser;if(!state||editBusy||user?.uid!==state.uid)return;
+ const title=$("editTitle").value.trim(),description=$("editDescription").value.trim(),province=$("editProvince").value,locality=$("editLocality").value.trim();
+ if(!title||title.length>120||!description||description.length>1200||!province||!locality||locality.length>120||state.photos.length>8){toast("Revisá los campos y el límite de fotos.");return;}
+ const before=state.original;
+ const details={...((before.details&&typeof before.details==="object"&&!Array.isArray(before.details))?before.details:{})};
+ if(rubricsFor(before.category).length){
+  const rubric=$("editRubric").value;
+  if(rubric&&!validRubric(before.category,rubric)){toast("Elegí un rubro válido.");return;}
+  if(rubric)details.subcategory=rubric;
+  else if("subcategory" in details)delete details.subcategory;
+ }
+ for(const [key,,,required=true] of state.fields){
+  const value=$("edit-detail-"+key).value.trim();if((required&&!value)||value.length>120){toast("Revisá los datos de la publicación.");return;}
+  if(value)details[key]=value;else if(typeof details[key]==="string")delete details[key];
+ }
+ setEditBusy(true);$("editStatus").textContent="Guardando los cambios…";
+ try{
+  // Solo se suben fotos nuevas. Las ya guardadas conservan su URL.
+  for(let i=0;i<state.photos.length;i++){
+   const item=state.photos[i];if(item.url)continue;
+   $("editStatus").textContent=`Subiendo foto ${i+1} de ${state.photos.length}…`;
+   item.url=await uploadImage(user,item.file,"publication");
+  }
+  const imageUrls=state.photos.map(p=>p.url);
+  if(auth.currentUser?.uid!==user.uid)throw new Error("La sesión cambió. Volvé a ingresar.");
+  const ref=doc(db,"publications",state.id);
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref),current=snap.data();
+   if(auth.currentUser?.uid!==user.uid||!snap.exists()||current.ownerUid!==user.uid||current.status!=="published")throw new Error("La publicación ya no está disponible para editar.");
+   if(!sameEditable(before,current))throw new Error("La publicación cambió en otro dispositivo. Cerrá y volvé a abrir la edición.");
+   const data={title,description,province,locality,imageUrls,updatedAt:serverTimestamp()};
+   if(JSON.stringify(details)!==JSON.stringify(before.details??{}))data.details=details;
+   tx.update(ref,data);
+  });
+  if(editing===state){clearEdit();modal("editModal",false);toast("¡Publicación actualizada!");if(auth.currentUser?.uid===user.uid)showMyPosts();}
+ }catch(err){if(editing===state){$("editStatus").textContent=errorText(err);toast(errorText(err));}}
+ finally{setEditBusy(false);}
+};
+// Mensajería: un hilo por publicación y usuario interesado.
+let inboxStop=null, threadStop=null, messagesStop=null, inboxRows=[], inboxError='', chatUid=null, thread=null, chatEpoch=0, inboxEpoch=0, visibleMessages=[], readPending=null, pendingContact=null;
+const chatRef=id=>doc(db,'conversations',id);
+const threadId=(postId,uid)=>`${postId}~${uid}`;
+const chatName=(v)=>typeof v==='string'&&v.trim()?v:'Usuario';
+function chatAvatar(name,photo){const url=safeImageUrl(photo);return url?`<img class="chat-avatar" src="${esc(url)}" alt="" referrerpolicy="no-referrer">`:`<span class="chat-avatar chat-initial" aria-hidden="true">${esc(chatName(name).trim().slice(0,1).toUpperCase())}</span>`;}
+function otherPerson(c,uid){return c.ownerUid===uid?{name:c.buyerName,photo:c.buyerPhoto}:{name:c.ownerName,photo:c.ownerPhoto};}
+function unread(c,uid){return !!c.lastMessageId&&c.lastSenderUid!==uid&&(c.ownerUid===uid?c.readOwnerId:c.readBuyerId)!==c.lastMessageId;}
+function chatDate(ts){const d=ts?.toDate?.();return d?new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d):'Enviando…';}
+function chatError(e){return e?.code==='failed-precondition'?'Falta configurar el índice de mensajes en Firebase.':e?.code==='permission-denied'?'Firebase no autorizó esta operación. Revisá las reglas de mensajería.':e?.message||'No se pudo conectar con los mensajes.';}
+let previousUnread=new Set(),badgeReady=false,audioCtx=null,soundEnabled=false;
+function visibleInbox(){return postsReady?inboxRows.filter(c=>allPosts.some(p=>p.id===c.postId)):[];}
+function updateInboxBadge(){const b=$('messageOpen');if(!b)return;const unreadRows=visibleInbox().filter(c=>unread(c,chatUid)),n=unreadRows.length,keys=new Set(unreadRows.map(c=>c.id+':'+c.lastMessageId));const arrived=badgeReady&&[...keys].some(k=>!previousUnread.has(k));previousUnread=keys;if(postsReady)badgeReady=true;b.textContent=n?`🔔 Mensajes (${n})`:'💬 Mensajes';const mobile=$('navMessages'),badge=$('mobileUnread');badge.hidden=!n;badge.textContent=n>99?'99+':String(n);mobile.classList.toggle('has-unread',n>0);mobile.setAttribute('aria-label',n?`Mensajes: ${n} conversaciones sin leer`:'Mensajes');if(!n)mobile.classList.remove('new-alert');if(arrived){mobile.classList.remove('new-alert');void mobile.offsetWidth;mobile.classList.add('new-alert');}b.classList.toggle('has-unread',n>0);b.setAttribute('aria-label',n?`Mensajes: ${n} conversaciones sin leer`:'Mensajes');if(!n)b.classList.remove('new-alert');if(arrived){b.classList.remove('new-alert');void b.offsetWidth;b.classList.add('new-alert');if(soundEnabled&&audioCtx?.state==='running'&&document.visibilityState==='visible'){try{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.frequency.value=740;gain.gain.setValueAtTime(.055,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.22);osc.connect(gain).connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.23);}catch{}}}}
+$('soundToggle').onclick=async()=>{if(soundEnabled){soundEnabled=false;}else{try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error();audioCtx??=new AC();await audioCtx.resume();soundEnabled=audioCtx.state==='running';if(!soundEnabled)throw Error();}catch{soundEnabled=false;toast('El navegador no permite activar el sonido.');}}$('soundToggle').textContent=soundEnabled?'🔊 Sonido activado':'🔇 Sonido apagado';$('soundToggle').setAttribute('aria-pressed',String(soundEnabled));};
+function drawInbox(){updateInboxBadge();const el=$('inboxList');if(inboxError){el.textContent=inboxError;return;}if(!postsReady){el.textContent='Cargando publicaciones…';return;}const rows=visibleInbox();if(!rows.length){el.textContent='Todavía no tenés conversaciones activas.';return;}el.innerHTML=rows.map(c=>{const p=otherPerson(c,chatUid);return `<button type="button" class="inbox-row" data-thread="${esc(c.id)}">${chatAvatar(p.name,p.photo)}<span class="inbox-info"><b>${esc(chatName(p.name))}</b><span>${esc(c.postTitle)}</span><small>${esc(chatDate(c.lastActivity))}</small></span>${unread(c,chatUid)?'<span class="unread-dot" aria-label="Sin leer">●</span>':''}</button>`;}).join('');}
+function closeThread(){chatEpoch++;threadStop?.();messagesStop?.();threadStop=messagesStop=null;thread=null;visibleMessages=[];readPending=null;$('chatInput').value='';$('chatSend').disabled=true;$('chatMessages').replaceChildren();$('chatPerson').replaceChildren();$('chatPost').textContent='';$('chatStatus').textContent='';modal('chatModal',false);}
+function startInbox(user){const uid=user?.uid||null;if(uid===chatUid)return;inboxEpoch++;inboxStop?.();inboxStop=null;closeThread();modal('inboxModal',false);inboxRows=[];inboxError='';chatUid=uid;previousUnread=new Set();badgeReady=false;drawInbox();if(!uid){pendingContact=null;return;}const epoch=inboxEpoch;inboxStop=onSnapshot(query(collection(db,'conversations'),where('participantIds','array-contains',uid),orderBy('lastActivity','desc'),limit(50)),snap=>{if(epoch!==inboxEpoch)return;inboxRows=snap.docs.map(d=>({...d.data(),id:d.id}));inboxError='';drawInbox();},err=>{if(epoch!==inboxEpoch)return;inboxError=chatError(err);drawInbox();});}
+function showInbox(){if(!auth.currentUser){modal('loginModal');return;}closeThread();modal('detailModal',false);drawInbox();modal('inboxModal');}
+function drawThreadHeader(){if(!thread)return;const c=thread.data,p=c?otherPerson(c,chatUid):{name:thread.post?.ownerName,photo:thread.post?.ownerPhoto};$('chatPerson').innerHTML=`${chatAvatar(p.name,p.photo)}<div><b>${esc(chatName(p.name))}</b><div class="muted">Conversación privada</div></div>`;$('chatPost').textContent=c?.postTitle||thread.post?.title||'';}
+function drawMessages(){if(!thread)return;const c=thread.data,el=$('chatMessages');const nearBottom=el.scrollHeight-el.scrollTop-el.clientHeight<90;el.innerHTML=visibleMessages.length?visibleMessages.map(m=>{const mine=m.senderUid===chatUid;const name=mine?'Vos':chatName(otherPerson(c,chatUid).name);const receipt=mine&&m.id===c?.lastMessageId&&!m.pending?((c.ownerUid===chatUid?c.readBuyerId:c.readOwnerId)===m.id?' · Leído':' · Enviado'):'';return `<div class="chat-bubble ${mine?'mine':'theirs'}"><b>${esc(name)}</b><div>${esc(m.text)}</div><small>${esc(chatDate(m.createdAt)+receipt)}</small></div>`;}).join(''):'<p class="muted">Escribí un mensaje para iniciar la conversación.</p>';if(nearBottom||visibleMessages.at(-1)?.senderUid===chatUid)el.scrollTop=el.scrollHeight;}
+function maybeRead(){const c=thread?.data;if(!c||!unread(c,chatUid)||document.visibilityState!=='visible'||!$('chatModal').classList.contains('open')||!visibleMessages.some(m=>m.id===c.lastMessageId&&!m.pending)||readPending===c.lastMessageId)return;const id=c.lastMessageId,epoch=chatEpoch;readPending=id;updateDoc(chatRef(thread.id),{[c.ownerUid===chatUid?'readOwnerId':'readBuyerId']:id}).catch(()=>{}).finally(()=>{if(epoch===chatEpoch&&readPending===id)readPending=null;});}
+function listenMessages(id,epoch){if(messagesStop)return;messagesStop=onSnapshot(query(collection(chatRef(id),'messages'),orderBy('createdAt','desc'),limit(100)),snap=>{if(epoch!==chatEpoch)return;visibleMessages=snap.docs.map(d=>({...d.data(),id:d.id,pending:d.metadata.hasPendingWrites})).reverse();drawMessages();maybeRead();},err=>{if(epoch!==chatEpoch)return;$('chatStatus').textContent=chatError(err);});}
+function watchThread(id,post=null){closeThread();const epoch=chatEpoch;thread={id,post,data:null,ready:false,sending:false};modal('inboxModal',false);modal('detailModal',false);modal('chatModal');drawThreadHeader();drawMessages();$('chatStatus').textContent='Conectando…';threadStop=onSnapshot(chatRef(id),snap=>{if(epoch!==chatEpoch)return;if(snap.exists()){const c=snap.data();if(!c.participantIds?.includes(chatUid)){closeThread();toast('No tenés acceso a esta conversación.');return;}thread.data=c;thread.ready=true;drawThreadHeader();drawMessages();listenMessages(id,epoch);maybeRead();}else if(post&&!thread.data){thread.ready=true;}else{closeThread();showInbox();toast('La conversación ya no está disponible.');return;}$('chatStatus').textContent='';$('chatSend').disabled=thread.sending||!thread.ready;},err=>{if(epoch!==chatEpoch)return;thread.ready=false;$('chatSend').disabled=true;$('chatStatus').textContent=chatError(err);});}
+
+// El aviso se muestra antes de entrar al flujo de acceso, perfil y chat.
+// No guarda aceptaciones, no crea conversaciones y no modifica Firestore.
+const safeContactDialog=$("safeContactDialog");
+let safeContactTarget=null;
+function requestSafeContact(post){
+ if(safeContactDialog.open)return;
+ const current=allPosts.find(p=>p.id===post?.id&&p.status==="published");
+ if(!current||!current.ownerUid||current.ownerUid===auth.currentUser?.uid){
+  toast("La publicación ya no está disponible para contactar.");return;
+ }
+ safeContactTarget={id:current.id,ownerUid:current.ownerUid,uid:auth.currentUser?.uid||null};
+ try{
+  safeContactDialog.showModal();
+  safeContactDialog.scrollTop=0;
+  $("safeContactClose").focus({preventScroll:true});
+ }catch(err){
+  safeContactTarget=null;
+  toast("No se pudo abrir el aviso de seguridad. Volvé a intentar.");
+ }
+}
+function restoreSafeContactFocus(){
+ if($("detailModal").classList.contains("open"))$("detailContact")?.focus({preventScroll:true});
+}
+function cancelSafeContact(){
+ safeContactTarget=null;
+ if(safeContactDialog.open)safeContactDialog.close();
+ restoreSafeContactFocus();
+}
+function continueSafeContact(){
+ const target=safeContactTarget;
+ if(!target||!safeContactDialog.open)return;
+ safeContactTarget=null;
+ safeContactDialog.close();
+ if(target.uid!==(auth.currentUser?.uid||null)){
+  restoreSafeContactFocus();
+  toast("La sesión cambió. Volvé a seleccionar Contactar.");return;
+ }
+ const post=allPosts.find(p=>p.id===target.id&&p.status==="published"&&p.ownerUid===target.ownerUid);
+ if(!post||!post.ownerUid||post.ownerUid===auth.currentUser?.uid){
+  restoreSafeContactFocus();
+  toast("La publicación ya no está disponible para contactar.");return;
+ }
+ contactPost(post);
+}
+$("safeContactClose").onclick=cancelSafeContact;
+$("safeContactCancel").onclick=cancelSafeContact;
+$("safeContactContinue").onclick=continueSafeContact;
+safeContactDialog.addEventListener("cancel",e=>{e.preventDefault();cancelSafeContact();});
+// Evita que el Escape del aviso cierre también el detalle que queda debajo.
+safeContactDialog.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){e.preventDefault();e.stopPropagation();cancelSafeContact();}
+});
+
+function contactPost(post){const user=auth.currentUser;if(!user){pendingContact=post.id;modal('detailModal',false);modal('loginModal');toast('Ingresá para contactar al anunciante.');return;}if(!post.ownerUid||post.ownerUid===user.uid)return;if(!hasProfilePhoto(user)){pendingContact=post.id;requireProfilePhoto();return;}watchThread(threadId(post.id,user.uid),post);}
+$('inboxList').addEventListener('click',e=>{const b=e.target.closest('[data-thread]');if(b&&visibleInbox().some(c=>c.id===b.dataset.thread))watchThread(b.dataset.thread);});
+$('inboxClose').onclick=()=>modal('inboxModal',false);$('chatClose').onclick=closeThread;$('chatBack').onclick=showInbox;
+document.addEventListener('visibilitychange',maybeRead);document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('chatModal').classList.contains('open'))closeThread();else if($('inboxModal').classList.contains('open'))modal('inboxModal',false);}});
+$('chatForm').onsubmit=async e=>{e.preventDefault();const user=auth.currentUser,t=thread,text=$('chatInput').value.trim();if(!user||!t?.ready||t.sending||!text||text.length>1000)return;if(!requireProfilePhoto())return;const epoch=chatEpoch;const ref=chatRef(t.id),msg=doc(collection(ref,'messages'));t.sending=true;$('chatSend').disabled=true;$('chatStatus').textContent='Enviando…';try{const token=await user.getIdTokenResult(true);if(auth.currentUser?.uid!==user.uid)throw new Error('La sesión cambió.');await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(auth.currentUser?.uid!==user.uid)throw new Error('La sesión cambió.');const activity={lastActivity:serverTimestamp(),lastMessageId:msg.id,lastSenderUid:user.uid};if(snap.exists()){const c=snap.data();if(!c.participantIds.includes(user.uid))throw new Error('No tenés acceso.');tx.update(ref,{...activity,[c.ownerUid===user.uid?'readOwnerId':'readBuyerId']:msg.id});}else{if(!t.post)throw new Error('La conversación ya no existe.');const pSnap=await tx.get(doc(db,'publications',t.post.id));if(!pSnap.exists())throw new Error('La publicación ya no está disponible.');const p=pSnap.data();if(p.status!=='published'||p.ownerUid===user.uid||!p.ownerUid)throw new Error('La publicación ya no está disponible.');tx.set(ref,{postId:t.post.id,postTitle:p.title,ownerUid:p.ownerUid,buyerUid:user.uid,participantIds:[p.ownerUid,user.uid],ownerName:p.ownerName??'Usuario',ownerPhoto:p.ownerPhoto??'',buyerName:token.claims.name??'Usuario',buyerPhoto:token.claims.picture??'',createdAt:serverTimestamp(),...activity,readOwnerId:'',readBuyerId:msg.id});}tx.set(msg,{senderUid:user.uid,text,createdAt:serverTimestamp()});});if(epoch===chatEpoch){if($('chatInput').value.trim()===text)$('chatInput').value='';$('chatStatus').textContent='';}}catch(err){if(epoch===chatEpoch)$('chatStatus').textContent=chatError(err);}finally{if(epoch===chatEpoch){t.sending=false;$('chatSend').disabled=!t.ready;}}};
+
+// Si la subida falla después de crear la cuenta, se conserva la sesión y se puede reintentar.
+let authBusy=false,profileRetry=null,regPreviewUrl=null,photoSelectionEpoch=0;
+function clearRegPhoto(){
+ photoSelectionEpoch++;
+ if(regPreviewUrl)URL.revokeObjectURL(regPreviewUrl);
+ regPreviewUrl=null;
+ $("regPhotoPreview").removeAttribute("src");$("regPhotoPreview").hidden=true;$("regPhotoPlaceholder").hidden=false;
+ $("regPhoto").value="";$("regCamera").value="";
+ $("regPhotoSelection").textContent="Todavía no elegiste una foto.";
+ $("regPhotoSelection").classList.remove("reg-photo-error");
+}
+for(const [id,other] of [["regPhoto","regCamera"],["regCamera","regPhoto"]]){
+ $(id).onchange=async()=>{
+  const file=$(id).files[0];if(!file)return;
+  $(other).value="";const epoch=++photoSelectionEpoch;
+  if(regPreviewUrl)URL.revokeObjectURL(regPreviewUrl);
+  regPreviewUrl=null;$("regPhotoPreview").removeAttribute("src");$("regPhotoPreview").hidden=true;$("regPhotoPlaceholder").hidden=false;
+  try{
+   validateImage(file);await loadImage(file);
+   if(epoch!==photoSelectionEpoch)return;
+   regPreviewUrl=URL.createObjectURL(file);$("regPhotoPreview").src=regPreviewUrl;
+   $("regPhotoPreview").hidden=false;$("regPhotoPlaceholder").hidden=true;
+   $("regPhotoSelection").classList.remove("reg-photo-error");$("regPhotoSelection").textContent="Foto seleccionada: "+file.name;
+  }catch(err){
+   if(epoch!==photoSelectionEpoch)return;
+   $(id).value="";$("regPhotoSelection").classList.add("reg-photo-error");
+   $("regPhotoSelection").textContent=err.message||"Elegí otra foto.";
+  }
+ };
+}
+function resetProfileSelection(){
+ $("profilePhoto").value="";$("profileCamera").value="";
+ $("profileSelection").textContent="Ninguna foto seleccionada.";
+ $("profileStatus").textContent="";
+}
+function finishSignedIn(user,message=""){
+ if(!user||auth.currentUser?.uid!==user.uid)return;
+ renderAccount(user);
+ if(!hasProfilePhoto(user)){requireProfilePhoto();return;}
+ if(pendingContact){
+  const post=allPosts.find(p=>p.id===pendingContact);pendingContact=null;
+  if(post&&post.ownerUid!==user.uid){modal("loginModal",false);modal("registerModal",false);contactPost(post);}
+ }
+ if(message)toast(message);
+}
+onAuthStateChanged(auth,user=>{
+ if(safeContactTarget&&safeContactTarget.uid!==(user?.uid||null))cancelSafeContact();
+ if(editing&&editing.uid!==user?.uid){clearEdit();modal("editModal",false);}
+ if(!user||profileRetry?.uid!==user.uid){profileRetry=null;resetProfileSelection();}
+ if(!user)modal("profileModal",false);
+ if(user&&!authBusy)syncPublicProfile(user).catch(err=>console.warn("No se pudo sincronizar el perfil público",err));
+ modal("myPostsModal",false);modal("withdrawModal",false);withdrawId=null;startFavorites(user);startInbox(user);renderAccount(user);
+ if($("detailModal").classList.contains("open"))drawDetail();
+ if(user&&!authBusy)finishSignedIn(user);
+});
+async function performAuth(mode,action){
+ if(authBusy)return;
+ authBusy=true;$(mode+"Status").textContent="";
+ const buttons=["googleRegister","googleLogin","registerSubmit","loginSubmit","registerEmailToggle","loginEmailToggle","switchToLogin","switchToRegister","regPhoto","regCamera"].map($);
+ for(const button of buttons)button.disabled=true;
+ try{await action();}
+ catch(err){$(mode+"Status").textContent=errorText(err);toast(errorText(err));}
+ finally{authBusy=false;for(const button of buttons)button.disabled=false;$("registerSubmit").textContent="Crear mi cuenta";}
+}
+async function savePreparedProfile(user,retry){
+ if(auth.currentUser?.uid!==user.uid)throw new Error("La sesión cambió. Volvé a ingresar.");
+ if(!retry.url){
+  if(!retry.blob)retry.blob=await compressImage(retry.file,"profile");
+  retry.url=await uploadPreparedImage(user,retry.blob,"profile");
+ }
+ if(auth.currentUser?.uid!==user.uid)throw new Error("La sesión cambió. Volvé a ingresar.");
+ await updateProfile(user,{...(retry.name?{displayName:retry.name}:{}),photoURL:retry.url});
+ if(auth.currentUser?.uid!==user.uid)throw new Error("La sesión cambió. Volvé a ingresar.");
+}
+$("registerForm").onsubmit=e=>{
+ e.preventDefault();const form=e.target;
+ if(authBusy)return;
+ const file=$("regPhoto").files[0]||$("regCamera").files[0];
+ if(!file){
+  $("regPhotoSelection").classList.add("reg-photo-error");$("regPhotoSelection").textContent="Elegí una foto de perfil para continuar.";
+  $("registerStatus").textContent="La foto de perfil es obligatoria.";$("regPhoto").focus();return;
+ }
+ return performAuth("register",async()=>{
+  const name=$("regName").value.trim(),email=$("regEmail").value.trim(),pass=$("regPass").value;
+  if(!name)throw new Error("Escribí tu nombre.");
+  $("registerSubmit").textContent="Preparando foto…";
+  const blob=await compressImage(file,"profile");
+  $("registerSubmit").textContent="Creando cuenta…";
+  const c=await createUserWithEmailAndPassword(auth,email,pass);
+  const retry={uid:c.user.uid,file,blob,name,url:""};
+  profileRetry=retry;
+  try{
+   await updateProfile(c.user,{displayName:name});
+   $("registerSubmit").textContent="Guardando foto…";
+   await savePreparedProfile(c.user,retry);
+  }catch(err){
+   if(auth.currentUser?.uid!==c.user.uid)throw err;
+   modal("registerModal",false);form.reset();clearRegPhoto();
+   finishSignedIn(c.user);
+   $("profileSelection").textContent="Foto lista para reintentar: "+file.name;
+   $("profileStatus").textContent="Tu cuenta ya está creada. Falta guardar tu foto: "+errorText(err);
+   toast("No vuelvas a registrarte. Completá tu foto para continuar.");return;
+  }
+  profileRetry=null;
+  syncPublicProfile(c.user).catch(err=>console.warn("No se pudo sincronizar el perfil público",err));
+  modal("registerModal",false);form.reset();clearRegPhoto();finishSignedIn(c.user,"¡Cuenta creada y perfil completo!");
+ });
+};
+$("loginForm").onsubmit=e=>{
+ e.preventDefault();const form=e.target;
+ return performAuth("login",async()=>{
+  const c=await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value);
+  syncPublicProfile(c.user).catch(err=>console.warn("No se pudo sincronizar el perfil público",err));
+  modal("loginModal",false);form.reset();finishSignedIn(c.user,"Ingresaste correctamente.");
+ });
+};
+function loginGoogle(){
+ const mode=$("registerModal").classList.contains("open")?"register":"login";
+ return performAuth(mode,async()=>{
+  const c=await signInWithPopup(auth,googleProvider);
+  syncPublicProfile(c.user).catch(err=>console.warn("No se pudo sincronizar el perfil público",err));
+  modal("loginModal",false);modal("registerModal",false);
+  $("registerForm").reset();clearRegPhoto();finishSignedIn(c.user,"Ingresaste con Google correctamente.");
+ });
+}
+$("googleLogin").onclick=loginGoogle;$("googleRegister").onclick=loginGoogle;
+$("forgotPassword").onclick=async e=>{e.preventDefault();const email=$("loginEmail").value.trim();if(!email){toast("Primero escribí tu correo electrónico.");$("loginEmail").focus();return}try{await sendPasswordResetEmail(auth,email);toast("Te enviamos un enlace para restablecer tu contraseña. Revisá tu correo.")}catch(err){toast(errorText(err))}};
+for (const [id,other] of [["profilePhoto","profileCamera"],["profileCamera","profilePhoto"]]) {
+ $(id).onchange=()=>{
+  if($(id).files[0]){
+   $(other).value="";
+   // Al cambiar la imagen, mantener el nombre del alta si aún estaba pendiente.
+   const name=profileRetry?.uid===auth.currentUser?.uid?profileRetry.name:undefined;
+   profileRetry={uid:auth.currentUser?.uid,file:$(id).files[0],name,url:""};
+  }
+  const file=$(id).files[0]||$(other).files[0]||profileRetry?.file;
+  $("profileSelection").textContent=file?`Foto elegida: ${file.name}`:"Ninguna foto seleccionada.";
+  $("profileStatus").textContent="";
+ };
+}
+$("saveProfilePhoto").onclick=async()=>{
+ const user=auth.currentUser,button=$("saveProfilePhoto");
+ if(!user){toast("Iniciá sesión para cambiar tu foto.");return;}
+ if(button.disabled)return;
+ if(authBusy){toast("Esperá a que termine el registro.");return;}
+ const file=$("profilePhoto").files[0]||$("profileCamera").files[0]||(profileRetry?.uid===user.uid?profileRetry.file:null);
+ if(!file){$("profileStatus").textContent="Elegí una imagen primero.";return;}
+ const retry=profileRetry?.uid===user.uid&&profileRetry.file===file?profileRetry:{uid:user.uid,file,url:""};
+ profileRetry=retry;
+ const missing=!hasProfilePhoto(user);
+ button.disabled=true;button.textContent="Subiendo foto…";$("profileStatus").textContent="";
+ $("profilePhoto").disabled=$("profileCamera").disabled=true;
+ try{
+  await savePreparedProfile(user,retry);
+  profileRetry=null;renderAccount(user);
+  button.textContent="Actualizando perfil público…";
+  let synced=true;
+  try{await syncPublicProfile(user);}catch(err){synced=false;console.warn("Foto guardada en la cuenta, falta sincronizar el perfil público",err);}
+  if(auth.currentUser?.uid!==user.uid)return;
+  if($("detailModal").classList.contains("open"))drawDetail();
+  resetProfileSelection();modal("profileModal",false);
+  finishSignedIn(user,synced?(missing?"¡Tu cuenta ya está completa!":"Foto de perfil actualizada."):"Foto guardada. Volvé a ingresar para sincronizarla en tus publicaciones.");
+ }catch(err){
+  if(auth.currentUser?.uid===user.uid){$("profileStatus").textContent=errorText(err);toast(errorText(err));}
+ }finally{
+  button.disabled=false;$("profilePhoto").disabled=$("profileCamera").disabled=false;
+  button.textContent=hasProfilePhoto()?"Guardar foto de perfil":"Guardar foto y completar cuenta";
+ }
+};
+function errorText(e){let m={"auth/email-already-in-use":"Ese correo ya tiene una cuenta.","auth/invalid-email":"El correo no es válido.","auth/weak-password":"La contraseña debe tener al menos 6 caracteres.","auth/invalid-credential":"Correo o contraseña incorrectos.","auth/operation-not-allowed":"Activá el método de acceso correspondiente en Firebase Authentication.","auth/popup-closed-by-user":"Se cerró la ventana de Google antes de completar el ingreso.","auth/unauthorized-domain":"Agregá el dominio de GitHub Pages a los dominios autorizados de Firebase Authentication.","permission-denied":"Firebase rechazó el acceso. Revisemos las reglas de Firestore."};return m[e.code]||"No se pudo completar: "+e.message}
+function formField([id,label,placeholder,required=true]){return `<div class="field"><label for="${id}">${esc(label)}${required?"":" (opcional)"}</label><input id="${id}" name="${id}" maxlength="120" placeholder="${esc(placeholder)}" ${required?"required":""}></div>`;}
+function renderPublishFields(){
+ const category=$("kind").value, selected=intentsFor(category).find(x=>x.id===$("intent")?.value);
+ if(!selected){$("dynamicFields").innerHTML="";return;}
+ const modeLabel=selected.mode==="permanente"?"Permanente":"Puntual";
+ const modeControl=selected.flex?`<select id="duration" required><option value="puntual" ${selected.mode==="puntual"?"selected":""}>Puntual · una oportunidad</option><option value="permanente" ${selected.mode==="permanente"?"selected":""}>Permanente · para recibir nuevos clientes</option></select>`:`<input type="hidden" id="duration" value="${selected.mode}"><b>${modeLabel}</b>`;
+ const provinces=Array.from($("province").options).filter(o=>o.value).map(o=>`<option>${esc(o.value)}</option>`).join("");
+ $("dynamicFields").innerHTML=`<div class="field intent-choice"><label for="duration">Modalidad de publicación</label>${modeControl}<small id="modeHelp" class="muted mode-help"></small></div>`+selected.fields.map(formField).join("")+field("title","Título de la publicación","Escribí un título")+`<div class="field"><label for="provincePost">Provincia</label><select id="provincePost" required><option value="">Seleccioná</option>${provinces}</select></div>`+field("localityPost","Localidad","Tu localidad")+`<div class="field"><label for="descriptionPost">Descripción</label><textarea id="descriptionPost" maxlength="1200" required placeholder="Contá los detalles importantes"></textarea></div>`;
+ const updateHelp=()=>{$("modeHelp").textContent=$("duration").value==="permanente"?"Pensada para ofrecer productos o servicios de forma continua.":"Pensada para una venta, contratación o necesidad específica.";};
+ $("duration").onchange=updateHelp;updateHelp();
+}
+$("kind").onchange=()=>{
+ const category=$("kind").value,options=intentsFor(category);
+ $("dynamicFields").innerHTML="";
+ $("rubricFields").innerHTML=rubricsFor(category).length?`<div class="field rubric-field"><label for="publicationRubric">Rubro de la publicación</label><select id="publicationRubric" required>${rubricOptions(category)}</select></div>`:"";
+ $("intentFields").innerHTML=options.length?`<div class="field intent-choice"><label for="intent">¿Qué querés hacer?</label><select id="intent" required><option value="">Elegí una opción</option>${options.map(x=>`<option value="${x.id}">${esc(x.label)}</option>`).join("")}</select></div>`:"";
+ if(options.length){$("intent").onchange=renderPublishFields;if(options.length===1){$("intent").value=options[0].id;renderPublishFields();}}
+};
+$("publishForm").onsubmit=async e=>{e.preventDefault();const user=auth.currentUser;if(!user){modal("publishModal",false);modal("loginModal");return}if(!requireProfilePhoto())return;const category=$("kind").value,intent=$("intent")?.value,rubric=$("publicationRubric")?.value,duration=$("duration")?.value,selected=intentsFor(category).find(x=>x.id===intent),title=$("title")?.value.trim(),province=$("provincePost")?.value,locality=$("localityPost")?.value.trim(),description=$("descriptionPost")?.value.trim(),files=[...($("publicationPhotos").files||[])];if(!category||!selected||!validRubric(category,rubric)||!["puntual","permanente"].includes(duration)||(!selected.flex&&duration!==selected.mode)||!title||!province||!locality||!description){toast("Completá los campos obligatorios.");return}if(files.length>8){toast("Podés subir hasta 8 fotos por publicación.");return}try{files.forEach(validateImage)}catch(err){toast(errorText(err));return}let extras={intent,duration,subcategory:rubric};selected.fields.map(f=>f[0]).forEach(id=>{let el=$(id);if(el&&el.value.trim())extras[id]=el.value.trim()});const button=e.target.querySelector('button[type="submit"],button:not([type])');if(button){button.disabled=true;button.textContent="Publicando…"}try{const publicationRef=doc(collection(db,"publications"));const imageUrls=[];for(let i=0;i<files.length;i++){if(button)button.textContent=`Subiendo foto ${i+1} de ${files.length}…`;imageUrls.push(await uploadImage(user,files[i],"publication"))}if(auth.currentUser?.uid!==user.uid)throw new Error("La sesión cambió. Volvé a ingresar.");if(button)button.textContent="Guardando publicación…";await setDoc(publicationRef,{category,title,province,locality,description,details:extras,imageUrls,ownerUid:user.uid,ownerName:user.displayName||"Usuario",ownerPhoto:user.photoURL||"",status:"published",createdAt:serverTimestamp()});modal("publishModal",false);e.target.reset();$("intentFields").innerHTML="";$("rubricFields").innerHTML="";$("dynamicFields").innerHTML="";toast("¡Publicación compartida en RedImpulso!")}catch(err){toast(errorText(err))}finally{if(button){button.disabled=false;button.textContent="Publicar"}}};
+let sharedChecked=false;
+const postsQuery=query(collection(db,"publications"),where("status","==","published"));onSnapshot(postsQuery,{includeMetadataChanges:true},snap=>{postsConfirmed=!snap.metadata.fromCache;allPosts=snap.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));postsReady=true;render();drawMyPosts();drawInbox();if(thread){const pid=thread.data?.postId||thread.post?.id;if(pid&&!allPosts.some(p=>p.id===pid)){closeThread();toast("La publicación fue retirada. El chat ya no está disponible.");}}if($("detailModal").classList.contains("open"))drawDetail();if(!sharedChecked){sharedChecked=true;openSharedDetail();}},err=>{postsReady=false;postsConfirmed=false;$("status").textContent="No se pudieron cargar las publicaciones.";if(mainView==="favorites")renderFavorites();toast(errorText(err))});
+</script>
+</body></html>
+
+
+
